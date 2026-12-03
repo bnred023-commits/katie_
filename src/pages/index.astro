@@ -7,5 +7,20 @@ import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout>
-	<Welcome />
+	<div class="index-page">
+		<Welcome />
+	</div>
 </Layout>
+
+<style>
+	.index-page {
+		width: 100%;
+		min-height: 100%;
+		display: grid;
+		background: linear-gradient(to bottom, #bfdbfe 0%, #60a5fa 48%, #1e3a8a 100%);
+	}
+
+	.index-page :global(#background) {
+		display: none;
+	}
+</style>
