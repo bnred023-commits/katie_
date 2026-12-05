@@ -164,8 +164,8 @@ import Layout from "../layouts/Layout.astro";
 		};
 
 		const onResize = () => {
-			// Ignore mobile URL bar vertical resize jitter; only remeasure on width change
-			if (window.innerWidth !== lastWidth) {
+			// Ignore tiny mobile URL-bar height jitter (< 120px), but remeasure on width or device switch
+			if (window.innerWidth !== lastWidth || Math.abs(window.innerHeight - vh) > 120) {
 				lastWidth = window.innerWidth;
 				measure();
 				onScroll();
@@ -190,13 +190,16 @@ import Layout from "../layouts/Layout.astro";
 		const revealObserver = new IntersectionObserver(
 			(entries) => {
 				entries.forEach((entry) => {
+					const el = entry.target as HTMLElement;
 					if (entry.isIntersecting) {
-						(entry.target as HTMLElement).dataset.revealed = "true";
-						revealObserver.unobserve(entry.target);
+						el.dataset.revealed = "true";
+					} else if (entry.boundingClientRect.top > window.innerHeight * 0.95) {
+						// Reset when scrolled back above so effect replays cleanly on next scroll down
+						el.dataset.revealed = "false";
 					}
 				});
 			},
-			{ threshold: 0.15 }
+			{ threshold: 0.08, rootMargin: "0px 0px -14% 0px" }
 		);
 
 		if (selectionBox) revealObserver.observe(selectionBox);
@@ -339,8 +342,7 @@ import Layout from "../layouts/Layout.astro";
 
 	@media (max-width: 680px) {
 		.tech-stage {
-			position: relative;
-			min-height: auto;
+			min-height: 100svh;
 		}
 	}
 
