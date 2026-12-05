@@ -17,7 +17,7 @@ import Layout from "../layouts/Layout.astro";
 
 	<main id="top" class="page-wrapper">
 		<section class="index-page" data-hero-stage>
-			<div class="hero-scroll-wrap">
+			<div class="hero-scroll-wrap" data-hero-scroll>
 				<div class="hero-text">
 					<h1 class="greeting">
 						<StarTitle />
@@ -35,7 +35,7 @@ import Layout from "../layouts/Layout.astro";
 		</section>
 
 		<div id="tech-stage" class="tech-stage" data-tech-stage>
-			<div class="tech-stage-inner">
+			<div class="tech-stage-inner" data-tech-inner>
 				<DottedDivider idPrefix="div-tech" />
 				<TechStackSection />
 			</div>
@@ -50,17 +50,26 @@ import Layout from "../layouts/Layout.astro";
 
 <script>
 	const hero = document.querySelector<HTMLElement>("[data-hero-stage]");
+	const heroScroll = document.querySelector<HTMLElement>("[data-hero-scroll]");
+	const handLeft = document.querySelector<HTMLElement>("[data-hand-left]");
+	const handRight = document.querySelector<HTMLElement>("[data-hand-right]");
+	const handsCenter = document.querySelector<HTMLElement>("[data-hands-center]");
 	const techStage = document.querySelector<HTMLElement>("[data-tech-stage]");
+	const techInner = document.querySelector<HTMLElement>("[data-tech-inner]");
 	const projectsStage = document.querySelector<HTMLElement>("[data-projects-stage]");
+	const layerFar = document.querySelector<HTMLElement>("[data-layer-far]");
+	const layerNear = document.querySelector<HTMLElement>("[data-layer-near]");
 	const navNodes = document.querySelectorAll<HTMLAnchorElement>("[data-nav-target]");
 	const selectionBox = document.querySelector<HTMLElement>("[data-selection-box]");
 	const projectsList = document.querySelector<HTMLElement>("[data-projects-list]");
 	const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-	// 1. Scroll-driven Hero & Tech Stack fade + Parallax Stars + Side Constellation Nav
-	const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
+	const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
 
+	let activeNav: "hero" | "tech" | "projects" = "hero";
 	const setActiveNav = (id: "hero" | "tech" | "projects") => {
+		if (activeNav === id) return;
+		activeNav = id;
 		navNodes.forEach((node) => {
 			node.dataset.active = node.dataset.navTarget === id ? "true" : "false";
 		});
@@ -68,36 +77,76 @@ import Layout from "../layouts/Layout.astro";
 
 	if (hero) {
 		let rafId = 0;
+		let lastWidth = window.innerWidth;
+		let vh = window.innerHeight;
+		let heroH = hero.offsetHeight;
+		let techH = techStage ? techStage.offsetHeight : 0;
+		let heroScrolled = false;
+		let techScrolled = false;
+
+		const measure = () => {
+			vh = window.innerHeight;
+			heroH = hero.offsetHeight;
+			techH = techStage ? techStage.offsetHeight : 0;
+		};
 
 		const updateScroll = () => {
 			rafId = 0;
-			const vh = window.innerHeight;
 			const scrollY = window.scrollY;
+			const techTop = heroH - scrollY;
+			const projTop = heroH + techH - scrollY;
 
-			// Parallax background stars
 			if (!prefersReduced) {
-				document.documentElement.style.setProperty("--sky-y", `${scrollY.toFixed(1)}px`);
+				// Parallax stars (only 2 lightweight layers — zero DOM-wide CSS var recalc)
+				if (layerFar) {
+					layerFar.style.transform = `translate3d(0,${(-scrollY * 0.06).toFixed(1)}px,0)`;
+				}
+				if (layerNear) {
+					layerNear.style.transform = `translate3d(0,${(-scrollY * 0.14).toFixed(1)}px,0)`;
+				}
 
-				// Stage 1 (Hero) fades out as Tech Stack scrolls in
-				const heroFadeDist = Math.max(260, hero.offsetHeight * 0.72);
-				const heroP = clamp01(scrollY / heroFadeDist);
-				hero.style.setProperty("--scroll-p", heroP.toFixed(4));
-				hero.dataset.scrolled = heroP >= 0.85 ? "true" : "false";
+				// Stage 1: Hero fade & hands parting
+				const heroFadeDist = Math.max(240, heroH * 0.72);
+				const hp = clamp01(scrollY / heroFadeDist);
+				if (heroScroll) {
+					heroScroll.style.opacity = String(clamp01(1 - hp * 1.3));
+					heroScroll.style.transform = `translate3d(0,${(-hp * 36).toFixed(1)}px,0) scale(${(1 - hp * 0.05).toFixed(4)})`;
+				}
+				const handOpacity = String(clamp01(1 - hp * 1.15));
+				if (handLeft) {
+					handLeft.style.opacity = handOpacity;
+					handLeft.style.transform = `translate3d(${(-hp * 120).toFixed(1)}px,0,0)`;
+				}
+				if (handRight) {
+					handRight.style.opacity = handOpacity;
+					handRight.style.transform = `translate3d(${(hp * 120).toFixed(1)}px,0,0)`;
+				}
+				if (handsCenter) {
+					handsCenter.style.opacity = String(clamp01(1 - hp * 1.35));
+					handsCenter.style.transform = `translate3d(0,${(-hp * 22).toFixed(1)}px,0) scale(${(1 - hp * 0.08).toFixed(4)})`;
+				}
+				const nextHeroScrolled = hp >= 0.85;
+				if (nextHeroScrolled !== heroScrolled) {
+					heroScrolled = nextHeroScrolled;
+					hero.dataset.scrolled = heroScrolled ? "true" : "false";
+				}
 
-				// Stage 2 (Tech Stack) fades out as Projects scrolls in
-				if (techStage && projectsStage) {
-					const projTop = projectsStage.getBoundingClientRect().top;
-					const techFadeDist = Math.max(260, vh * 0.72);
-					const techP = clamp01((vh - projTop) / techFadeDist);
-					techStage.style.setProperty("--stage-p", techP.toFixed(4));
-					techStage.dataset.scrolled = techP >= 0.85 ? "true" : "false";
+				// Stage 2: Tech Stack fade out as Projects rises
+				if (techStage && techInner && projectsStage) {
+					const techFadeDist = Math.max(240, vh * 0.72);
+					const tp = clamp01((vh - projTop) / techFadeDist);
+					techInner.style.opacity = String(clamp01(1 - tp * 1.25));
+					techInner.style.transform = `translate3d(0,${(-tp * 36).toFixed(1)}px,0) scale(${(1 - tp * 0.05).toFixed(4)})`;
+					const nextTechScrolled = tp >= 0.85;
+					if (nextTechScrolled !== techScrolled) {
+						techScrolled = nextTechScrolled;
+						techStage.dataset.scrolled = techScrolled ? "true" : "false";
+					}
 				}
 			}
 
 			// Update side constellation active star
 			if (techStage && projectsStage) {
-				const projTop = projectsStage.getBoundingClientRect().top;
-				const techTop = techStage.getBoundingClientRect().top;
 				if (projTop <= vh * 0.55) {
 					setActiveNav("projects");
 				} else if (techTop <= vh * 0.55) {
@@ -114,12 +163,26 @@ import Layout from "../layouts/Layout.astro";
 			}
 		};
 
+		const onResize = () => {
+			// Ignore mobile URL bar vertical resize jitter; only remeasure on width change
+			if (window.innerWidth !== lastWidth) {
+				lastWidth = window.innerWidth;
+				measure();
+				onScroll();
+			}
+		};
+
+		measure();
 		updateScroll();
 		window.addEventListener("scroll", onScroll, { passive: true });
-		window.addEventListener("resize", onScroll, { passive: true });
+		window.addEventListener("resize", onResize, { passive: true });
+		window.addEventListener("load", () => {
+			measure();
+			updateScroll();
+		});
 	}
 
-	// 2. Scroll-triggered reveals for Selection Box sweep & Projects stagger
+	// Scroll-triggered reveals for Selection Box sweep & Projects stagger
 	if (prefersReduced) {
 		selectionBox?.setAttribute("data-revealed", "true");
 		projectsList?.setAttribute("data-revealed", "true");
@@ -133,7 +196,7 @@ import Layout from "../layouts/Layout.astro";
 					}
 				});
 			},
-			{ threshold: 0.2 }
+			{ threshold: 0.15 }
 		);
 
 		if (selectionBox) revealObserver.observe(selectionBox);
@@ -170,20 +233,19 @@ import Layout from "../layouts/Layout.astro";
 	}
 
 	.index-page {
-		--scroll-p: 0;
 		box-sizing: border-box;
 		position: sticky;
 		top: 0;
 		z-index: 1;
 		width: 100%;
 		min-height: 100vh;
-		min-height: 100dvh;
+		min-height: 100svh;
 		display: flex;
 		flex-direction: column;
 		justify-content: center;
 		align-items: center;
 		text-align: center;
-		padding: clamp(28px, 5vh, 52px) 0 clamp(24px, 4.5vh, 48px);
+		padding: clamp(28px, 5svh, 52px) 0 clamp(24px, 4.5svh, 48px);
 		overflow: hidden;
 		background: transparent;
 	}
@@ -198,10 +260,7 @@ import Layout from "../layouts/Layout.astro";
 		width: 100%;
 		display: flex;
 		justify-content: center;
-		margin-bottom: calc(min(27vw, 52vh, 420px) * -0.18);
-		opacity: clamp(0, calc(1 - var(--scroll-p, 0) * 1.3), 1);
-		transform: translate3d(0, calc(var(--scroll-p, 0) * -36px), 0)
-			scale(calc(1 - var(--scroll-p, 0) * 0.05));
+		margin-bottom: calc(min(27vw, 52svh, 420px) * -0.18);
 		will-change: transform, opacity;
 	}
 
@@ -216,13 +275,12 @@ import Layout from "../layouts/Layout.astro";
 	}
 
 	.tech-stage {
-		--stage-p: 0;
 		position: sticky;
 		top: 0;
 		z-index: 2;
 		width: 100%;
 		min-height: 100vh;
-		min-height: 100dvh;
+		min-height: 100svh;
 		display: flex;
 		flex-direction: column;
 		justify-content: flex-start;
@@ -235,9 +293,6 @@ import Layout from "../layouts/Layout.astro";
 
 	.tech-stage-inner {
 		width: 100%;
-		opacity: clamp(0, calc(1 - var(--stage-p, 0) * 1.25), 1);
-		transform: translate3d(0, calc(var(--stage-p, 0) * -36px), 0)
-			scale(calc(1 - var(--stage-p, 0) * 0.05));
 		will-change: transform, opacity;
 	}
 
@@ -246,7 +301,7 @@ import Layout from "../layouts/Layout.astro";
 		z-index: 3;
 		width: 100%;
 		min-height: 100vh;
-		min-height: 100dvh;
+		min-height: 100svh;
 		background: transparent;
 	}
 
@@ -256,7 +311,7 @@ import Layout from "../layouts/Layout.astro";
 	}
 
 	.fullname {
-		margin: clamp(0.6rem, 1.4vh, 0.9rem) 0 0;
+		margin: clamp(0.6rem, 1.4svh, 0.9rem) 0 0;
 		font-size: clamp(0.88rem, 1.25vw, 1.15rem);
 		font-weight: 600;
 		letter-spacing: 0.08em;
@@ -264,7 +319,7 @@ import Layout from "../layouts/Layout.astro";
 	}
 
 	.tagline {
-		margin: clamp(0.75rem, 1.6vh, 1.15rem) auto 0;
+		margin: clamp(0.75rem, 1.6svh, 1.15rem) auto 0;
 		font-size: clamp(0.58rem, 2.3vw, 0.92rem);
 		letter-spacing: 0.02em;
 		line-height: 1.5;
@@ -292,7 +347,7 @@ import Layout from "../layouts/Layout.astro";
 	@media (max-width: 640px) {
 		.index-page {
 			min-height: calc(100vh - 44px);
-			min-height: calc(100dvh - 44px);
+			min-height: calc(100svh - 44px);
 			justify-content: center;
 			gap: 22px;
 			padding: 36px 0 40px;

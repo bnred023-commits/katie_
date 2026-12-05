@@ -52,8 +52,10 @@ const techGroups = [
 			<div class="selection-box" data-selection-box>
 				<span class="selection-bg" aria-hidden="true"></span>
 				<span class="selection-handle handle-tl" aria-hidden="true"></span>
-				<span class="selection-right-edge" aria-hidden="true">
-					<span class="selection-handle handle-br"></span>
+				<span class="selection-right-track" aria-hidden="true">
+					<span class="selection-right-bar">
+						<span class="selection-handle handle-br"></span>
+					</span>
 				</span>
 
 				<div class="tech-grid">
@@ -133,29 +135,38 @@ const techGroups = [
 		z-index: 0;
 		background: rgba(59, 130, 246, 0.16);
 		box-shadow: inset 0 0 36px rgba(59, 130, 246, 0.08);
-		clip-path: inset(0 100% 0 0);
-		transition: clip-path 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+		transform-origin: left center;
+		transform: scaleX(0);
+		transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+		will-change: transform;
 		pointer-events: none;
 	}
 
 	.selection-box[data-revealed="true"] .selection-bg {
-		clip-path: inset(0 0 0 0);
+		transform: scaleX(1);
 	}
 
-	.selection-right-edge {
+	.selection-right-track {
+		position: absolute;
+		inset: 0;
+		z-index: 2;
+		pointer-events: none;
+		transform: translate3d(calc(-100% + 2.5px), 0, 0);
+		transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+		will-change: transform;
+	}
+
+	.selection-box[data-revealed="true"] .selection-right-track {
+		transform: translate3d(0, 0, 0);
+	}
+
+	.selection-right-bar {
 		position: absolute;
 		top: 0;
 		bottom: 0;
-		left: 0;
+		right: 0;
 		width: 2.5px;
-		z-index: 2;
 		background: #3b82f6;
-		pointer-events: none;
-		transition: left 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-	}
-
-	.selection-box[data-revealed="true"] .selection-right-edge {
-		left: calc(100% - 2.5px);
 	}
 
 	.selection-handle {
@@ -275,12 +286,12 @@ const techGroups = [
 
 	@media (prefers-reduced-motion: reduce) {
 		.selection-bg {
-			clip-path: inset(0 0 0 0);
+			transform: scaleX(1);
 			transition: none;
 		}
 
-		.selection-right-edge {
-			left: calc(100% - 2.5px);
+		.selection-right-track {
+			transform: translate3d(0, 0, 0);
 			transition: none;
 		}
 

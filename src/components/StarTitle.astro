@@ -941,6 +941,13 @@
 		max-width: 100%;
 		height: auto;
 		margin-inline: auto;
+		contain: layout style;
 		filter: drop-shadow(0 0 18px rgba(147, 197, 253, 0.22));
+	}
+
+	@media (max-width: 768px) {
+		.star-title {
+			filter: none;
+		}
 	}
 </style>

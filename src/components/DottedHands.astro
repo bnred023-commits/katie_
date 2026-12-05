@@ -1,5 +1,5 @@
 <div class="dotted-hands">
-	<svg viewBox="0 34 232 160" class="hand-svg hand-svg-left" aria-hidden="true">
+	<svg viewBox="0 34 232 160" class="hand-svg hand-svg-left" data-hand-left aria-hidden="true">
 		<defs>
 			<path
 				id="star-filled-l"
@@ -686,12 +686,12 @@
 	</svg>
 	{
 		Astro.slots.has("default") && (
-			<div class="hands-center">
+			<div class="hands-center" data-hands-center>
 				<slot />
 			</div>
 		)
 	}
-	<svg viewBox="335 34 235 160" class="hand-svg hand-svg-right" aria-hidden="true">
+	<svg viewBox="335 34 235 160" class="hand-svg hand-svg-right" data-hand-right aria-hidden="true">
 		<defs>
 			<path
 				id="star-filled-r"
@@ -1325,28 +1325,17 @@
 		text-align: center;
 		padding-inline: clamp(4px, 1vw, 14px);
 		z-index: 2;
-		opacity: clamp(0, calc(1 - var(--scroll-p, 0) * 1.35), 1);
-		transform: translate3d(0, calc(var(--scroll-p, 0) * -22px), 0)
-			scale(calc(1 - var(--scroll-p, 0) * 0.08));
 		will-change: transform, opacity;
 	}
 
 	.hand-svg {
 		display: block;
-		height: min(27vw, 52vh, 420px);
+		height: min(27vw, 52svh, 420px);
 		width: auto;
 		flex-shrink: 0;
 		background: transparent;
-		opacity: clamp(0, calc(1 - var(--scroll-p, 0) * 1.15), 1);
+		contain: layout style;
 		will-change: transform, opacity;
-	}
-
-	.hand-svg-left {
-		transform: translate3d(calc(var(--scroll-p, 0) * -120px), 0, 0);
-	}
-
-	.hand-svg-right {
-		transform: translate3d(calc(var(--scroll-p, 0) * 120px), 0, 0);
 	}
 
 	@media (max-width: 960px) {

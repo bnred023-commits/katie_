@@ -153,6 +153,12 @@ for (let s = 1; s < swags; s++) {
 		animation: divider-fade 1.2s ease-out 0.45s both;
 	}
 
+	@media (max-width: 768px) {
+		.divider-svg {
+			filter: none;
+		}
+	}
+
 	@keyframes divider-fade {
 		from {
 			opacity: 0;

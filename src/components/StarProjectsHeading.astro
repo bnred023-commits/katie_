@@ -474,6 +474,13 @@
 		height: clamp(36px, 11.7vw, 60px);
 		width: auto;
 		max-width: 100%;
+		contain: layout style;
 		filter: drop-shadow(0 0 14px rgba(147, 197, 253, 0.2));
+	}
+
+	@media (max-width: 768px) {
+		.star-projects-heading {
+			filter: none;
+		}
 	}
 </style>

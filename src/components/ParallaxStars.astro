@@ -35,7 +35,7 @@ const nearSparkles = [
 ---
 
 <div class="parallax-stars" aria-hidden="true">
-	<div class="star-layer layer-far">
+	<div class="star-layer layer-far" data-layer-far>
 		{
 			farStars.map((s) => (
 				<span
@@ -46,7 +46,7 @@ const nearSparkles = [
 		}
 	</div>
 
-	<div class="star-layer layer-near">
+	<div class="star-layer layer-near" data-layer-near>
 		{
 			nearSparkles.map((s) => (
 				<svg
@@ -79,14 +79,6 @@ const nearSparkles = [
 		position: absolute;
 		inset: -12% 0 -24% 0;
 		will-change: transform;
-	}
-
-	.layer-far {
-		transform: translate3d(0, calc(var(--sky-y, 0px) * -0.06), 0);
-	}
-
-	.layer-near {
-		transform: translate3d(0, calc(var(--sky-y, 0px) * -0.14), 0);
 	}
 
 	.micro-dot {
