@@ -1,0 +1,130 @@
+---
+const farStars = [
+	{ x: 6, y: 10, r: 1.0, o: 0.32 },
+	{ x: 14, y: 28, r: 0.9, o: 0.25 },
+	{ x: 22, y: 8, r: 1.1, o: 0.35 },
+	{ x: 31, y: 44, r: 0.9, o: 0.22 },
+	{ x: 42, y: 15, r: 1.0, o: 0.3 },
+	{ x: 54, y: 7, r: 1.2, o: 0.34 },
+	{ x: 66, y: 22, r: 0.9, o: 0.24 },
+	{ x: 78, y: 12, r: 1.1, o: 0.32 },
+	{ x: 88, y: 31, r: 0.9, o: 0.25 },
+	{ x: 94, y: 16, r: 1.0, o: 0.3 },
+	{ x: 9, y: 68, r: 1.0, o: 0.28 },
+	{ x: 26, y: 82, r: 0.9, o: 0.22 },
+	{ x: 48, y: 74, r: 1.1, o: 0.26 },
+	{ x: 71, y: 86, r: 0.9, o: 0.24 },
+	{ x: 86, y: 66, r: 1.1, o: 0.28 },
+	{ x: 95, y: 92, r: 0.9, o: 0.22 },
+	{ x: 18, y: 98, r: 1.0, o: 0.26 },
+	{ x: 62, y: 108, r: 1.1, o: 0.24 },
+];
+
+const nearSparkles = [
+	{ x: 11, y: 18, size: 7, o: 0.36, twinkle: true, delay: "0s" },
+	{ x: 84, y: 19, size: 8, o: 0.38, twinkle: true, delay: "1.4s" },
+	{ x: 24, y: 58, size: 6, o: 0.26, twinkle: false, delay: "0s" },
+	{ x: 75, y: 52, size: 7, o: 0.3, twinkle: true, delay: "2.2s" },
+	{ x: 91, y: 48, size: 6, o: 0.26, twinkle: false, delay: "0s" },
+	{ x: 7, y: 86, size: 7, o: 0.32, twinkle: true, delay: "0.8s" },
+	{ x: 58, y: 90, size: 6, o: 0.24, twinkle: false, delay: "0s" },
+	{ x: 89, y: 88, size: 8, o: 0.34, twinkle: true, delay: "1.9s" },
+	{ x: 35, y: 105, size: 7, o: 0.26, twinkle: false, delay: "0s" },
+	{ x: 79, y: 114, size: 7, o: 0.28, twinkle: true, delay: "2.7s" },
+];
+---
+
+<div class="parallax-stars" aria-hidden="true">
+	<div class="star-layer layer-far">
+		{
+			farStars.map((s) => (
+				<span
+					class="micro-dot"
+					style={`left:${s.x}%; top:${s.y}%; width:${s.r * 2}px; height:${s.r * 2}px; opacity:${s.o};`}
+				/>
+			))
+		}
+	</div>
+
+	<div class="star-layer layer-near">
+		{
+			nearSparkles.map((s) => (
+				<svg
+					viewBox="-1 -1 2 2"
+					class:list={["micro-sparkle", { twinkle: s.twinkle }]}
+					style={`left:${s.x}%; top:${s.y}%; width:${s.size}px; height:${s.size}px; --base-o:${s.o}; animation-delay:${s.delay};`}
+				>
+					<path
+						d="M0-1 Q0.22-0.22 1 0 Q0.22 0.22 0 1 Q-0.22 0.22 -1 0 Q-0.22-0.22 0-1 Z"
+						fill="none"
+						stroke="#dbeafe"
+						stroke-width="0.24"
+					/>
+				</svg>
+			))
+		}
+	</div>
+</div>
+
+<style>
+	.parallax-stars {
+		position: fixed;
+		inset: 0;
+		z-index: 0;
+		pointer-events: none;
+		overflow: hidden;
+	}
+
+	.star-layer {
+		position: absolute;
+		inset: -12% 0 -24% 0;
+		will-change: transform;
+	}
+
+	.layer-far {
+		transform: translate3d(0, calc(var(--sky-y, 0px) * -0.06), 0);
+	}
+
+	.layer-near {
+		transform: translate3d(0, calc(var(--sky-y, 0px) * -0.14), 0);
+	}
+
+	.micro-dot {
+		position: absolute;
+		border-radius: 50%;
+		background: #dbeafe;
+	}
+
+	.micro-sparkle {
+		position: absolute;
+		opacity: var(--base-o, 0.3);
+		overflow: visible;
+	}
+
+	.micro-sparkle.twinkle {
+		animation: star-twinkle 4.5s ease-in-out infinite;
+	}
+
+	@keyframes star-twinkle {
+		0%,
+		100% {
+			opacity: var(--base-o, 0.3);
+			transform: scale(1);
+		}
+		50% {
+			opacity: calc(var(--base-o, 0.3) * 1.9);
+			transform: scale(1.18);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.layer-far,
+		.layer-near {
+			transform: none;
+		}
+
+		.micro-sparkle.twinkle {
+			animation: none;
+		}
+	}
+</style>

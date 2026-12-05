@@ -1,0 +1,134 @@
+---
+const navItems = [
+	{ id: "hero", href: "#top", label: "Home" },
+	{ id: "tech", href: "#tech-stage", label: "Stack" },
+	{ id: "projects", href: "#projects-stage", label: "Projects" },
+];
+---
+
+<nav class="constellation-nav" aria-label="ตำแหน่งหน้าเว็บ" data-constellation-nav>
+	{
+		navItems.map((item, idx) => (
+			<>
+				<a
+					href={item.href}
+					class="nav-node"
+					data-nav-target={item.id}
+					aria-label={item.label}
+					data-active={idx === 0 ? "true" : "false"}
+				>
+					<span class="nav-tooltip">{item.label}</span>
+					<span class="nav-star nav-star-active" aria-hidden="true">✦</span>
+					<span class="nav-star nav-star-idle" aria-hidden="true">✧</span>
+				</a>
+				{idx < navItems.length - 1 && <span class="nav-stem" aria-hidden="true" />}
+			</>
+		))
+	}
+</nav>
+
+<style>
+	.constellation-nav {
+		position: fixed;
+		right: clamp(14px, 2vw, 28px);
+		top: 50%;
+		transform: translateY(-50%);
+		z-index: 20;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 6px;
+		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
+	}
+
+	.nav-node {
+		position: relative;
+		width: 24px;
+		height: 24px;
+		display: grid;
+		place-items: center;
+		text-decoration: none;
+		color: rgba(147, 197, 253, 0.55);
+		transition: color 0.25s ease, transform 0.25s ease;
+	}
+
+	.nav-star {
+		grid-area: 1 / 1;
+		font-size: 0.9rem;
+		line-height: 1;
+		transition: opacity 0.25s ease, transform 0.3s ease, text-shadow 0.25s ease;
+	}
+
+	.nav-star-active {
+		opacity: 0;
+		transform: scale(0.6) rotate(-45deg);
+		color: #ffffff;
+	}
+
+	.nav-star-idle {
+		opacity: 0.65;
+	}
+
+	.nav-node[data-active="true"] .nav-star-active {
+		opacity: 1;
+		transform: scale(1.15) rotate(0deg);
+		text-shadow: 0 0 12px rgba(191, 219, 254, 0.9);
+	}
+
+	.nav-node[data-active="true"] .nav-star-idle {
+		opacity: 0;
+		transform: scale(0.6);
+	}
+
+	.nav-node:hover,
+	.nav-node:focus-visible {
+		color: #ffffff;
+		outline: none;
+	}
+
+	.nav-node:hover .nav-star-idle,
+	.nav-node:focus-visible .nav-star-idle {
+		opacity: 1;
+		transform: scale(1.15);
+	}
+
+	.nav-tooltip {
+		position: absolute;
+		right: calc(100% + 10px);
+		top: 50%;
+		transform: translate(6px, -50%);
+		font-size: 0.7rem;
+		letter-spacing: 0.12em;
+		color: #dbeafe;
+		white-space: nowrap;
+		opacity: 0;
+		pointer-events: none;
+		transition: opacity 0.22s ease, transform 0.22s ease;
+	}
+
+	.nav-node:hover .nav-tooltip,
+	.nav-node:focus-visible .nav-tooltip {
+		opacity: 0.92;
+		transform: translate(0, -50%);
+	}
+
+	.nav-stem {
+		width: 1px;
+		height: 26px;
+		border-left: 1px dotted rgba(191, 219, 254, 0.35);
+	}
+
+	@media (max-width: 768px) {
+		.constellation-nav {
+			display: none;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.nav-node,
+		.nav-star,
+		.nav-tooltip {
+			transition: none;
+		}
+	}
+</style>

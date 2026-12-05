@@ -1,0 +1,353 @@
+---
+import { projects } from "../data/projects";
+import StarProjectsHeading from "./StarProjectsHeading.astro";
+---
+
+<section id="projects" class="projects-section" aria-labelledby="projects-heading">
+	<div class="projects-inner">
+		<header class="section-header">
+			<div class="header-row">
+				<h2 id="projects-heading" class="section-title">
+					<StarProjectsHeading />
+				</h2>
+				<span class="section-count">{String(projects.length).padStart(2, "0")}</span>
+			</div>
+			<p class="section-subheading">
+				<span aria-hidden="true">✦</span> Things I've Built <span aria-hidden="true">✧</span>
+			</p>
+		</header>
+
+		<ol class="project-list" data-projects-list>
+			{
+				projects.map((project, itemIdx) => (
+					<li class="project-item" style={`--item-idx: ${itemIdx};`}>
+						<div class="project-meta">
+							<span class="project-star" aria-hidden="true">✦</span>
+							<span class="project-number">{project.number}</span>
+							<span class="project-year">{project.year}</span>
+						</div>
+
+						<div class="project-content">
+							<h3 class="project-title">{project.title}</h3>
+							<p class="project-summary">{project.summary}</p>
+							<ul class="project-tags" aria-label="Technologies used">
+								{project.tags.map((tag, index) => (
+									<li class="project-tag">
+										{tag}
+										{index < project.tags.length - 1 && (
+											<span class="tag-sep" aria-hidden="true">·</span>
+										)}
+									</li>
+								))}
+							</ul>
+						</div>
+
+						<div class="project-links">
+							{project.liveUrl && (
+								<a
+									href={project.liveUrl}
+									target="_blank"
+									rel="noopener noreferrer"
+									class="project-link"
+								>
+									<span class="link-star" aria-hidden="true">✦</span>
+									<span>Live</span>
+									<span class="link-arrow" aria-hidden="true">↗</span>
+								</a>
+							)}
+							{project.repoUrl && (
+								<a
+									href={project.repoUrl}
+									target="_blank"
+									rel="noopener noreferrer"
+									class="project-link"
+								>
+									<span class="link-star" aria-hidden="true">✧</span>
+									<span>GitHub</span>
+									<span class="link-arrow" aria-hidden="true">↗</span>
+								</a>
+							)}
+						</div>
+					</li>
+				))
+			}
+		</ol>
+
+		<footer class="site-footer">
+			<span class="footer-copy">✦ Katesudarad Saikate ✧</span>
+			<a href="#top" class="back-to-top">↑ top</a>
+		</footer>
+	</div>
+</section>
+
+<style>
+	.projects-section {
+		box-sizing: border-box;
+		width: 100%;
+		padding: clamp(32px, 6vh, 64px) clamp(20px, 6vw, 64px) clamp(40px, 7vh, 72px);
+		background: transparent;
+		color: #f8fafc;
+		font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+	}
+
+	.projects-inner {
+		width: 100%;
+		max-width: 960px;
+		margin-inline: auto;
+	}
+
+	.section-header {
+		padding-bottom: clamp(20px, 3vh, 32px);
+		border-bottom: 1px dotted rgba(191, 219, 254, 0.32);
+	}
+
+	.header-row {
+		display: flex;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 16px;
+	}
+
+	.section-title {
+		margin: 0;
+		line-height: 1;
+	}
+
+	.section-subheading {
+		margin: clamp(10px, 1.8vh, 16px) 0 0;
+		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
+		font-size: clamp(0.74rem, 0.92vw, 0.86rem);
+		font-weight: 400;
+		letter-spacing: 0.14em;
+		color: #93c5fd;
+	}
+
+	.section-count {
+		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
+		font-size: 0.85rem;
+		letter-spacing: 0.14em;
+		color: rgba(191, 219, 254, 0.55);
+	}
+
+	.project-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.project-item {
+		display: grid;
+		grid-template-columns: 112px minmax(0, 1fr) auto;
+		align-items: start;
+		column-gap: clamp(20px, 4vw, 48px);
+		row-gap: 14px;
+		padding: clamp(24px, 4vh, 40px) 0;
+		border-bottom: 1px dotted rgba(191, 219, 254, 0.22);
+		opacity: 0;
+		transform: translateY(20px);
+		transition:
+			border-color 0.25s ease,
+			opacity 0.6s ease calc(var(--item-idx, 0) * 110ms),
+			transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--item-idx, 0) * 110ms);
+	}
+
+	.project-list[data-revealed="true"] .project-item {
+		opacity: 1;
+		transform: translateY(0);
+	}
+
+	.project-item:hover {
+		border-bottom-color: rgba(191, 219, 254, 0.52);
+	}
+
+	.project-meta {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		padding-top: 5px;
+		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
+		font-size: 0.82rem;
+		letter-spacing: 0.08em;
+		color: #93c5fd;
+	}
+
+	.project-star {
+		display: inline-block;
+		color: #f8fafc;
+		text-shadow: 0 0 10px rgba(191, 219, 254, 0.65);
+		transition: transform 0.35s ease;
+	}
+
+	.project-item:hover .project-star {
+		transform: rotate(45deg) scale(1.2);
+	}
+
+	.project-year {
+		color: rgba(191, 219, 254, 0.5);
+	}
+
+	.project-content {
+		min-width: 0;
+	}
+
+	.project-title {
+		margin: 0;
+		font-size: clamp(1.2rem, 2vw, 1.55rem);
+		font-weight: 600;
+		line-height: 1.25;
+		color: #f8fafc;
+		transition: color 0.2s ease, text-shadow 0.25s ease;
+	}
+
+	.project-item:hover .project-title {
+		color: #ffffff;
+		text-shadow: 0 0 20px rgba(147, 197, 253, 0.28);
+	}
+
+	.project-summary {
+		margin: 10px 0 0;
+		max-width: 56ch;
+		font-size: clamp(0.9rem, 1.05vw, 0.98rem);
+		line-height: 1.65;
+		color: #cbd5e1;
+	}
+
+	.project-tags {
+		list-style: none;
+		margin: 14px 0 0;
+		padding: 0;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 8px;
+		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
+		font-size: 0.78rem;
+		letter-spacing: 0.05em;
+		color: rgba(191, 219, 254, 0.72);
+	}
+
+	.project-tag {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+	}
+
+	.tag-sep {
+		color: rgba(147, 197, 253, 0.4);
+	}
+
+	.project-links {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-end;
+		gap: 10px;
+		padding-top: 4px;
+	}
+
+	.project-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		padding-bottom: 2px;
+		text-decoration: none;
+		color: #dbeafe;
+		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
+		font-size: 0.84rem;
+		letter-spacing: 0.06em;
+		border-bottom: 1px dotted transparent;
+		transition:
+			color 0.2s ease,
+			border-color 0.2s ease,
+			text-shadow 0.25s ease;
+	}
+
+	.link-star {
+		font-size: 0.95em;
+		color: #93c5fd;
+		transition: transform 0.25s ease, color 0.2s ease;
+	}
+
+	.link-arrow {
+		color: #93c5fd;
+		transition: transform 0.2s ease;
+	}
+
+	.project-link:hover,
+	.project-link:focus-visible {
+		color: #ffffff;
+		border-bottom-color: rgba(191, 219, 254, 0.75);
+		text-shadow: 0 0 12px rgba(147, 197, 253, 0.65);
+		outline: none;
+	}
+
+	.project-link:hover .link-star,
+	.project-link:focus-visible .link-star {
+		transform: rotate(45deg);
+		color: #ffffff;
+	}
+
+	.project-link:hover .link-arrow,
+	.project-link:focus-visible .link-arrow {
+		transform: translate(2px, -2px);
+	}
+
+	.site-footer {
+		margin-top: clamp(48px, 8vh, 80px);
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
+		font-size: 0.78rem;
+		letter-spacing: 0.1em;
+		color: rgba(191, 219, 254, 0.55);
+	}
+
+	.back-to-top {
+		color: #93c5fd;
+		text-decoration: none;
+		padding-bottom: 2px;
+		border-bottom: 1px dotted transparent;
+		transition: color 0.2s ease, border-color 0.2s ease;
+	}
+
+	.back-to-top:hover,
+	.back-to-top:focus-visible {
+		color: #ffffff;
+		border-bottom-color: rgba(191, 219, 254, 0.7);
+		outline: none;
+	}
+
+	@media (max-width: 720px) {
+		.project-item {
+			grid-template-columns: 1fr;
+			row-gap: 10px;
+		}
+
+		.project-meta {
+			padding-top: 0;
+		}
+
+		.project-links {
+			flex-direction: row;
+			align-items: center;
+			justify-content: flex-start;
+			gap: 20px;
+			padding-top: 4px;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.project-item {
+			opacity: 1;
+			transform: none;
+			transition: none;
+		}
+
+		.project-star,
+		.link-star,
+		.link-arrow {
+			transition: none;
+		}
+	}
+</style>

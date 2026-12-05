@@ -1,0 +1,293 @@
+---
+import StarTechHeading from "./StarTechHeading.astro";
+
+const techGroups = [
+	{
+		number: "01",
+		title: "BACKEND DEVELOPMENT",
+		star: "✦",
+		items: ["C#", ".NET / .NET Core", "ASP.NET Web Forms", "LINQ", "PHP"],
+	},
+	{
+		number: "02",
+		title: "FRONTEND DEVELOPMENT",
+		star: "✧",
+		items: ["React", "JavaScript", "HTML", "TailwindCSS", "Bootstrap"],
+	},
+	{
+		number: "03",
+		title: "DATABASE",
+		star: "✦",
+		items: ["MSSQL", "MySQL", "Firebase"],
+	},
+	{
+		number: "04",
+		title: "TOOLS & TECHNOLOGIES",
+		star: "✧",
+		items: [
+			"Git",
+			"Postman",
+			"Docker (Working Knowledge)",
+			"JWT",
+			"Visual Studio",
+			"VS Code",
+			"Figma",
+			"Adobe XD",
+			"draw.io",
+		],
+	},
+];
+---
+
+<section id="tech-stack" class="tech-section" aria-labelledby="tech-heading">
+	<div class="tech-inner">
+		<h2 id="tech-heading" class="tech-heading">
+			<StarTechHeading />
+		</h2>
+		<p class="tech-subheading">
+			<span aria-hidden="true">✦</span> WHAT I WORK WITH <span aria-hidden="true">✧</span>
+		</p>
+
+		<div class="selection-wrap">
+			<div class="selection-box" data-selection-box>
+				<span class="selection-bg" aria-hidden="true"></span>
+				<span class="selection-handle handle-tl" aria-hidden="true"></span>
+				<span class="selection-right-edge" aria-hidden="true">
+					<span class="selection-handle handle-br"></span>
+				</span>
+
+				<div class="tech-grid">
+					{
+						techGroups.map((group, groupIdx) => (
+							<div class="tech-card" style={`--card-idx: ${groupIdx};`}>
+								<h3 class="tech-group-title">
+									<span class="tech-star" aria-hidden="true">{group.star}</span>
+									<span>{group.number} — {group.title}</span>
+								</h3>
+								<ul class="tech-items">
+									{group.items.map((item, idx) => (
+										<li class="tech-item">
+											<span>{item}</span>
+											{idx < group.items.length - 1 && (
+												<span class="tech-sep" aria-hidden="true">·</span>
+											)}
+										</li>
+									))}
+								</ul>
+							</div>
+						))
+					}
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	.tech-section {
+		box-sizing: border-box;
+		width: 100%;
+		padding: clamp(28px, 5vh, 56px) clamp(20px, 6vw, 64px) clamp(36px, 6vh, 64px);
+		background: transparent;
+		color: #f8fafc;
+		text-align: center;
+		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
+	}
+
+	.tech-inner {
+		width: 100%;
+		max-width: 920px;
+		margin-inline: auto;
+	}
+
+	.tech-heading {
+		margin: 0;
+		line-height: 1;
+	}
+
+	.tech-subheading {
+		margin: clamp(10px, 1.8vh, 16px) 0 0;
+		font-size: clamp(0.72rem, 0.92vw, 0.84rem);
+		font-weight: 400;
+		letter-spacing: 0.18em;
+		color: #93c5fd;
+	}
+
+	.selection-wrap {
+		margin-top: clamp(32px, 5vh, 46px);
+		padding-block: 16px;
+		display: flex;
+		justify-content: center;
+	}
+
+	.selection-box {
+		position: relative;
+		width: 100%;
+		padding: clamp(24px, 3.5vw, 38px) clamp(20px, 4vw, 44px);
+		border-left: 2.5px solid #3b82f6;
+	}
+
+	.selection-bg {
+		position: absolute;
+		inset: 0;
+		z-index: 0;
+		background: rgba(59, 130, 246, 0.16);
+		box-shadow: inset 0 0 36px rgba(59, 130, 246, 0.08);
+		clip-path: inset(0 100% 0 0);
+		transition: clip-path 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+		pointer-events: none;
+	}
+
+	.selection-box[data-revealed="true"] .selection-bg {
+		clip-path: inset(0 0 0 0);
+	}
+
+	.selection-right-edge {
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		left: 0;
+		width: 2.5px;
+		z-index: 2;
+		background: #3b82f6;
+		pointer-events: none;
+		transition: left 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.selection-box[data-revealed="true"] .selection-right-edge {
+		left: calc(100% - 2.5px);
+	}
+
+	.selection-handle {
+		position: absolute;
+		width: 2.5px;
+		height: 16px;
+		background: #3b82f6;
+		pointer-events: none;
+	}
+
+	.selection-handle::before {
+		content: "";
+		position: absolute;
+		left: 50%;
+		width: 14px;
+		height: 14px;
+		border-radius: 50%;
+		background: #3b82f6;
+		box-shadow: 0 0 12px rgba(59, 130, 246, 0.65);
+		transform: translateX(-50%);
+	}
+
+	.handle-tl {
+		top: -16px;
+		left: -2.5px;
+	}
+
+	.handle-tl::before {
+		top: -11px;
+	}
+
+	.handle-br {
+		bottom: -16px;
+		left: 0;
+	}
+
+	.handle-br::before {
+		bottom: -11px;
+	}
+
+	.tech-grid {
+		position: relative;
+		z-index: 1;
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		column-gap: clamp(24px, 4.5vw, 52px);
+		row-gap: clamp(24px, 3.5vh, 34px);
+		text-align: left;
+	}
+
+	.tech-card {
+		min-width: 0;
+		opacity: 0;
+		transform: translateY(12px);
+		transition:
+			opacity 0.55s ease calc(0.18s + var(--card-idx, 0) * 0.1s),
+			transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) calc(0.18s + var(--card-idx, 0) * 0.1s);
+	}
+
+	.selection-box[data-revealed="true"] .tech-card {
+		opacity: 1;
+		transform: translateY(0);
+	}
+
+	.tech-group-title {
+		margin: 0 0 12px;
+		padding-bottom: 8px;
+		border-bottom: 1px dotted rgba(191, 219, 254, 0.32);
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		font-size: clamp(0.74rem, 0.92vw, 0.85rem);
+		font-weight: 600;
+		letter-spacing: 0.1em;
+		color: #93c5fd;
+	}
+
+	.tech-star {
+		color: #f8fafc;
+		text-shadow: 0 0 10px rgba(191, 219, 254, 0.65);
+	}
+
+	.tech-items {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		row-gap: 6px;
+		column-gap: 8px;
+		font-size: clamp(0.8rem, 0.96vw, 0.92rem);
+		line-height: 1.6;
+		color: #f8fafc;
+	}
+
+	.tech-item {
+		display: inline-flex;
+		align-items: baseline;
+		gap: 8px;
+	}
+
+	.tech-sep {
+		color: rgba(147, 197, 253, 0.55);
+	}
+
+	@media (max-width: 680px) {
+		.selection-box {
+			padding: 22px 18px;
+		}
+
+		.tech-grid {
+			grid-template-columns: 1fr;
+			row-gap: 22px;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.selection-bg {
+			clip-path: inset(0 0 0 0);
+			transition: none;
+		}
+
+		.selection-right-edge {
+			left: calc(100% - 2.5px);
+			transition: none;
+		}
+
+		.tech-card {
+			opacity: 1;
+			transform: none;
+			transition: none;
+		}
+	}
+</style>

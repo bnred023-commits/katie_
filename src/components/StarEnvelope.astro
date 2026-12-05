@@ -1,0 +1,512 @@
+---
+interface Props {
+	ariaLabel?: string;
+	linkedinUrl?: string;
+	whatsappUrl?: string;
+}
+
+const {
+	ariaLabel = "เปิดช่องทางติดต่อ",
+	linkedinUrl = "https://www.linkedin.com/in/katesudarad-saikate/",
+	whatsappUrl = "https://wa.me/66899214465",
+} = Astro.props;
+
+type StarPoint = {
+	x: number;
+	y: number;
+	filled: boolean;
+	scale: number;
+};
+
+const bodyStars: StarPoint[] = [];
+const flapStars: StarPoint[] = [];
+
+const left = 18;
+const right = 122;
+const top = 18;
+const bottom = 78;
+const centerX = 70;
+const flapTipY = 52;
+
+// Top & bottom borders (11 points each)
+const hSteps = 10;
+for (let i = 0; i <= hSteps; i++) {
+	const x = Number((left + ((right - left) * i) / hSteps).toFixed(1));
+	const isCorner = i === 0 || i === hSteps;
+	const filled = i % 2 === 0;
+	const scale = isCorner ? 4.2 : filled ? 3.5 : 3.2;
+	bodyStars.push({ x, y: top, filled, scale });
+	bodyStars.push({ x, y: bottom, filled, scale });
+}
+
+// Left & right borders (5 interior points each)
+const vSteps = 6;
+for (let i = 1; i < vSteps; i++) {
+	const y = Number((top + ((bottom - top) * i) / vSteps).toFixed(1));
+	const filled = i % 2 === 0;
+	const scale = filled ? 3.5 : 3.2;
+	bodyStars.push({ x: left, y, filled, scale });
+	bodyStars.push({ x: right, y, filled, scale });
+}
+
+// Subtle bottom fold lines (✧)
+bodyStars.push({ x: 30, y: 69, filled: false, scale: 2.7 });
+bodyStars.push({ x: 42, y: 60, filled: false, scale: 2.5 });
+bodyStars.push({ x: 110, y: 69, filled: false, scale: 2.7 });
+bodyStars.push({ x: 98, y: 60, filled: false, scale: 2.5 });
+
+// V-flap stars relative to hinge y = top (18) so scaleY pivots cleanly on the top edge
+const flapSteps = 6;
+for (let i = 1; i < flapSteps; i++) {
+	const t = i / flapSteps;
+	const lx = Number((left + (centerX - left) * t).toFixed(1));
+	const rx = Number((right - (right - centerX) * t).toFixed(1));
+	const relY = Number(((flapTipY - top) * t).toFixed(1));
+	const filled = i % 2 === 0;
+	const scale = filled ? 3.6 : 3.2;
+	flapStars.push({ x: lx, y: relY, filled, scale });
+	flapStars.push({ x: rx, y: relY, filled, scale });
+}
+// Center seal star ✦ (relative to hinge y = 18)
+flapStars.push({ x: centerX, y: flapTipY - top, filled: true, scale: 4.8 });
+
+// Rising sparkles bursting out when the envelope opens
+const burstStars = [
+	{ x: 52, y: 12, filled: false, scale: 2.6, cls: "b1" },
+	{ x: 70, y: 6, filled: true, scale: 3.4, cls: "b2" },
+	{ x: 88, y: 12, filled: false, scale: 2.6, cls: "b3" },
+	{ x: 61, y: 20, filled: true, scale: 2.3, cls: "b4" },
+	{ x: 79, y: 20, filled: true, scale: 2.3, cls: "b5" },
+];
+---
+
+<div class="envelope-constellation" data-envelope-root>
+	<button
+		type="button"
+		class="envelope-trigger"
+		data-envelope-toggle
+		aria-label={ariaLabel}
+		aria-expanded="false"
+		aria-controls="constellation-contacts"
+	>
+		<svg viewBox="0 0 140 96" class="envelope-svg" aria-hidden="true">
+			<defs>
+				<path
+					id="env-star-filled"
+					d="M0-1 Q0.2-0.2 1 0 Q0.2 0.2 0 1 Q-0.2 0.2 -1 0 Q-0.2-0.2 0-1 Z"
+				/>
+				<path
+					id="env-star-outline"
+					d="M0-1 Q0.24-0.24 1 0 Q0.24 0.24 0 1 Q-0.24 0.24 -1 0 Q-0.24-0.24 0-1 Z"
+					fill="none"
+					stroke="#dbeafe"
+					stroke-width="0.22"
+					stroke-linejoin="round"
+				/>
+			</defs>
+
+			<!-- Rising sparkles emerging from open envelope -->
+			<g class="envelope-burst" fill="#e0f2fe">
+				{burstStars.map((s) => (
+					<g class={`burst-item ${s.cls}`}>
+						<use
+							href={s.filled ? "#env-star-filled" : "#env-star-outline"}
+							transform={`translate(${s.x} ${s.y}) scale(${s.scale})`}
+						/>
+					</g>
+				))}
+			</g>
+
+			<!-- Envelope body -->
+			<g class="envelope-body" fill="#f8fafc">
+				{bodyStars.map((s) => (
+					<use
+						href={s.filled ? "#env-star-filled" : "#env-star-outline"}
+						transform={`translate(${s.x} ${s.y}) scale(${s.scale})`}
+					/>
+				))}
+			</g>
+
+			<!-- Hinged V-flap that flips upward when opened -->
+			<g transform={`translate(0 ${top})`}>
+				<g class="envelope-flap" fill="#f8fafc">
+					{flapStars.map((s) => (
+						<use
+							href={s.filled ? "#env-star-filled" : "#env-star-outline"}
+							transform={`translate(${s.x} ${s.y}) scale(${s.scale})`}
+						/>
+					))}
+				</g>
+			</g>
+		</svg>
+		<span class="envelope-label">Click me!</span>
+	</button>
+
+	<nav
+		id="constellation-contacts"
+		class="constellation-bloom"
+		aria-label="ช่องทางติดต่อ"
+		aria-hidden="true"
+	>
+		<svg viewBox="0 0 220 42" class="constellation-lines" aria-hidden="true">
+			<!-- Left dotted branch -->
+			<circle cx="98" cy="6" r="1.4" class="trail-dot d1" />
+			<circle cx="85" cy="14" r="1.3" class="trail-dot d2" />
+			<circle cx="72" cy="22" r="1.4" class="trail-dot d3" />
+			<circle cx="58" cy="31" r="1.6" class="trail-dot d4" />
+			<!-- Right dotted branch -->
+			<circle cx="122" cy="6" r="1.4" class="trail-dot d1" />
+			<circle cx="135" cy="14" r="1.3" class="trail-dot d2" />
+			<circle cx="148" cy="22" r="1.4" class="trail-dot d3" />
+			<circle cx="162" cy="31" r="1.6" class="trail-dot d4" />
+		</svg>
+
+		<div class="constellation-links">
+			<a
+				href={linkedinUrl}
+				target="_blank"
+				rel="noopener noreferrer"
+				class="star-link star-link-left"
+				tabindex="-1"
+			>
+				<span class="star-glyph" aria-hidden="true">✦</span>
+				<span class="star-name">LinkedIn</span>
+			</a>
+
+			<a
+				href={whatsappUrl}
+				target="_blank"
+				rel="noopener noreferrer"
+				class="star-link star-link-right"
+				tabindex="-1"
+			>
+				<span class="star-glyph" aria-hidden="true">✧</span>
+				<span class="star-name">WhatsApp</span>
+			</a>
+		</div>
+	</nav>
+</div>
+
+<script>
+	const root = document.querySelector<HTMLElement>("[data-envelope-root]");
+	const toggleBtn = root?.querySelector<HTMLButtonElement>("[data-envelope-toggle]");
+	const bloom = root?.querySelector<HTMLElement>("#constellation-contacts");
+	const links = root?.querySelectorAll<HTMLAnchorElement>(".star-link");
+
+	if (root && toggleBtn && bloom) {
+		const setOpen = (open: boolean) => {
+			root.dataset.open = open ? "true" : "false";
+			toggleBtn.setAttribute("aria-expanded", String(open));
+			bloom.setAttribute("aria-hidden", String(!open));
+			links?.forEach((link) => {
+				link.tabIndex = open ? 0 : -1;
+			});
+		};
+
+		toggleBtn.addEventListener("click", () => {
+			const isOpen = root.dataset.open === "true";
+			setOpen(!isOpen);
+		});
+
+		document.addEventListener("click", (event) => {
+			if (root.dataset.open === "true" && !root.contains(event.target as Node)) {
+				setOpen(false);
+			}
+		});
+
+		document.addEventListener("keydown", (event) => {
+			if (event.key === "Escape" && root.dataset.open === "true") {
+				setOpen(false);
+				toggleBtn.focus();
+			}
+		});
+	}
+</script>
+
+<style>
+	.envelope-constellation {
+		position: relative;
+		display: inline-flex;
+		flex-direction: column;
+		align-items: center;
+	}
+
+	.envelope-trigger {
+		appearance: none;
+		border: 0;
+		background: transparent;
+		padding: 6px;
+		margin: 0;
+		cursor: pointer;
+		display: inline-flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 6px;
+		border-radius: 12px;
+		transition:
+			transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+			filter 0.3s ease;
+		animation:
+			envelope-enter 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) 0.35s both,
+			envelope-float 3.8s ease-in-out 1.6s infinite;
+	}
+
+	.envelope-svg {
+		display: block;
+		width: clamp(58px, 10.5vw, 136px);
+		height: auto;
+		overflow: visible;
+		filter: drop-shadow(0 0 12px rgba(147, 197, 253, 0.28));
+		transition:
+			filter 0.35s ease,
+			transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+	}
+
+	/* Flap opening transition around top hinge (y=0 inside translated <g>) */
+	.envelope-flap {
+		transform: scaleY(1);
+		transition:
+			transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+			opacity 0.4s ease;
+	}
+
+	.envelope-constellation[data-open="true"] .envelope-flap {
+		transform: scaleY(-0.82);
+		opacity: 0.92;
+	}
+
+	/* Sparkles bursting out of the opened envelope */
+	.burst-item {
+		opacity: 0;
+		transform: translateY(22px);
+		transition:
+			opacity 0.45s ease,
+			transform 0.6s cubic-bezier(0.2, 0.85, 0.25, 1);
+	}
+
+	.envelope-constellation[data-open="true"] .burst-item {
+		opacity: 0.95;
+		transform: translateY(-6px);
+	}
+
+	.envelope-constellation[data-open="true"] .b1 { transition-delay: 0.14s; }
+	.envelope-constellation[data-open="true"] .b2 { transition-delay: 0.08s; }
+	.envelope-constellation[data-open="true"] .b3 { transition-delay: 0.16s; }
+	.envelope-constellation[data-open="true"] .b4 { transition-delay: 0.2s; }
+	.envelope-constellation[data-open="true"] .b5 { transition-delay: 0.22s; }
+
+	.envelope-trigger:hover,
+	.envelope-trigger:focus-visible {
+		outline: none;
+	}
+
+	.envelope-trigger:hover .envelope-svg,
+	.envelope-trigger:focus-visible .envelope-svg,
+	.envelope-constellation[data-open="true"] .envelope-svg {
+		transform: scale(1.06) translateY(-2px);
+		filter: drop-shadow(0 0 22px rgba(191, 219, 254, 0.72));
+	}
+
+	.envelope-trigger:focus-visible {
+		box-shadow: 0 0 0 1px rgba(147, 197, 253, 0.55);
+	}
+
+	.envelope-trigger:active .envelope-svg {
+		transform: scale(0.96);
+	}
+
+	.envelope-label {
+		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
+		font-size: clamp(0.65rem, 0.85vw, 0.8rem);
+		font-weight: 400;
+		letter-spacing: 0.1em;
+		color: #93c5fd;
+		opacity: 0.85;
+		transition:
+			color 0.25s ease,
+			opacity 0.25s ease,
+			transform 0.25s ease;
+	}
+
+	.envelope-trigger:hover .envelope-label,
+	.envelope-trigger:focus-visible .envelope-label {
+		color: #e0f2fe;
+		opacity: 1;
+	}
+
+	.envelope-constellation[data-open="true"] .envelope-label {
+		opacity: 0;
+		transform: translateY(-4px);
+		pointer-events: none;
+	}
+
+	/* Bloom container floats directly underneath without pushing hands around */
+	.constellation-bloom {
+		position: absolute;
+		top: calc(100% - 18px);
+		left: 50%;
+		transform: translateX(-50%);
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		pointer-events: none;
+		z-index: 5;
+		width: max-content;
+	}
+
+	.envelope-constellation[data-open="true"] .constellation-bloom {
+		pointer-events: auto;
+	}
+
+	.constellation-lines {
+		display: block;
+		width: clamp(160px, 16vw, 220px);
+		height: auto;
+		overflow: visible;
+	}
+
+	.trail-dot {
+		fill: #bfdbfe;
+		opacity: 0;
+		transform-box: fill-box;
+		transform-origin: center;
+		transform: scale(0.3);
+		transition:
+			opacity 0.28s ease,
+			transform 0.28s ease;
+	}
+
+	.envelope-constellation[data-open="true"] .trail-dot {
+		opacity: 0.78;
+		transform: scale(1);
+	}
+
+	.envelope-constellation[data-open="true"] .d1 { transition-delay: 0.08s; }
+	.envelope-constellation[data-open="true"] .d2 { transition-delay: 0.14s; }
+	.envelope-constellation[data-open="true"] .d3 { transition-delay: 0.2s; }
+	.envelope-constellation[data-open="true"] .d4 { transition-delay: 0.26s; }
+
+	.constellation-links {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: clamp(22px, 3vw, 48px);
+		margin-top: 2px;
+	}
+
+	.star-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 7px;
+		padding: 4px 2px;
+		text-decoration: none;
+		color: #e2e8f0;
+		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
+		font-size: clamp(0.76rem, 0.95vw, 0.92rem);
+		letter-spacing: 0.06em;
+		border-bottom: 1px dotted transparent;
+		opacity: 0;
+		transition:
+			opacity 0.35s ease,
+			transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+			color 0.2s ease,
+			border-color 0.2s ease,
+			text-shadow 0.25s ease;
+	}
+
+	.star-link-left {
+		transform: translate(18px, -16px) scale(0.85);
+	}
+
+	.star-link-right {
+		transform: translate(-18px, -16px) scale(0.85);
+	}
+
+	.envelope-constellation[data-open="true"] .star-link {
+		opacity: 1;
+		transform: translate(0, 0) scale(1);
+		transition-delay: 0.26s;
+	}
+
+	.star-glyph {
+		display: inline-block;
+		font-size: 1.05em;
+		color: #f8fafc;
+		text-shadow: 0 0 10px rgba(191, 219, 254, 0.75);
+		transition: transform 0.3s ease, color 0.2s ease;
+	}
+
+	.star-link:hover,
+	.star-link:focus-visible {
+		color: #ffffff;
+		border-bottom-color: rgba(191, 219, 254, 0.75);
+		text-shadow: 0 0 14px rgba(147, 197, 253, 0.75);
+		outline: none;
+	}
+
+	.star-link:hover .star-glyph,
+	.star-link:focus-visible .star-glyph {
+		transform: rotate(45deg) scale(1.22);
+		color: #ffffff;
+	}
+
+	@media (max-width: 560px) {
+		.constellation-lines {
+			display: none;
+		}
+
+		.constellation-bloom {
+			top: calc(100% - 10px);
+		}
+
+		.constellation-links {
+			flex-direction: column;
+			gap: 10px;
+			padding-top: 8px;
+			border-top: 1px dotted transparent;
+			transition: border-color 0.25s ease;
+		}
+
+		.envelope-constellation[data-open="true"] .constellation-links {
+			border-top-color: rgba(191, 219, 254, 0.4);
+		}
+
+		.star-link-left,
+		.star-link-right {
+			transform: translateY(-10px) scale(0.9);
+		}
+	}
+
+	@keyframes envelope-enter {
+		from {
+			opacity: 0;
+			transform: scale(0.85) translateY(8px);
+		}
+		to {
+			opacity: 1;
+			transform: scale(1) translateY(0);
+		}
+	}
+
+	@keyframes envelope-float {
+		0%,
+		100% {
+			transform: translateY(0);
+		}
+		50% {
+			transform: translateY(-6px);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.envelope-trigger,
+		.envelope-flap,
+		.burst-item,
+		.trail-dot,
+		.star-link {
+			animation: none;
+			transition: none;
+		}
+	}
+</style>
