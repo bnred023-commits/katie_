@@ -6,9 +6,9 @@
 <section id="walkthrough" class="wt-section" aria-labelledby="wt-heading" data-walkthrough>
 	<div class="wt-top">
 		<h2 id="wt-heading" class="wt-heading">
-			<span aria-hidden="true">✦</span> INTERACTIVE WALKTHROUGH
+			<span aria-hidden="true">✦</span> VISUAL STORY
 		</h2>
-		<span class="wt-scope-tag">✦ 2 Models · 10 Belts · 58 Computers (JIGs) · 12 Scenes</span>
+		<span class="wt-scope-tag">✦ 2 Models · 10 Belts · 58 PCs · 13 Scenes</span>
 	</div>
 
 	<div class="wt-stage" data-wt-stage>
@@ -44,9 +44,9 @@
 		</div>
 	</div>
 
-	<!-- Clean 1..12 scene selector -->
+	<!-- Clean 1..13 scene selector -->
 	<div class="wt-controls">
-		<div class="wt-dots" data-wt-dots aria-label="Select scene 1 to 12"></div>
+		<div class="wt-dots" data-wt-dots aria-label="Select scene 1 to 13"></div>
 	</div>
 </section>
 
@@ -161,22 +161,19 @@
 		}
 
 		const SCENES: Scene[] = [
-			// 1. Factory Mental Model: 2 Models (10 Belts) -> Sub-Process -> Test Computers (58 PCs / JIGs)
+			// 1. Factory Mental Model (OVERVIEW)
 			{
-				t: "The shop floor: 2 models, 10 belts, 58 inspection computers",
-				e: "In the factory, two product models run across 10 conveyor belts (Model Alpha on 9 belts = 56 PCs; Model Beta on B3 = 2 PCs). Each belt has sub-processes, and inside the target process sit 1 to 8 inspection computers (“JIGs”) saving CSV files separately — taking ~4 hours per working Saturday × 2 (~8 hours/month) to merge by hand.",
-				th: "ในโรงงานมี 2 โมเดลที่วิ่งบน 10 สายพาน (Model Alpha ใช้ 9 Belt = 56 เครื่อง, Model Beta ใช้ B3 = 2 เครื่อง) แต่ละ Belt มีโปรเสสย่อย และในโปรเสสเป้าหมายมีคอมพิวเตอร์ตรวจสอบคุณภาพ (“JIG”) ประจำอยู่ 1–8 เครื่อง รวม 58 เครื่องที่เซฟ CSV แยกกัน ทำให้การรวมมือใช้เวลา ~4 ชม. × 2 วันเสาร์ทำงาน (~8 ชม./เดือน)",
-				kt: "Factory layout: 2 Models (10 Belts) → Process → 58 PCs",
-				d: 9,
+				t: "Overview: 2 models, 10 belts, 58 inspection computers",
+				e: "In the factory, two product models run across 10 conveyor belts (Model Alpha on 9 belts = 56 PCs; Model Beta on B3 = 2 PCs). Each belt has sub-processes, and inside the target process sit 1 to 8 inspection computers (“JIGs”) — 58 computers total saving CSV files separately.",
+				th: "ภาพรวมโรงงาน: มี 2 โมเดลที่วิ่งบน 10 สายพาน (Model Alpha ใช้ 9 Belt = 56 เครื่อง, Model Beta ใช้ B3 = 2 เครื่อง) แต่ละ Belt มีโปรเสสย่อย และในโปรเสสเป้าหมายมีคอมพิวเตอร์ตรวจสอบคุณภาพ (“JIG”) ประจำอยู่ 1–8 เครื่อง รวม 58 เครื่องที่เซฟไฟล์ CSV แยกกัน",
+				kt: "Overview: 2 Models (10 Belts) → Process → 58 PCs",
+				d: 8,
 				svg: () => {
 					const pcCsvRow = (y: number, label: string, d: number) =>
 						`<g class="wt-pop" style="--d:${d.toFixed(2)}s">` +
-						// Left PC badge
 						`<rect x="558" y="${y}" width="96" height="34" rx="2.5" fill="${CARD_DARK}" stroke="${ICE}" stroke-width="1.2"/>` +
 						`<text x="606" y="${y + 21}" text-anchor="middle" font-size="10.5" font-weight="600" fill="${INK}" font-family="${MONO}">${label}</text>` +
-						// Connecting arrow
 						`<path class="wt-flow" d="M658 ${y + 17} L682 ${y + 17}" stroke="${OK}" stroke-width="1.6" fill="none" marker-end="url(#wt-ar)"/>` +
-						// Right separate CSV file badge
 						`<rect x="686" y="${y}" width="66" height="34" rx="2.5" fill="rgba(52,211,153,0.12)" stroke="${OK}" stroke-width="1.2"/>` +
 						`<g transform="translate(694,${y + 8})">` +
 						`<path d="M0 0 h9 l4 4 v14 h-13 z" fill="${CARD_DARK}" stroke="${OK}" stroke-width="1"/>` +
@@ -186,33 +183,27 @@
 						`</g>`;
 
 					return W(
-						// Top badges
 						`<g class="wt-pop" style="--d:0.05s">` +
-							`<rect x="36" y="20" width="166" height="28" rx="2" fill="rgba(251,113,133,0.16)" stroke="${ERR}" stroke-width="1.2" stroke-dasharray="3 2"/>` +
-							`<text x="119" y="38" text-anchor="middle" font-size="12" font-weight="600" fill="#fecdd3" font-family="${MONO}" letter-spacing="1">BEFORE · MANUAL</text>` +
-							`<text x="764" y="38" text-anchor="end" font-size="12" fill="${ICE}" font-family="${MONO}">Factory Floor: 2 Models · 10 Belts · 58 PCs</text>` +
+							`<rect x="36" y="20" width="244" height="28" rx="2" fill="rgba(59,130,246,0.16)" stroke="${ACC}" stroke-width="1.2" stroke-dasharray="3 2"/>` +
+							`<text x="158" y="38" text-anchor="middle" font-size="11.5" font-weight="600" fill="${ICE}" font-family="${MONO}" letter-spacing="0.9">✦ OVERVIEW · FACTORY SETUP</text>` +
+							`<text x="764" y="38" text-anchor="end" font-size="12" fill="${SUB}" font-family="${MONO}">2 Models · 10 Belts · 58 PCs</text>` +
 							`</g>` +
-							// Stage 1: Product Models & Belts
 							`<g class="wt-pop" style="--d:0.18s">` +
 							`<rect x="36" y="72" width="210" height="236" rx="3" fill="${CARD_BG}" stroke="${STROKE_SOFT}" stroke-dasharray="3 3"/>` +
 							`<text x="141" y="98" text-anchor="middle" font-size="12.5" font-weight="600" fill="${ICE}" font-family="${MONO}">1. MODELS &amp; BELTS</text>` +
 							`<text x="141" y="116" text-anchor="middle" font-size="11.5" fill="${SUB}" font-family="${SANS}">2 product lines · 10 belts</text>` +
 							`<line x1="52" y1="128" x2="230" y2="128" stroke="${STROKE_SOFT}" stroke-dasharray="2 3"/>` +
-							// Model Alpha (9 belts)
 							`<rect x="50" y="140" width="182" height="58" rx="2" fill="rgba(59,130,246,0.22)" stroke="${ACC}" stroke-width="1.4"/>` +
 							`<text x="62" y="160" font-size="12" font-weight="600" fill="${INK}" font-family="${MONO}">Model Alpha</text>` +
 							`<text x="220" y="160" text-anchor="end" font-size="10.5" fill="${OK}" font-family="${MONO}">56 PCs</text>` +
 							`<text x="62" y="180" font-size="10.5" fill="${SUB}" font-family="${MONO}">9 Belts: B4–6, B8–13</text>` +
-							// Model Beta (1 belt)
 							`<rect x="50" y="208" width="182" height="54" rx="2" fill="${CARD_DARK}" stroke="${ICE}" stroke-width="1.1"/>` +
 							`<text x="62" y="228" font-size="12" font-weight="600" fill="${INK}" font-family="${MONO}">Model Beta</text>` +
 							`<text x="220" y="228" text-anchor="end" font-size="10.5" fill="${OK}" font-family="${MONO}">2 PCs</text>` +
 							`<text x="62" y="247" font-size="10.5" fill="${MUTED}" font-family="${MONO}">1 Belt: B3</text>` +
 							`<text x="141" y="290" text-anchor="middle" font-size="11" fill="${SUB}" font-family="${MONO}">Total: 10 Belts</text>` +
 							`</g>` +
-							// Clean arrow 1 -> 2
 							AR("M250 190 L286 190", 0.55, true) +
-							// Stage 2: Process inside each belt (neutral & concise)
 							`<g class="wt-pop" style="--d:0.75s">` +
 							`<rect x="290" y="72" width="212" height="236" rx="3" fill="${CARD_BG}" stroke="${STROKE_SOFT}" stroke-dasharray="3 3"/>` +
 							`<text x="396" y="98" text-anchor="middle" font-size="12.5" font-weight="600" fill="${ICE}" font-family="${MONO}">2. PROCESS</text>` +
@@ -226,9 +217,7 @@
 							`<text x="396" y="255" text-anchor="middle" font-size="11.5" fill="${MUTED}" font-family="${MONO}">Process 3</text>` +
 							`<text x="396" y="290" text-anchor="middle" font-size="11" fill="${SUB}" font-family="${MONO}">Selected process</text>` +
 							`</g>` +
-							// Arrow 2 -> 3 emerging directly from Target Process
 							AR("M484 204 L542 204", 1.15, true) +
-							// Stage 3: Separate PCs -> separate CSV files to pull
 							`<g class="wt-pop" style="--d:1.35s">` +
 							`<rect x="546" y="72" width="218" height="236" rx="3" fill="${CARD_BG}" stroke="${OK}" stroke-dasharray="3 3"/>` +
 							`<text x="655" y="98" text-anchor="middle" font-size="12.5" font-weight="600" fill="${OK}" font-family="${MONO}">3. INSPECTION PCs</text>` +
@@ -239,11 +228,69 @@
 							pcCsvRow(186, "PC · JIG 2", 1.72) +
 							pcCsvRow(230, "PC · JIG 3..8", 1.94) +
 							`<text class="wt-pop" style="--d:2.2s" x="655" y="291" text-anchor="middle" font-size="11" font-weight="600" fill="${OK}" font-family="${MONO}">58 separate CSV folders to pull</text>` +
-							// Bottom Pain Point Banner
 							`<g class="wt-pop" style="--d:2.45s">` +
-							`<rect x="36" y="336" width="728" height="72" rx="3" fill="rgba(251,113,133,0.14)" stroke="${ERR}" stroke-dasharray="3 3"/>` +
-							`<text x="400" y="366" text-anchor="middle" font-size="15" font-weight="600" fill="#fecdd3" font-family="${MONO}">Each of the 58 computers saves CSV files in its own folder</text>` +
-							`<text x="400" y="391" text-anchor="middle" font-size="13.5" fill="${ERR}" font-family="${MONO}">Manual gathering &amp; merging: ~4 hrs / working Saturday × 2 = ~8 hrs / month</text>` +
+							`<rect x="36" y="344" width="728" height="58" rx="3" fill="rgba(59,130,246,0.12)" stroke="${ACC}" stroke-dasharray="3 3"/>` +
+							`<text x="400" y="370" text-anchor="middle" font-size="14" font-weight="600" fill="${INK}" font-family="${MONO}">✦ Goal: pull &amp; summarize monthly CSVs from all 58 inspection PCs</text>` +
+							`<text x="400" y="391" text-anchor="middle" font-size="12" fill="${SUB}" font-family="${MONO}">Next → see how the old Bash script workflow handled this before automation</text>` +
+							`</g>`
+					);
+				},
+			},
+
+			// 2. BEFORE · MANUAL (Old Bash Script -> One Large Mixed Folder)
+			{
+				t: "Before: Bash script dump & ~8 hours/month of manual sorting",
+				e: "Previously, a Bash script gathered CSV files from the inspection PCs into one large mixed folder. Staff then sorted and merged them by hand — about 4 hours each working Saturday, twice a month (~8 hours/month total).",
+				th: "แบบเดิม: สคริปต์ Bash กวาดไฟล์ CSV จากเครื่องตรวจสอบมารวมไว้ในโฟลเดอร์ใหญ่ก้อนเดียว จากนั้นพนักงานต้องมานั่งคัดแยกและรวมไฟล์ด้วยมือประมาณ 4 ชั่วโมงต่อวันเสาร์ทำงาน (เดือนละ 2 เสาร์ = ~8 ชั่วโมง/เดือน)",
+				kt: "Before: Bash script dump → ~4 hrs × 2 Saturdays (~8 hrs/mo)",
+				d: 8,
+				svg: () => {
+					const groupPc = (x: number, y: number, title: string, sub: string, c: string, d: number) =>
+						`<g class="wt-pop" style="--d:${d.toFixed(2)}s" transform="translate(${x},${y})">` +
+						`<rect width="124" height="54" rx="3" fill="${CARD_DARK}" stroke="${c}" stroke-width="1.5"/>` +
+						`<rect x="5" y="5" width="114" height="34" rx="1.5" fill="rgba(59,130,246,0.1)"/>` +
+						`<text x="62" y="22" text-anchor="middle" font-size="11.5" font-weight="600" fill="${c}" font-family="${MONO}">${title}</text>` +
+						`<text x="62" y="35" text-anchor="middle" font-size="9.5" fill="${SUB}" font-family="${MONO}">${sub}</text>` +
+						`<rect x="52" y="54" width="20" height="5" fill="${c}" opacity="0.85"/>` +
+						`<rect x="40" y="59" width="44" height="2.5" rx="1" fill="${c}" opacity="0.85"/>` +
+						`</g>`;
+					const csvDoc = (x: number, y: number, d: number, rot: number) =>
+						`<g class="wt-pop" style="--d:${d.toFixed(2)}s" transform="translate(${x},${y}) rotate(${rot})">` +
+						`<rect width="28" height="35" rx="2" fill="${CARD_DARK}" stroke="${STROKE_SOFT}" stroke-width="1"/>` +
+						`<text x="14" y="21" text-anchor="middle" font-size="8.5" fill="${ICE}" font-family="${MONO}">CSV</text></g>`;
+					const pile: [number, number, number][] = [
+						[520, 142, -8],
+						[562, 152, 11],
+						[606, 140, -14],
+						[652, 154, 6],
+						[530, 190, 9],
+						[578, 200, -6],
+						[628, 188, 13],
+						[674, 202, -9],
+						[546, 236, -11],
+						[600, 244, 8],
+						[652, 236, -5],
+					];
+					return W(
+						`<g class="wt-pop" style="--d:0.05s">` +
+							`<rect x="36" y="20" width="166" height="28" rx="2" fill="rgba(251,113,133,0.16)" stroke="${ERR}" stroke-width="1.2" stroke-dasharray="3 2"/>` +
+							`<text x="119" y="38" text-anchor="middle" font-size="12" font-weight="600" fill="#fecdd3" font-family="${MONO}" letter-spacing="1">BEFORE · MANUAL</text>` +
+							`</g>` +
+							groupPc(36, 98, "Model Alpha", "9 Belts · 56 PCs", ACC, 0.15) +
+							groupPc(36, 214, "Model Beta", "1 Belt · 2 PCs", OK, 0.35) +
+							AR("M166 128 L254 190", 0.5, true) +
+							AR("M166 244 L254 206", 0.62, true) +
+							BX(258, 154, 168, 88, ERR, "Bash script", "#!/bin/bash", 0.72, CARD_DARK, "#fecdd3", WARN) +
+							AR("M430 198 L492 198", 0.95, true) +
+							`<g class="wt-pop" style="--d:1.0s">` +
+							`<path d="M498 84 h76 l12 14 h174 v206 h-262 z" fill="${CARD_BG}" stroke="${WARN}" stroke-dasharray="3 3"/>` +
+							`<text x="516" y="122" font-size="13.5" font-weight="600" fill="${WARN}" font-family="${MONO}">One large mixed folder</text>` +
+							`</g>` +
+							pile.map((p, idx) => csvDoc(p[0], p[1], 1.15 + idx * 0.08, p[2])).join("") +
+							`<g class="wt-pop" style="--d:2.15s">` +
+							`<rect x="36" y="346" width="728" height="62" rx="3" fill="rgba(251,113,133,0.14)" stroke="${ERR}" stroke-dasharray="3 3"/>` +
+							`<text x="400" y="373" text-anchor="middle" font-size="15" font-weight="600" fill="#fecdd3" font-family="${MONO}">Manual sorting: ~4 hrs / working Saturday × 2 Saturdays</text>` +
+							`<text x="400" y="396" text-anchor="middle" font-size="13.5" fill="${ERR}" font-family="${MONO}">= ~8 hours every month lost to sorting by hand</text>` +
 							`</g>`
 					);
 				},

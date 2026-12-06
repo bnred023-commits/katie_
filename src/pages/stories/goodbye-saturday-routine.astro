@@ -7,6 +7,8 @@ import Layout from "../../layouts/Layout.astro";
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const backUrl = `${base}/#projects-stage`;
 const nextUrl = `${base}/stories/scan-it-stock-it`;
+// TODO: เปลี่ยนเป็น URL จริงเมื่ออัปโหลดโปรเจกต์ C# ขึ้น GitHub แล้ว
+const githubRepoUrl = "https://github.com/bnred023-commits/saturday-summary-engine";
 ---
 
 <Layout title="Goodbye, Saturday Routine — Katie">
@@ -25,291 +27,51 @@ const nextUrl = `${base}/stories/scan-it-stock-it`;
 					<span class="story-code">FACTORY STORIES · EP. 01</span>
 				</nav>
 
-				<!-- Story Header -->
+				<!-- Clean Editorial Header -->
 				<header class="story-header">
 					<p class="story-kicker">
 						<span aria-hidden="true">✦</span> EPISODE 01 · OFFLINE EDITION <span aria-hidden="true">✧</span>
 					</p>
 					<h1 class="story-title">Goodbye, Saturday Routine</h1>
 					<p class="story-lead">
-						Automated the collection and summarization of monthly inspection CSV files from 58 inspection
-						computers across 10 belts (2 product models) on NAS into 24 structured CSV/TXT outputs and SQL
-						Server — saving ~8 hours/month of manual Saturday work (~4 hrs × 2 working Saturdays).
+						Two Saturdays every month used to disappear into sorting CSV files from 58 factory computers by hand.
+						I built a C# console app to collect, summarize, and load them into SQL Server before the morning shift begins.
 					</p>
-
-					<dl class="story-meta">
-						<div class="meta-cell">
-							<dt>Language</dt>
-							<dd>C#</dd>
-						</div>
-						<div class="meta-cell">
-							<dt>Tech</dt>
-							<dd>.NET (Console App), Task Scheduler, MSSQL, File I/O (CSV/TXT), Network Share (NAS)</dd>
-						</div>
-						<div class="meta-cell">
-							<dt>Scale</dt>
-							<dd>2 Models · 10 Belts · 58 PCs · 07:00 Daily → 24 Files + MSSQL</dd>
-						</div>
-					</dl>
-
-					<!-- Quick Jump Bar -->
-					<nav class="quick-jump" aria-label="Jump to section">
-						<span class="jump-label" aria-hidden="true">✦ jump to</span>
-						<a href="#walkthrough">Walkthrough</a>
-						<span class="jump-sep" aria-hidden="true">·</span>
-						<a href="#pipeline">Pipeline</a>
-						<span class="jump-sep" aria-hidden="true">·</span>
-						<a href="#how-it-works">How it works</a>
-						<span class="jump-sep" aria-hidden="true">·</span>
-						<a href="#before-after">Before &amp; After</a>
-						<span class="jump-sep" aria-hidden="true">·</span>
-						<a href="#strengths-limits">Strengths &amp; Limits</a>
-					</nav>
+					<div class="story-stack-row">
+						<p class="story-stack">
+							<span>C#</span>
+							<span aria-hidden="true">·</span>
+							<span>.NET Console</span>
+							<span aria-hidden="true">·</span>
+							<span>MSSQL</span>
+							<span aria-hidden="true">·</span>
+							<span>NAS</span>
+							<span aria-hidden="true">·</span>
+							<span>CSV / TXT</span>
+							<span aria-hidden="true">·</span>
+							<span>Task Scheduler</span>
+						</p>
+						<a
+							href={githubRepoUrl}
+							class="github-link"
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							<svg class="github-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+								<path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z" />
+							</svg>
+							<span>view on github</span>
+							<span class="github-arrow" aria-hidden="true">↗</span>
+						</a>
+					</div>
 				</header>
 			</div>
 
-			<!-- 12-Scene Midnight Star Interactive Walkthrough -->
+			<!-- Centerpiece: 13-Scene Visual Story -->
 			<SaturdayWalkthrough />
 
-			<!-- Animated Dot Flow Diagram + Live Simulation -->
-			<section id="pipeline" class="flow-section" aria-labelledby="flow-heading">
-				<div class="section-label-row">
-					<h2 id="flow-heading" class="section-label">
-						<span aria-hidden="true">✦</span> ARCHITECTURE OVERVIEW &amp; SIMULATION
-					</h2>
-					<button type="button" class="sim-btn" data-run-sim>
-						<span aria-hidden="true">✦</span> run simulation
-					</button>
-				</div>
-
-				<div class="flow-frame">
-					<svg
-						viewBox="0 0 940 278"
-						class="flow-svg"
-						role="img"
-						aria-label="แผนภาพการดึงไฟล์ CSV จากคอมพิวเตอร์ตรวจสอบ 56 เครื่องบน 9 สายพานผ่านโปรแกรม C# .NET รวมเป็นไฟล์สรุปราย Belt, ไฟล์ Master และนำเข้าฐานข้อมูล MSSQL"
-					>
-						<defs>
-							<path
-								id="flow-star"
-								d="M0-1 Q0.2-0.2 1 0 Q0.2 0.2 0 1 Q-0.2 0.2 -1 0 Q-0.2-0.2 0-1 Z"
-							/>
-							<path
-								id="flow-star-o"
-								d="M0-1 Q0.24-0.24 1 0 Q0.24 0.24 0 1 Q-0.24 0.24 -1 0 Q-0.24-0.24 0-1 Z"
-								fill="none"
-								stroke="#dbeafe"
-								stroke-width="0.22"
-							/>
-							<path id="p-b1" d="M 206 54 C 260 54, 260 139, 314 139" />
-							<path id="p-b2" d="M 206 139 L 314 139" />
-							<path id="p-bn" d="M 206 224 C 260 224, 260 139, 314 139" />
-							<path id="p-out-files" d="M 554 118 C 606 118, 606 74, 658 74" />
-							<path id="p-out-db" d="M 554 160 C 606 160, 606 204, 658 204" />
-							<path id="p-files-db" d="M 788 124 L 788 152" />
-						</defs>
-
-						<!-- Dotted connector lines -->
-						<g fill="none" stroke="rgba(191, 219, 254, 0.36)" stroke-width="1.4" stroke-dasharray="2 6" stroke-linecap="round">
-							<use href="#p-b1" />
-							<use href="#p-b2" />
-							<use href="#p-bn" />
-							<use href="#p-out-files" />
-							<use href="#p-out-db" />
-							<use href="#p-files-db" />
-						</g>
-
-						<!-- Animated traveling ✦ ✧ data packets -->
-						<g class="flow-packets">
-							<use href="#flow-star" transform="scale(5.0)" fill="#f8fafc">
-								<animateMotion dur="2.7s" repeatCount="indefinite" begin="0s">
-									<mpath href="#p-b1" />
-								</animateMotion>
-							</use>
-							<use href="#flow-star-o" transform="scale(4.5)">
-								<animateMotion dur="2.3s" repeatCount="indefinite" begin="0.7s">
-									<mpath href="#p-b2" />
-								</animateMotion>
-							</use>
-							<use href="#flow-star" transform="scale(5.0)" fill="#93c5fd">
-								<animateMotion dur="2.7s" repeatCount="indefinite" begin="1.4s">
-									<mpath href="#p-bn" />
-								</animateMotion>
-							</use>
-							<use href="#flow-star" transform="scale(5.4)" fill="#6ee7b7">
-								<animateMotion dur="2.0s" repeatCount="indefinite" begin="0.3s">
-									<mpath href="#p-out-files" />
-								</animateMotion>
-							</use>
-							<use href="#flow-star" transform="scale(5.2)" fill="#93c5fd">
-								<animateMotion dur="2.2s" repeatCount="indefinite" begin="1.0s">
-									<mpath href="#p-out-db" />
-								</animateMotion>
-							</use>
-							<use href="#flow-star-o" transform="scale(3.8)">
-								<animateMotion dur="1.6s" repeatCount="indefinite" begin="0.4s">
-									<mpath href="#p-files-db" />
-								</animateMotion>
-							</use>
-						</g>
-
-						<!-- Column 1: NAS Source Tree (2 Models · 10 Belts = 58 Computers / JIGs) -->
-						<g>
-							<rect x="20" y="26" width="186" height="56" fill="rgba(12,29,82,0.34)" stroke="rgba(52,211,153,0.45)" stroke-dasharray="2 4" />
-							<text x="113" y="46" text-anchor="middle" fill="#f8fafc" font-size="11.2" font-family="ui-monospace, monospace" font-weight="600">✦ Alpha · B4–B6 (18 PCs)</text>
-							<text x="113" y="61" text-anchor="middle" fill="#6ee7b7" font-size="9.2" font-family="ui-monospace, monospace">Process → JIGs → Program</text>
-							<text x="113" y="74" text-anchor="middle" fill="#cbd5e1" font-size="8.8" font-family="ui-monospace, monospace">YYYYMM*.csv on NAS</text>
-
-							<rect x="20" y="111" width="186" height="56" fill="rgba(12,29,82,0.34)" stroke="rgba(52,211,153,0.45)" stroke-dasharray="2 4" />
-							<text x="113" y="131" text-anchor="middle" fill="#f8fafc" font-size="11.2" font-family="ui-monospace, monospace" font-weight="600">✧ Alpha · B8–B13 (38 PCs)</text>
-							<text x="113" y="146" text-anchor="middle" fill="#6ee7b7" font-size="9.2" font-family="ui-monospace, monospace">Current month filter</text>
-							<text x="113" y="159" text-anchor="middle" fill="#fda4af" font-size="8.8" font-family="ui-monospace, monospace">Skip *_test.csv first</text>
-
-							<rect x="20" y="196" width="186" height="56" fill="rgba(12,29,82,0.34)" stroke="rgba(52,211,153,0.45)" stroke-dasharray="2 4" />
-							<text x="113" y="216" text-anchor="middle" fill="#f8fafc" font-size="11.2" font-family="ui-monospace, monospace" font-weight="600">✦ Beta · B3 (2 PCs)</text>
-							<text x="113" y="231" text-anchor="middle" fill="#93c5fd" font-size="9.2" font-family="ui-monospace, monospace">2nd model · 1 belt</text>
-							<text x="113" y="244" text-anchor="middle" fill="#cbd5e1" font-size="8.8" font-family="ui-monospace, monospace">58 Computers total</text>
-						</g>
-
-						<!-- Column 2: C# .NET Summary Engine (Selection-Box Highlight) -->
-						<g>
-							<rect x="314" y="76" width="240" height="126" fill="rgba(59,130,246,0.2)" />
-							<line x1="314" y1="66" x2="314" y2="202" stroke="#3b82f6" stroke-width="2.2" />
-							<circle cx="314" cy="62" r="5" fill="#3b82f6" />
-							<line x1="554" y1="76" x2="554" y2="212" stroke="#3b82f6" stroke-width="2.2" />
-							<circle cx="554" cy="216" r="5" fill="#3b82f6" />
-							<text x="434" y="100" text-anchor="middle" fill="#6ee7b7" font-size="9.5" font-family="ui-monospace, monospace" letter-spacing="1.4">07:00 SCHEDULED · C# .NET</text>
-							<text x="434" y="123" text-anchor="middle" fill="#ffffff" font-size="13.5" font-family="ui-monospace, monospace" font-weight="600">✦ Summary Engine</text>
-							<text x="434" y="145" text-anchor="middle" fill="#dbeafe" font-size="9.6" font-family="ui-monospace, monospace">1. config.json (10 Belts · 58 PCs)</text>
-							<text x="434" y="163" text-anchor="middle" fill="#dbeafe" font-size="9.6" font-family="ui-monospace, monospace">2. StreamWriter + Atomic .tmp</text>
-							<text x="434" y="181" text-anchor="middle" fill="#93c5fd" font-size="9.6" font-family="ui-monospace, monospace">3. Per-Belt → Master + run_log</text>
-						</g>
-
-						<!-- Column 3A: Output Folders (CSV & TXT) -->
-						<g>
-							<rect x="658" y="24" width="260" height="100" fill="rgba(16,185,129,0.1)" stroke="rgba(52,211,153,0.52)" stroke-dasharray="2 4" />
-							<text x="788" y="48" text-anchor="middle" fill="#6ee7b7" font-size="9.5" font-family="ui-monospace, monospace" letter-spacing="1.4">24 OUTPUT FILES</text>
-							<text x="788" y="70" text-anchor="middle" fill="#ffffff" font-size="13" font-family="ui-monospace, monospace" font-weight="600">✦ Master + Belt Files</text>
-							<text x="788" y="90" text-anchor="middle" fill="#cbd5e1" font-size="9.5" font-family="ui-monospace, monospace">10 × sumdata_BeltN .csv/.txt</text>
-							<text x="788" y="106" text-anchor="middle" fill="#dbeafe" font-size="9.5" font-family="ui-monospace, monospace">2 × Master sumdata .csv/.txt</text>
-						</g>
-
-						<!-- Column 3B: MSSQL Database -->
-						<g>
-							<rect x="658" y="152" width="260" height="100" fill="rgba(59,130,246,0.1)" stroke="rgba(147,197,253,0.45)" stroke-dasharray="2 4" />
-							<text x="788" y="176" text-anchor="middle" fill="#93c5fd" font-size="9.5" font-family="ui-monospace, monospace" letter-spacing="1.4">IDEMPOTENT DB IMPORT</text>
-							<text x="788" y="198" text-anchor="middle" fill="#f1f5f9" font-size="13" font-family="ui-monospace, monospace" font-weight="600">✦ MSSQL (SQL Server)</text>
-							<text x="788" y="218" text-anchor="middle" fill="#cbd5e1" font-size="9.5" font-family="ui-monospace, monospace">Upsert / NOT EXISTS (0 dupes)</text>
-							<text x="788" y="234" text-anchor="middle" fill="#93c5fd" font-size="9.5" font-family="ui-monospace, monospace">UnitID · StationID · Line · Result</text>
-						</g>
-					</svg>
-
-					<!-- Live fictional console output -->
-					<div class="console-box" aria-live="polite">
-						<div class="console-header">
-							<span>✦ sumdata-engine.exe — simulated offline run log (fictionalized)</span>
-							<span class="console-status" data-sim-status>READY</span>
-						</div>
-						<pre class="console-log" data-sim-log>Press "✦ run simulation" to trace config.json scanning across 58 computers (2 models · 10 belts), streaming CSV merge, and MSSQL upsert.</pre>
-					</div>
-				</div>
-			</section>
-
-			<!-- Folder Structure & Step-by-Step Pipeline -->
-			<section id="how-it-works" class="structure-section" aria-labelledby="structure-heading">
-				<h2 id="structure-heading" class="section-label">
-					<span aria-hidden="true">✧</span> HOW IT WORKS — STEP BY STEP
-				</h2>
-
-				<div class="structure-grid">
-					<div class="tree-box">
-						<p class="tree-label">✦ INPUT &amp; OUTPUT STRUCTURE (FICTIONALIZED)</p>
-						<pre class="tree-code">\\FACTORY-NAS\Inspection_Data\
-├─ BELT3\                     (Model Beta · 2 PCs)
-├─ BELT4\ .. BELT13\          (Model Alpha · 9 belts · 56 PCs)
-│  └─ Process_QC\
-│     └─ JIG1\ .. JIG8\       (58 computers total)
-│        └─ PROG-A01\
-│           ├─ 20260110_3G.csv   ✓ current month
-│           ├─ 20260110_test.csv ✕ skipped before read
-│           └─ 20251231_3G.csv   ✕ previous month
-
-Output\Sumdata_ModelAlpha &amp; ModelBeta\
-├─ Belt3 .. Belt13\
-│  ├─ sumdata_BeltN_20260110.csv  (atomic .tmp → move)
-│  └─ sumdata_BeltN_20260110.txt  (overwrite copy)
-├─ logs\
-│  └─ run_log_20260110.txt        ✧ audit log on Center
-├─ sumdata_20260110.csv           ✦ model master CSV
-└─ sumdata_20260110.txt           ✦ model master TXT</pre>
-					</div>
-
-					<ol class="steps-box">
-						<li>
-							<span class="step-num">01</span>
-							<div>
-								<strong>07:00 Shift-Gap Trigger &amp; <code>config.json</code></strong>
-								<p>Windows Task Scheduler triggers the app at 07:00 a.m. (between 05:20 night &amp; 08:00 morning shifts) and loads both models, 10 belts, and 58 computers from <code>config.json</code> with zero recompile.</p>
-							</div>
-						</li>
-						<li>
-							<span class="step-num">02</span>
-							<div>
-								<strong>Filter Monthly CSVs &amp; Skip <code>*_test.csv</code></strong>
-								<p>Uses <code>Asia/Bangkok</code> timezone and <code>Directory.EnumerateFiles</code> for <code>YYYYMM*.csv</code>, excluding <code>*_test.csv</code> by filename before opening.</p>
-							</div>
-						</li>
-						<li>
-							<span class="step-num">03</span>
-							<div>
-								<strong>Stream Rows with 1 Unified Header</strong>
-								<p>Writes one standardized header via <code>StreamWriter</code>, then streams every computer’s data with <code>File.ReadLines().Skip(1)</code> to drop duplicate header rows and blank lines.</p>
-							</div>
-						</li>
-						<li>
-							<span class="step-num">04</span>
-							<div>
-								<strong>Atomic Two-Tier Output (24 Files + <code>run_log.txt</code>)</strong>
-								<p>Writes to <code>.tmp</code> before moving into place (preventing partial files), overwrites <code>.txt</code> mirrors cleanly, merges only the current run’s belt list into each model master, and writes <code>run_log_YYYYMMDD.txt</code> on Center.</p>
-							</div>
-						</li>
-						<li>
-							<span class="step-num">05</span>
-							<div>
-								<strong>Idempotent Import into SQL Server (MSSQL)</strong>
-								<p>Upserts normalized master rows into SQL Server via C# .NET with duplicate checks (<code>NOT EXISTS</code> on Date + Time + UnitID) so re-runs never duplicate records.</p>
-							</div>
-						</li>
-					</ol>
-				</div>
-
-				<!-- Resilient NAS Scanning Strip -->
-				<div class="safety-strip">
-					<div class="safety-head">
-						<span class="safety-kicker">✦ RESILIENT NAS TRAVERSAL &amp; CENTER AUDIT LOG</span>
-						<span class="safety-sub">One unreachable station never crashes the batch</span>
-					</div>
-					<div class="safety-flow">
-						<div class="safety-node">
-							<strong>1. Check each JIG (58 PCs)</strong>
-							<span>Runs at 07:00 shift gap · verifies <code>Directory.Exists</code></span>
-						</div>
-						<span class="safety-arrow" aria-hidden="true">→</span>
-						<div class="safety-node safety-ok">
-							<strong>✓ Accessible</strong>
-							<span>Skip <code>*_test.csv</code>, stream via <code>ReadLines().Skip(1)</code> into atomic <code>.tmp</code></span>
-						</div>
-						<span class="safety-arrow" aria-hidden="true">/</span>
-						<div class="safety-node safety-warn">
-							<strong>! Missing / Locked</strong>
-							<span>Record <code>[SKIP]</code>/<code>[WARN]</code> into <code>Center/logs/run_log_YYYYMMDD.txt</code> &amp; continue</span>
-						</div>
-					</div>
-				</div>
-			</section>
-
-			<!-- Before vs After -->
-			<section id="before-after" class="compare-section" aria-labelledby="compare-heading">
+			<!-- Before vs After (2-column comparison) -->
+			<section class="compare-section" aria-labelledby="compare-heading">
 				<h2 id="compare-heading" class="section-label">
 					<span aria-hidden="true">✧</span> BEFORE &amp; AFTER
 				</h2>
@@ -318,9 +80,9 @@ Output\Sumdata_ModelAlpha &amp; ModelBeta\
 					<div class="compare-card compare-before">
 						<h3 class="compare-title">✧ Before — Manual Saturday Routine</h3>
 						<ul class="compare-list">
-							<li>Manually collecting and merging CSV files across <strong>58 computer (JIG) folders</strong> on 10 belts took <strong>~4 hours per working Saturday × 2 Saturdays/month (~8 hours/month)</strong>.</li>
-							<li>Easy to accidentally include <code>*_test.csv</code> helper files or duplicate headers in the middle of merged sheets.</li>
-							<li>Re-running merges risked mixing stale belt summaries, leaving partial files on network drops, or duplicating rows in exports and DB tables.</li>
+							<li>Sorting and merging CSV files from 58 computers across 10 belts took ~4 hours every working Saturday (~8 hours/month).</li>
+							<li>Easy to accidentally pull in <code>*_test.csv</code> files or leave duplicate header rows inside merged sheets.</li>
+							<li>Inspection data stayed unorganized until a working Saturday, with a high risk of missing a station folder.</li>
 						</ul>
 					</div>
 
@@ -329,41 +91,51 @@ Output\Sumdata_ModelAlpha &amp; ModelBeta\
 						<span class="selection-handle handle-br" aria-hidden="true"></span>
 						<h3 class="compare-title">✦ After — Automated 07:00 C# Engine</h3>
 						<ul class="compare-list">
-							<li>Scheduled at <strong>07:00 a.m.</strong> (quiet shift gap) via <strong>Task Scheduler</strong> — streams all <strong>58 computers (10 belts)</strong> into <strong>24 atomic CSV/TXT files</strong> and <strong>MSSQL</strong> before the 08:00 shift.</li>
-							<li>Driven by external <code>config.json</code>, saves persistent <code>run_log_YYYYMMDD.txt</code> on Center, and stays duplicate-safe on re-runs.</li>
-							<li><strong>Saves ~8 hours/month</strong> of repetitive weekend work — giving Saturdays back.</li>
+							<li>Runs automatically at 07:00 via Task Scheduler (between shifts), merging all 58 computers into 24 CSV/TXT summaries and SQL Server before 08:00.</li>
+							<li>Reads belts and stations from <code>config.json</code>, skips <code>*_test.csv</code>, writes a daily <code>run_log.txt</code>, and handles re-runs without duplicating rows.</li>
+							<li>Saves ~8 hours/month of repetitive weekend work — giving Saturdays back.</li>
 						</ul>
 					</div>
 				</div>
-			</section>
 
-			<!-- Strengths & Limits -->
-			<section id="strengths-limits" class="limits-section" aria-labelledby="limits-heading">
-				<h2 id="limits-heading" class="section-label">
-					<span aria-hidden="true">✦</span> STRENGTHS &amp; LIMITS
-				</h2>
+				<!-- Single minimalist inline toggle for curious devs -->
+				<details class="dev-drawer">
+					<summary class="dev-toggle">
+						<span aria-hidden="true">✧</span>
+						<span class="toggle-closed">inspect folder tree &amp; live console simulation</span>
+						<span class="toggle-open">hide folder tree &amp; console simulation</span>
+					</summary>
 
-				<div class="limits-grid">
-					<div class="limit-card limit-strength">
-						<h3 class="limit-title">✦ Strengths</h3>
-						<ul class="limit-list">
-							<li>External <code>config.json</code> (<code>BeltJigMap</code>) — adding or pausing any of the 10 belts or 58 computers needs zero recompilation.</li>
-							<li>Scheduled at 07:00 a.m. during the shift gap with persistent <code>run_log_YYYYMMDD.txt</code> saved on Center for easy audit trails.</li>
-							<li>Fast streaming I/O + atomic <code>.tmp → move</code> writes and overwrite-safe <code>.txt</code> mirrors prevent partial or doubled files.</li>
-							<li>Idempotent MSSQL import (duplicate check on Date + Time + UnitID) makes re-running safe anytime.</li>
-						</ul>
+					<div class="dev-panel">
+						<div class="tree-col">
+							<p class="panel-label">✦ NAS INPUT &amp; OUTPUT TREE (FICTIONALIZED)</p>
+							<pre class="tree-code">\\FACTORY-NAS\Inspection_Data\
+├─ BELT3\                  (Model Beta · 2 PCs)
+├─ BELT4\ .. BELT13\       (Model Alpha · 56 PCs)
+│  └─ Process_QC\
+│     └─ JIG1\ .. JIG8\
+│        └─ PROG-A01\
+│           ├─ 20260110_3G.csv   ✓ read
+│           ├─ 20260110_test.csv ✕ skipped
+│           └─ 20251231_3G.csv   ✕ other month
+
+Output\
+├─ Belt3 .. Belt13\        (sumdata_BeltN .csv/.txt)
+├─ logs\run_log_20260110.txt
+└─ sumdata_20260110 .csv / .txt (master)</pre>
+						</div>
+
+						<div class="sim-col">
+							<div class="sim-head">
+								<p class="panel-label">✦ SIMULATED 07:00 RUN</p>
+								<button type="button" class="sim-btn" data-run-sim>
+									<span aria-hidden="true">✦</span> run
+								</button>
+							</div>
+							<pre class="console-log" data-sim-log>Click "✦ run" to preview the offline 07:00 console output.</pre>
+						</div>
 					</div>
-
-					<div class="limit-card limit-tradeoff">
-						<h3 class="limit-title">✧ Limits &amp; Assumptions</h3>
-						<ul class="limit-list">
-							<li>If NAS folder paths or program folder names change, <code>config.json</code> must be updated accordingly.</li>
-							<li>Source CSV filenames must follow the <code>YYYYMM*.csv</code> prefix convention to match the monthly scan.</li>
-							<li>Assumes each inspection computer exports columns in a consistent order matching the unified header template.</li>
-							<li>Designed for offline factory LAN execution with direct read/write access to the shared NAS.</li>
-						</ul>
-					</div>
-				</div>
+				</details>
 			</section>
 		</div>
 
@@ -385,7 +157,6 @@ Output\Sumdata_ModelAlpha &amp; ModelBeta\
 <script>
 	const runBtn = document.querySelector<HTMLButtonElement>("[data-run-sim]");
 	const logEl = document.querySelector<HTMLElement>("[data-sim-log]");
-	const statusEl = document.querySelector<HTMLElement>("[data-sim-status]");
 	const layerFar = document.querySelector<HTMLElement>("[data-layer-far]");
 	const layerNear = document.querySelector<HTMLElement>("[data-layer-near]");
 	const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -407,18 +178,16 @@ Output\Sumdata_ModelAlpha &amp; ModelBeta\
 		);
 	}
 
-	if (runBtn && logEl && statusEl) {
+	if (runBtn && logEl) {
 		const lines = [
-			"[07:00:00] ✦ Task Scheduler triggered run (quiet shift gap · Asia/Bangkok)",
-			"[07:00:00]   Loaded config.json: 2 models · 10 belts · 58 computers · skip *_test.csv",
-			"[07:00:01] [OK]   Alpha · B4–B5 (12 PCs): 1,050 rows -> atomic .tmp → .csv/.txt",
-			"[07:00:02] [SKIP] Folder not found: \\\\FACTORY-NAS\\Inspection_Data\\BELT6\\Process_QC\\JIG8\\PROG-A01 (logged)",
-			"[07:00:02] [OK]   Alpha · B6–B13 (44 PCs): 3,810 rows -> per-belt .csv/.txt",
-			"[07:00:02] [OK]   Beta  · B3 (2 PCs): 180 rows -> sumdata_Belt3 .csv/.txt",
-			"[07:00:03] [DONE] Model masters written atomically: 5,040 rows (24 files total)",
-			"[07:00:03] [DB]   MSSQL [InspectionDB]: upserted 5,040 rows (0 duplicates) ✓",
-			"[07:00:03] [LOG]  Saved Center/logs/run_log_20260110.txt",
-			"[07:00:03] ✓ Ready before 08:00 shift — ~8 hrs/month of Saturday work saved! ✧",
+			"[07:00:00] Loaded config.json (2 models · 10 belts · 58 PCs)",
+			"[07:00:01] [OK]   Alpha · B4–B5 (12 PCs): 1,050 rows",
+			"[07:00:02] [SKIP] Missing: .../BELT6/Process_QC/JIG8/PROG-A01",
+			"[07:00:02] [OK]   Alpha · B6–B13 (44 PCs): 3,810 rows",
+			"[07:00:02] [OK]   Beta  · B3 (2 PCs): 180 rows",
+			"[07:00:03] [DONE] Atomic outputs written (24 files)",
+			"[07:00:03] [DB]   MSSQL upserted 5,040 rows (0 duplicates)",
+			"[07:00:03] [LOG]  Saved Center/logs/run_log_20260110.txt ✓",
 		];
 
 		let timerIds: number[] = [];
@@ -427,18 +196,14 @@ Output\Sumdata_ModelAlpha &amp; ModelBeta\
 			timerIds.forEach((id) => window.clearTimeout(id));
 			timerIds = [];
 			runBtn.disabled = true;
-			statusEl.textContent = "RUNNING";
-			statusEl.dataset.state = "running";
 			logEl.textContent = "";
 
 			lines.forEach((line, idx) => {
-				const delay = prefersReduced ? 0 : idx * 250;
+				const delay = prefersReduced ? 0 : idx * 230;
 				const id = window.setTimeout(() => {
 					logEl.textContent = (logEl.textContent ? `${logEl.textContent}\n` : "") + line;
 					if (idx === lines.length - 1) {
 						runBtn.disabled = false;
-						statusEl.textContent = "DONE ✓";
-						statusEl.dataset.state = "done";
 					}
 				}, delay);
 				timerIds.push(id);
@@ -476,22 +241,18 @@ Output\Sumdata_ModelAlpha &amp; ModelBeta\
 
 	.story-inner {
 		width: 100%;
-		max-width: 960px;
+		max-width: 920px;
 		margin-inline: auto;
-		padding: clamp(18px, 2.6vw, 28px) clamp(20px, 6vw, 48px) clamp(48px, 7vw, 84px);
+		padding: clamp(18px, 2.6vw, 28px) clamp(20px, 6vw, 44px) clamp(44px, 6vw, 72px);
 		display: flex;
 		flex-direction: column;
-		gap: clamp(44px, 6vw, 68px);
+		gap: clamp(36px, 5vw, 56px);
 	}
 
 	.story-top-group {
 		display: flex;
 		flex-direction: column;
-		gap: clamp(18px, 2.4vw, 26px);
-	}
-
-	.story-inner section {
-		scroll-margin-top: 28px;
+		gap: clamp(18px, 2.4vw, 24px);
 	}
 
 	.story-topbar {
@@ -500,7 +261,7 @@ Output\Sumdata_ModelAlpha &amp; ModelBeta\
 		justify-content: space-between;
 		gap: 16px;
 		padding-bottom: 14px;
-		border-bottom: 1px dotted rgba(191, 219, 254, 0.28);
+		border-bottom: 1px dotted rgba(191, 219, 254, 0.26);
 		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
 		font-size: 0.78rem;
 		letter-spacing: 0.12em;
@@ -513,7 +274,7 @@ Output\Sumdata_ModelAlpha &amp; ModelBeta\
 		gap: 8px;
 		color: #bfdbfe;
 		text-decoration: none;
-		transition: color 200ms ease, transform 200ms ease;
+		transition: color 200ms ease;
 	}
 
 	.back-link:hover,
@@ -537,114 +298,107 @@ Output\Sumdata_ModelAlpha &amp; ModelBeta\
 
 	.story-code {
 		color: #93c5fd;
-		opacity: 0.85;
+		opacity: 0.82;
 	}
 
 	.story-header {
 		display: flex;
 		flex-direction: column;
-		gap: 14px;
+		gap: 12px;
 	}
 
 	.story-kicker {
 		margin: 0;
 		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
-		font-size: clamp(0.7rem, 0.9vw, 0.78rem);
-		letter-spacing: 0.24em;
+		font-size: 0.74rem;
+		letter-spacing: 0.22em;
 		color: #93c5fd;
 	}
 
 	.story-title {
 		margin: 0;
-		font-size: clamp(2rem, 5vw, 3.2rem);
+		font-size: clamp(1.9rem, 4.6vw, 3rem);
 		font-weight: 600;
 		letter-spacing: -0.02em;
-		line-height: 1.12;
-		color: #ffffff;
+		line-height: 1.14;
+		color: #f8fafc;
 	}
 
 	.story-lead {
 		margin: 0;
-		max-width: 68ch;
-		font-size: clamp(0.98rem, 1.35vw, 1.12rem);
-		line-height: 1.65;
-		color: #dbeafe;
-		opacity: 0.92;
-	}
-
-	.story-meta {
-		margin: 10px 0 0;
-		padding: 18px 0;
-		border-top: 1px dotted rgba(191, 219, 254, 0.28);
-		border-bottom: 1px dotted rgba(191, 219, 254, 0.28);
-		display: grid;
-		grid-template-columns: minmax(100px, 0.5fr) minmax(240px, 2fr) minmax(200px, 1.3fr);
-		gap: 16px 24px;
-	}
-
-	.meta-cell dt {
-		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
-		font-size: 0.7rem;
-		text-transform: uppercase;
-		letter-spacing: 0.16em;
-		color: #93c5fd;
-		margin-bottom: 4px;
-	}
-
-	.meta-cell dd {
-		margin: 0;
-		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
-		font-size: clamp(0.76rem, 0.9vw, 0.84rem);
-		line-height: 1.55;
-		color: #f1f5f9;
-	}
-
-	/* Quick Jump bar */
-	.quick-jump {
-		display: flex;
-		align-items: center;
-		flex-wrap: wrap;
-		gap: 8px 10px;
-		padding-top: 4px;
-		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
-		font-size: 0.74rem;
-		letter-spacing: 0.08em;
-	}
-
-	.jump-label {
-		color: #93c5fd;
-		opacity: 0.8;
-		margin-right: 4px;
-	}
-
-	.quick-jump a {
+		max-width: 62ch;
+		font-size: clamp(0.95rem, 1.25vw, 1.06rem);
+		line-height: 1.7;
 		color: #cbd5e1;
-		text-decoration: none;
-		padding: 3px 6px;
-		border-bottom: 1px dotted transparent;
-		transition: color 180ms ease, border-color 180ms ease;
 	}
 
-	.quick-jump a:hover {
-		color: #f8fafc;
-		border-bottom-color: #60a5fa;
-	}
-
-	.jump-sep {
-		color: rgba(147, 197, 253, 0.35);
-	}
-
-	.section-label-row {
+	.story-stack-row {
+		margin-top: 6px;
+		padding-top: 14px;
+		border-top: 1px dotted rgba(191, 219, 254, 0.24);
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		gap: 14px;
 		flex-wrap: wrap;
-		margin-bottom: 16px;
+		gap: 10px 20px;
+	}
+
+	.story-stack {
+		margin: 0;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px 10px;
+		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
+		font-size: 0.76rem;
+		letter-spacing: 0.06em;
+		color: #93c5fd;
+	}
+
+	.github-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 7px;
+		padding: 5px 11px;
+		border: 1px dotted rgba(147, 197, 253, 0.5);
+		background: rgba(59, 130, 246, 0.1);
+		color: #dbeafe;
+		text-decoration: none;
+		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
+		font-size: 0.74rem;
+		letter-spacing: 0.08em;
+		transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+	}
+
+	.github-link:hover {
+		background: rgba(59, 130, 246, 0.24);
+		border-color: #60a5fa;
+		color: #ffffff;
+	}
+
+	.github-icon {
+		width: 14px;
+		height: 14px;
+		flex-shrink: 0;
+	}
+
+	.github-arrow {
+		display: inline-block;
+		transition: transform 180ms ease;
+	}
+
+	.github-link:hover .github-arrow {
+		transform: translate(2px, -2px);
+	}
+
+	/* Before & After (2-column comparison) */
+	.compare-section {
+		display: flex;
+		flex-direction: column;
+		gap: 20px;
 	}
 
 	.section-label {
-		margin: 0 0 16px;
+		margin: 0;
 		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
 		font-size: 0.78rem;
 		font-weight: 500;
@@ -652,259 +406,6 @@ Output\Sumdata_ModelAlpha &amp; ModelBeta\
 		color: #93c5fd;
 	}
 
-	.section-label-row .section-label {
-		margin-bottom: 0;
-	}
-
-	.sim-btn {
-		appearance: none;
-		border: 1px dotted rgba(147, 197, 253, 0.65);
-		background: rgba(59, 130, 246, 0.14);
-		color: #f8fafc;
-		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
-		font-size: 0.76rem;
-		letter-spacing: 0.12em;
-		padding: 7px 14px;
-		cursor: pointer;
-		transition: background-color 200ms ease, border-color 200ms ease;
-	}
-
-	.sim-btn:hover:not(:disabled) {
-		background: rgba(59, 130, 246, 0.28);
-		border-color: #93c5fd;
-	}
-
-	.sim-btn:disabled {
-		opacity: 0.6;
-		cursor: wait;
-	}
-
-	.flow-frame {
-		border: 1px solid rgba(191, 219, 254, 0.16);
-		background: rgba(3, 16, 58, 0.44);
-		padding: clamp(16px, 2.6vw, 26px);
-		display: flex;
-		flex-direction: column;
-		gap: 20px;
-	}
-
-	.flow-svg {
-		width: 100%;
-		height: auto;
-		display: block;
-	}
-
-	.console-box {
-		border-top: 1px dotted rgba(191, 219, 254, 0.26);
-		padding-top: 14px;
-	}
-
-	.console-header {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 12px;
-		margin-bottom: 8px;
-		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
-		font-size: 0.72rem;
-		letter-spacing: 0.08em;
-		color: #93c5fd;
-	}
-
-	.console-status {
-		padding: 2px 8px;
-		border: 1px dotted rgba(147, 197, 253, 0.45);
-		color: #bfdbfe;
-	}
-
-	.console-status[data-state="running"] {
-		color: #fde68a;
-		border-color: rgba(253, 230, 138, 0.5);
-	}
-
-	.console-status[data-state="done"] {
-		color: #86efac;
-		border-color: rgba(134, 239, 172, 0.5);
-	}
-
-	.console-log {
-		margin: 0;
-		padding: 12px 14px;
-		background: rgba(1, 7, 28, 0.65);
-		border: 1px dotted rgba(191, 219, 254, 0.2);
-		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
-		font-size: clamp(0.72rem, 0.88vw, 0.8rem);
-		line-height: 1.65;
-		color: #e2e8f0;
-		white-space: pre-wrap;
-		overflow-x: auto;
-	}
-
-	.structure-grid {
-		display: grid;
-		grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-		gap: clamp(18px, 3vw, 28px);
-		align-items: start;
-	}
-
-	.tree-box {
-		border: 1px solid rgba(191, 219, 254, 0.16);
-		background: rgba(1, 7, 28, 0.5);
-		padding: clamp(18px, 2.4vw, 24px);
-	}
-
-	.tree-label {
-		margin: 0 0 12px;
-		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
-		font-size: 0.7rem;
-		letter-spacing: 0.14em;
-		color: #93c5fd;
-	}
-
-	.tree-code {
-		margin: 0;
-		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
-		font-size: clamp(0.7rem, 0.86vw, 0.78rem);
-		line-height: 1.65;
-		color: #dbeafe;
-		white-space: pre;
-		overflow-x: auto;
-	}
-
-	.steps-box {
-		list-style: none;
-		margin: 0;
-		padding: 0;
-		border-top: 1px dotted rgba(191, 219, 254, 0.26);
-	}
-
-	.steps-box li {
-		display: grid;
-		grid-template-columns: 36px minmax(0, 1fr);
-		gap: 12px;
-		padding: 13px 0;
-		border-bottom: 1px dotted rgba(191, 219, 254, 0.26);
-	}
-
-	.step-num {
-		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
-		font-size: 0.78rem;
-		color: #93c5fd;
-		padding-top: 2px;
-	}
-
-	.steps-box strong {
-		display: block;
-		margin-bottom: 4px;
-		font-size: 0.94rem;
-		font-weight: 600;
-		color: #ffffff;
-	}
-
-	.steps-box p {
-		margin: 0;
-		font-size: 0.88rem;
-		line-height: 1.68;
-		color: #cbd5e1;
-	}
-
-	.steps-box code,
-	.safety-node code,
-	.compare-list code,
-	.limit-list code {
-		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
-		font-size: 0.88em;
-		color: #bfdbfe;
-		background: rgba(59, 130, 246, 0.16);
-		padding: 1px 5px;
-	}
-
-	/* Resilient NAS traversal strip */
-	.safety-strip {
-		margin-top: 28px;
-		border-top: 1px dotted rgba(191, 219, 254, 0.28);
-		border-bottom: 1px dotted rgba(191, 219, 254, 0.28);
-		padding: 20px 0;
-		display: flex;
-		flex-direction: column;
-		gap: 14px;
-	}
-
-	.safety-head {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 12px;
-		flex-wrap: wrap;
-		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
-	}
-
-	.safety-kicker {
-		font-size: 0.72rem;
-		letter-spacing: 0.14em;
-		color: #93c5fd;
-	}
-
-	.safety-sub {
-		font-size: 0.74rem;
-		color: #cbd5e1;
-	}
-
-	.safety-flow {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1.15fr);
-		gap: 12px;
-		align-items: stretch;
-	}
-
-	.safety-node {
-		border: 1px solid rgba(191, 219, 254, 0.16);
-		background: rgba(1, 7, 28, 0.48);
-		padding: 14px 16px;
-		display: flex;
-		flex-direction: column;
-		gap: 5px;
-	}
-
-	.safety-node strong {
-		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
-		font-size: 0.8rem;
-		color: #ffffff;
-	}
-
-	.safety-node span {
-		font-size: 0.8rem;
-		line-height: 1.5;
-		color: #cbd5e1;
-	}
-
-	.safety-ok {
-		border-color: rgba(52, 211, 153, 0.45);
-		background: rgba(16, 185, 129, 0.08);
-	}
-
-	.safety-ok strong {
-		color: #6ee7b7;
-	}
-
-	.safety-warn {
-		border-color: rgba(251, 191, 36, 0.45);
-		background: rgba(251, 191, 36, 0.07);
-	}
-
-	.safety-warn strong {
-		color: #fcd34d;
-	}
-
-	.safety-arrow {
-		display: grid;
-		place-items: center;
-		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
-		color: #93c5fd;
-		font-size: 0.95rem;
-	}
-
-	/* Before & After */
 	.compare-grid {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -974,7 +475,7 @@ Output\Sumdata_ModelAlpha &amp; ModelBeta\
 		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
 		font-size: clamp(0.84rem, 1vw, 0.94rem);
 		font-weight: 600;
-		color: #ffffff;
+		color: #f8fafc;
 	}
 
 	.compare-list {
@@ -983,70 +484,142 @@ Output\Sumdata_ModelAlpha &amp; ModelBeta\
 		display: flex;
 		flex-direction: column;
 		gap: 12px;
-		font-size: clamp(0.88rem, 1vw, 0.95rem);
+		font-size: clamp(0.88rem, 1vw, 0.94rem);
 		line-height: 1.72;
 		color: #cbd5e1;
 	}
 
-	.compare-list strong {
-		color: #f8fafc;
-		font-weight: 600;
-	}
-
-	/* Strengths & Limits (clean editorial columns) */
-	.limits-grid {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: clamp(24px, 4vw, 40px);
-	}
-
-	.limit-card {
-		padding: 20px 0;
-		border-top: 2px solid rgba(191, 219, 254, 0.24);
-		border-bottom: 1px dotted rgba(191, 219, 254, 0.24);
-		background: transparent;
-	}
-
-	.limit-strength {
-		border-top-color: rgba(52, 211, 153, 0.65);
-	}
-
-	.limit-tradeoff {
-		border-top-color: rgba(251, 191, 36, 0.65);
-	}
-
-	.limit-title {
-		margin: 0 0 14px;
+	.compare-list code {
 		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
-		font-size: 0.88rem;
-		font-weight: 600;
-		letter-spacing: 0.08em;
+		font-size: 0.88em;
+		color: #bfdbfe;
+		background: rgba(59, 130, 246, 0.16);
+		padding: 1px 5px;
 	}
 
-	.limit-strength .limit-title {
-		color: #6ee7b7;
-	}
-
-	.limit-tradeoff .limit-title {
-		color: #fcd34d;
-	}
-
-	.limit-list {
-		margin: 0;
-		padding-left: 18px;
+	/* Single minimalist inline toggle */
+	.dev-drawer {
 		display: flex;
 		flex-direction: column;
-		gap: 12px;
-		font-size: clamp(0.87rem, 0.98vw, 0.94rem);
-		line-height: 1.72;
-		color: #cbd5e1;
+		gap: 16px;
+	}
+
+	.dev-toggle {
+		list-style: none;
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		align-self: flex-start;
+		cursor: pointer;
+		user-select: none;
+		padding: 4px 0;
+		border-bottom: 1px dotted rgba(147, 197, 253, 0.45);
+		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
+		font-size: 0.78rem;
+		letter-spacing: 0.08em;
+		color: #93c5fd;
+		transition: color 180ms ease, border-color 180ms ease;
+	}
+
+	.dev-toggle::-webkit-details-marker {
+		display: none;
+	}
+
+	.dev-toggle:hover {
+		color: #f8fafc;
+		border-bottom-color: #60a5fa;
+	}
+
+	.toggle-open {
+		display: none;
+	}
+
+	.dev-drawer[open] .toggle-closed {
+		display: none;
+	}
+
+	.dev-drawer[open] .toggle-open {
+		display: inline;
+	}
+
+	.dev-panel {
+		display: grid;
+		grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+		gap: 20px;
+		padding-top: 16px;
+		border-top: 1px dotted rgba(191, 219, 254, 0.22);
+	}
+
+	.panel-label {
+		margin: 0 0 10px;
+		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
+		font-size: 0.7rem;
+		letter-spacing: 0.14em;
+		color: #93c5fd;
+	}
+
+	.sim-head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 10px;
+		margin-bottom: 10px;
+	}
+
+	.sim-head .panel-label {
+		margin: 0;
+	}
+
+	.sim-btn {
+		appearance: none;
+		border: 1px dotted rgba(147, 197, 253, 0.55);
+		background: rgba(59, 130, 246, 0.14);
+		color: #f1f5f9;
+		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
+		font-size: 0.72rem;
+		letter-spacing: 0.1em;
+		padding: 4px 11px;
+		cursor: pointer;
+		transition: background-color 180ms ease, border-color 180ms ease;
+	}
+
+	.sim-btn:hover:not(:disabled) {
+		background: rgba(59, 130, 246, 0.28);
+		border-color: #93c5fd;
+	}
+
+	.sim-btn:disabled {
+		opacity: 0.55;
+		cursor: wait;
+	}
+
+	.tree-code,
+	.console-log {
+		margin: 0;
+		padding: 14px 16px;
+		background: rgba(1, 7, 28, 0.52);
+		border: 1px solid rgba(191, 219, 254, 0.14);
+		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
+		font-size: clamp(0.7rem, 0.84vw, 0.77rem);
+		line-height: 1.65;
+		color: #dbeafe;
+		overflow-x: auto;
+	}
+
+	.tree-code {
+		white-space: pre;
+	}
+
+	.console-log {
+		white-space: pre-wrap;
+		min-height: 200px;
 	}
 
 	.story-footer {
 		width: 100%;
-		max-width: 960px;
+		max-width: 920px;
 		margin-inline: auto;
-		padding: 28px clamp(20px, 6vw, 48px) 48px;
+		padding: 28px clamp(20px, 6vw, 44px) 48px;
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
@@ -1057,33 +630,14 @@ Output\Sumdata_ModelAlpha &amp; ModelBeta\
 		letter-spacing: 0.08em;
 	}
 
-	@media (max-width: 820px) {
-		.structure-grid,
-		.safety-flow,
-		.limits-grid {
+	@media (max-width: 760px) {
+		.dev-panel,
+		.compare-grid {
 			grid-template-columns: 1fr;
-		}
-
-		.safety-arrow {
-			display: none;
-		}
-	}
-
-	@media (max-width: 720px) {
-		.story-meta {
-			grid-template-columns: 1fr;
-			gap: 14px;
 		}
 
 		.compare-grid {
-			grid-template-columns: 1fr;
 			gap: 28px;
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.flow-packets {
-			display: none;
 		}
 	}
 </style>
