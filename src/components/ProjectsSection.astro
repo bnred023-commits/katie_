@@ -1,6 +1,9 @@
 ---
 import { projects } from "../data/projects";
 import StarProjectsHeading from "./StarProjectsHeading.astro";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const resolveUrl = (url: string) => (url.startsWith("/") ? `${base}${url}` : url);
 ---
 
 <section id="projects" class="projects-section" aria-labelledby="projects-heading">
@@ -17,55 +20,101 @@ import StarProjectsHeading from "./StarProjectsHeading.astro";
 			</p>
 		</header>
 
-		<ol class="project-list" data-projects-list>
+		<ol class="project-list">
 			{
 				projects.map((project, itemIdx) => (
-					<li class="project-item" style={`--item-idx: ${itemIdx};`}>
+					<li class="project-item" data-project-item style={`--item-idx: ${itemIdx};`}>
 						<div class="project-meta">
 							<span class="project-star" aria-hidden="true">✦</span>
 							<span class="project-number">{project.number}</span>
-							<span class="project-year">{project.year}</span>
+							{project.year && <span class="project-year">{project.year}</span>}
 						</div>
 
 						<div class="project-content">
 							<h3 class="project-title">{project.title}</h3>
 							<p class="project-summary">{project.summary}</p>
-							<ul class="project-tags" aria-label="Technologies used">
-								{project.tags.map((tag, index) => (
-									<li class="project-tag">
-										{tag}
-										{index < project.tags.length - 1 && (
-											<span class="tag-sep" aria-hidden="true">·</span>
-										)}
-									</li>
-								))}
-							</ul>
-						</div>
+							{project.note && <p class="project-note">{project.note}</p>}
 
-						<div class="project-links">
-							{project.liveUrl && (
-								<a
-									href={project.liveUrl}
-									target="_blank"
-									rel="noopener noreferrer"
-									class="project-link"
-								>
-									<span class="link-star" aria-hidden="true">✦</span>
-									<span>Live</span>
-									<span class="link-arrow" aria-hidden="true">↗</span>
-								</a>
+							{project.episodes && project.episodes.length > 0 && (
+								<div class="episodes-tree">
+									<ol class="episode-list">
+										{project.episodes.map((ep) => (
+											<li>
+												{ep.url ? (
+													<a href={resolveUrl(ep.url)} class="episode-card episode-clickable">
+														<div class="episode-header">
+															<span class="episode-num">
+																<span class="ep-star" aria-hidden="true">✦</span> {ep.number}
+															</span>
+															<h4 class="episode-title">{ep.title}</h4>
+															<span class="episode-cta">
+																<span>read</span>
+																<span class="episode-arrow" aria-hidden="true">→</span>
+															</span>
+														</div>
+														<p class="episode-desc">{ep.description}</p>
+														{ep.language || ep.tech ? (
+															<div class="episode-stack">
+																{ep.language && (
+																	<p class="episode-stack-line">
+																		<span class="stack-label">Language:</span> {ep.language}
+																	</p>
+																)}
+																{ep.tech && (
+																	<p class="episode-stack-line">
+																		<span class="stack-label">Tech:</span> {ep.tech}
+																	</p>
+																)}
+															</div>
+														) : (
+															ep.tags && <p class="episode-tags">{ep.tags.join(" · ")}</p>
+														)}
+													</a>
+												) : (
+													<div class="episode-card episode-soon">
+														<div class="episode-header">
+															<span class="episode-num episode-num-soon">
+																<span aria-hidden="true">✧</span> {ep.number}
+															</span>
+															<h4 class="episode-title">{ep.title}</h4>
+															<span class="episode-soon-badge">soon</span>
+														</div>
+														<p class="episode-desc">{ep.description}</p>
+														{ep.language || ep.tech ? (
+															<div class="episode-stack">
+																{ep.language && (
+																	<p class="episode-stack-line">
+																		<span class="stack-label">Language:</span> {ep.language}
+																	</p>
+																)}
+																{ep.tech && (
+																	<p class="episode-stack-line">
+																		<span class="stack-label">Tech:</span> {ep.tech}
+																	</p>
+																)}
+															</div>
+														) : (
+															ep.tags && <p class="episode-tags">{ep.tags.join(" · ")}</p>
+														)}
+													</div>
+												)}
+											</li>
+										))}
+									</ol>
+								</div>
 							)}
-							{project.repoUrl && (
-								<a
-									href={project.repoUrl}
-									target="_blank"
-									rel="noopener noreferrer"
-									class="project-link"
-								>
-									<span class="link-star" aria-hidden="true">✧</span>
-									<span>GitHub</span>
-									<span class="link-arrow" aria-hidden="true">↗</span>
-								</a>
+
+							{project.tags && project.tags.length > 0 && (
+								<ul class="project-tags" aria-label="Technologies used">
+									{project.tags.map((tag, index) => (
+										<li class="project-tag">
+											{tag}
+											{index < project.tags!.length - 1 && (
+												<span class="tag-sep" aria-hidden="true">·</span>
+											)}
+										</li>
+									))}
+								</ul>
 							)}
 						</div>
 					</li>
@@ -137,23 +186,24 @@ import StarProjectsHeading from "./StarProjectsHeading.astro";
 
 	.project-item {
 		display: grid;
-		grid-template-columns: 112px minmax(0, 1fr) auto;
+		grid-template-columns: 112px minmax(0, 1fr);
 		align-items: start;
 		column-gap: clamp(20px, 4vw, 48px);
 		row-gap: 14px;
 		padding: clamp(24px, 4vh, 40px) 0;
 		border-bottom: 1px dotted rgba(191, 219, 254, 0.22);
 		opacity: 0;
-		transform: translateY(20px);
+		transform: translate3d(0, 18px, 0);
+		backface-visibility: hidden;
 		transition:
 			border-color 0.25s ease,
-			opacity 0.6s ease calc(var(--item-idx, 0) * 110ms),
-			transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--item-idx, 0) * 110ms);
+			opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+			transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 	}
 
-	.project-list[data-revealed="true"] .project-item {
+	.project-item[data-revealed="true"] {
 		opacity: 1;
-		transform: translateY(0);
+		transform: translate3d(0, 0, 0);
 	}
 
 	.project-item:hover {
@@ -206,10 +256,213 @@ import StarProjectsHeading from "./StarProjectsHeading.astro";
 
 	.project-summary {
 		margin: 10px 0 0;
-		max-width: 56ch;
-		font-size: clamp(0.9rem, 1.05vw, 0.98rem);
+		font-size: clamp(0.86rem, 0.98vw, 0.94rem);
 		line-height: 1.65;
 		color: #cbd5e1;
+	}
+
+	.project-note {
+		margin: 10px 0 0;
+		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
+		font-size: clamp(0.78rem, 0.92vw, 0.86rem);
+		letter-spacing: 0.06em;
+		color: #93c5fd;
+	}
+
+	.episodes-tree {
+		margin: 8px 0 0 6px;
+		padding: 12px 0 2px clamp(14px, 2.2vw, 22px);
+		border-left: 1px dotted rgba(191, 219, 254, 0.42);
+	}
+
+	.episode-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+		max-width: 580px;
+	}
+
+	.episode-card {
+		position: relative;
+		display: block;
+		text-decoration: none;
+		padding: 15px 18px;
+		border: 1px dotted rgba(191, 219, 254, 0.36);
+		background: rgba(12, 29, 82, 0.16);
+		color: inherit;
+		transition:
+			border-color 0.25s ease,
+			background 0.25s ease,
+			transform 0.25s ease,
+			box-shadow 0.25s ease;
+	}
+
+	.episode-clickable {
+		cursor: pointer;
+		border-color: rgba(191, 219, 254, 0.48);
+	}
+
+	/* Selection-Bar accent on the left border on hover/focus */
+	.episode-clickable::before {
+		content: "";
+		position: absolute;
+		top: -1px;
+		bottom: -1px;
+		left: -1px;
+		width: 2.5px;
+		background: #3b82f6;
+		opacity: 0;
+		transform: scaleY(0.35);
+		transform-origin: center;
+		transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	.episode-clickable::after {
+		content: "";
+		position: absolute;
+		top: -5px;
+		left: -4px;
+		width: 8px;
+		height: 8px;
+		border-radius: 50%;
+		background: #3b82f6;
+		box-shadow: 0 0 10px rgba(59, 130, 246, 0.85);
+		opacity: 0;
+		transform: scale(0.5);
+		transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	.episode-clickable:hover,
+	.episode-clickable:focus-visible {
+		border-color: rgba(191, 219, 254, 0.82);
+		background: rgba(59, 130, 246, 0.16);
+		transform: translateX(3px);
+		box-shadow: 0 0 22px rgba(59, 130, 246, 0.18);
+		outline: none;
+	}
+
+	.episode-clickable:hover::before,
+	.episode-clickable:focus-visible::before {
+		opacity: 1;
+		transform: scaleY(1);
+	}
+
+	.episode-clickable:hover::after,
+	.episode-clickable:focus-visible::after {
+		opacity: 1;
+		transform: scale(1);
+	}
+
+	.episode-soon {
+		opacity: 0.72;
+		border-color: rgba(191, 219, 254, 0.24);
+	}
+
+	.episode-header {
+		display: flex;
+		align-items: baseline;
+		gap: 10px;
+	}
+
+	.episode-num {
+		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
+		font-size: 0.82rem;
+		font-weight: 600;
+		color: #93c5fd;
+		flex-shrink: 0;
+		white-space: nowrap;
+	}
+
+	.ep-star {
+		color: #f8fafc;
+		text-shadow: 0 0 8px rgba(191, 219, 254, 0.65);
+	}
+
+	.episode-num-soon {
+		color: rgba(147, 197, 253, 0.65);
+	}
+
+	.episode-title {
+		margin: 0;
+		flex: 1;
+		font-size: clamp(0.96rem, 1.25vw, 1.08rem);
+		font-weight: 600;
+		color: #f8fafc;
+		line-height: 1.35;
+	}
+
+	.episode-cta {
+		display: inline-flex;
+		align-items: center;
+		gap: 5px;
+		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
+		font-size: 0.78rem;
+		letter-spacing: 0.08em;
+		color: #93c5fd;
+		flex-shrink: 0;
+		transition: color 0.25s ease, text-shadow 0.25s ease;
+	}
+
+	.episode-arrow {
+		display: inline-block;
+		transition: transform 0.25s ease;
+	}
+
+	.episode-clickable:hover .episode-cta,
+	.episode-clickable:focus-visible .episode-cta {
+		color: #ffffff;
+		text-shadow: 0 0 10px rgba(191, 219, 254, 0.75);
+	}
+
+	.episode-clickable:hover .episode-arrow,
+	.episode-clickable:focus-visible .episode-arrow {
+		transform: translateX(4px);
+	}
+
+	.episode-soon-badge {
+		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
+		font-size: 0.72rem;
+		letter-spacing: 0.1em;
+		color: rgba(147, 197, 253, 0.52);
+		flex-shrink: 0;
+	}
+
+	.episode-desc {
+		margin: 8px 0 0;
+		font-size: clamp(0.84rem, 0.98vw, 0.92rem);
+		line-height: 1.55;
+		color: #cbd5e1;
+	}
+
+	.episode-tags {
+		margin: 10px 0 0;
+		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
+		font-size: 0.76rem;
+		letter-spacing: 0.04em;
+		color: rgba(147, 197, 253, 0.78);
+	}
+
+	.episode-stack {
+		margin-top: 10px;
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
+		font-size: 0.76rem;
+		line-height: 1.5;
+		color: rgba(219, 234, 254, 0.88);
+	}
+
+	.episode-stack-line {
+		margin: 0;
+	}
+
+	.stack-label {
+		color: #93c5fd;
+		font-weight: 600;
 	}
 
 	.project-tags {
@@ -234,61 +487,6 @@ import StarProjectsHeading from "./StarProjectsHeading.astro";
 
 	.tag-sep {
 		color: rgba(147, 197, 253, 0.4);
-	}
-
-	.project-links {
-		display: flex;
-		flex-direction: column;
-		align-items: flex-end;
-		gap: 10px;
-		padding-top: 4px;
-	}
-
-	.project-link {
-		display: inline-flex;
-		align-items: center;
-		gap: 6px;
-		padding-bottom: 2px;
-		text-decoration: none;
-		color: #dbeafe;
-		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
-		font-size: 0.84rem;
-		letter-spacing: 0.06em;
-		border-bottom: 1px dotted transparent;
-		transition:
-			color 0.2s ease,
-			border-color 0.2s ease,
-			text-shadow 0.25s ease;
-	}
-
-	.link-star {
-		font-size: 0.95em;
-		color: #93c5fd;
-		transition: transform 0.25s ease, color 0.2s ease;
-	}
-
-	.link-arrow {
-		color: #93c5fd;
-		transition: transform 0.2s ease;
-	}
-
-	.project-link:hover,
-	.project-link:focus-visible {
-		color: #ffffff;
-		border-bottom-color: rgba(191, 219, 254, 0.75);
-		text-shadow: 0 0 12px rgba(147, 197, 253, 0.65);
-		outline: none;
-	}
-
-	.project-link:hover .link-star,
-	.project-link:focus-visible .link-star {
-		transform: rotate(45deg);
-		color: #ffffff;
-	}
-
-	.project-link:hover .link-arrow,
-	.project-link:focus-visible .link-arrow {
-		transform: translate(2px, -2px);
 	}
 
 	.site-footer {
@@ -327,14 +525,6 @@ import StarProjectsHeading from "./StarProjectsHeading.astro";
 		.project-meta {
 			padding-top: 0;
 		}
-
-		.project-links {
-			flex-direction: row;
-			align-items: center;
-			justify-content: flex-start;
-			gap: 20px;
-			padding-top: 4px;
-		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {
@@ -345,8 +535,7 @@ import StarProjectsHeading from "./StarProjectsHeading.astro";
 		}
 
 		.project-star,
-		.link-star,
-		.link-arrow {
+		.episode-arrow {
 			transition: none;
 		}
 	}

@@ -1,0 +1,752 @@
+---
+import DottedDivider from "../../components/DottedDivider.astro";
+import ParallaxStars from "../../components/ParallaxStars.astro";
+import Layout from "../../layouts/Layout.astro";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const backUrl = `${base}/#projects-stage`;
+const nextUrl = `${base}/stories/dock-to-line`;
+---
+
+<Layout>
+	<div class="sky-backdrop" aria-hidden="true"></div>
+	<ParallaxStars />
+
+	<main class="story-page">
+		<div class="story-inner">
+			<!-- Top bar -->
+			<nav class="story-topbar" aria-label="นำทางกลับ">
+				<a href={backUrl} class="back-link">
+					<span class="back-arrow" aria-hidden="true">←</span>
+					<span>back to projects</span>
+				</a>
+				<span class="story-code">FACTORY STORIES · EP. 01</span>
+			</nav>
+
+			<!-- Story Header -->
+			<header class="story-header">
+				<p class="story-kicker">
+					<span aria-hidden="true">✦</span> EPISODE 01 · OFFLINE EDITION <span aria-hidden="true">✧</span>
+				</p>
+				<h1 class="story-title">Goodbye, Saturday Routine</h1>
+				<p class="story-lead">
+					Automated the collection of inspection CSV files from 30 computers into a central computer,
+					eliminating repetitive manual work and giving weekends back.
+				</p>
+
+				<dl class="story-meta">
+					<div class="meta-cell">
+						<dt>Language</dt>
+						<dd>C#</dd>
+					</div>
+					<div class="meta-cell">
+						<dt>Tech</dt>
+						<dd>.NET (Console App), MSSQL, File I/O (CSV/TXT), Network Share (NAS)</dd>
+					</div>
+					<div class="meta-cell">
+						<dt>Scale</dt>
+						<dd>30 Shop-Floor PCs → 1 Central DB</dd>
+					</div>
+				</dl>
+			</header>
+
+			<!-- Animated Dot Flow Diagram -->
+			<section class="flow-section" aria-labelledby="flow-heading">
+				<div class="section-label-row">
+					<h2 id="flow-heading" class="section-label">
+						<span aria-hidden="true">✦</span> DATA FLOW DIAGRAM
+					</h2>
+					<button type="button" class="sim-btn" data-run-sim>
+						<span aria-hidden="true">✦</span> run simulation
+					</button>
+				</div>
+
+				<div class="flow-frame">
+					<svg
+						viewBox="0 0 920 260"
+						class="flow-svg"
+						role="img"
+						aria-label="แผนภาพการไหลของไฟล์ CSV จากคอมพิวเตอร์ 30 เครื่อง ผ่าน NAS เข้า .NET Console App ลงฐานข้อมูล MSSQL"
+					>
+						<defs>
+							<path
+								id="flow-star"
+								d="M0-1 Q0.2-0.2 1 0 Q0.2 0.2 0 1 Q-0.2 0.2 -1 0 Q-0.2-0.2 0-1 Z"
+							/>
+							<path
+								id="flow-star-o"
+								d="M0-1 Q0.24-0.24 1 0 Q0.24 0.24 0 1 Q-0.24 0.24 -1 0 Q-0.24-0.24 0-1 Z"
+								fill="none"
+								stroke="#dbeafe"
+								stroke-width="0.22"
+							/>
+							<!-- Flow paths -->
+							<path id="p-pc1" d="M 178 52 C 235 52, 235 130, 294 130" />
+							<path id="p-pc2" d="M 178 130 L 294 130" />
+							<path id="p-pc3" d="M 178 208 C 235 208, 235 130, 294 130" />
+							<path id="p-nas-app" d="M 442 130 L 516 130" />
+							<path id="p-app-db" d="M 696 130 L 764 130" />
+						</defs>
+
+						<!-- Dotted connector lines -->
+						<g fill="none" stroke="rgba(191, 219, 254, 0.36)" stroke-width="1.4" stroke-dasharray="2 6" stroke-linecap="round">
+							<use href="#p-pc1" />
+							<use href="#p-pc2" />
+							<use href="#p-pc3" />
+							<use href="#p-nas-app" />
+							<use href="#p-app-db" />
+						</g>
+
+						<!-- Animated traveling ✦ ✧ data packets -->
+						<g class="flow-packets">
+							<use href="#flow-star" transform="scale(5.2)" fill="#f8fafc">
+								<animateMotion dur="2.8s" repeatCount="indefinite" begin="0s">
+									<mpath href="#p-pc1" />
+								</animateMotion>
+							</use>
+							<use href="#flow-star-o" transform="scale(4.6)">
+								<animateMotion dur="2.5s" repeatCount="indefinite" begin="0.7s">
+									<mpath href="#p-pc2" />
+								</animateMotion>
+							</use>
+							<use href="#flow-star" transform="scale(5.2)" fill="#93c5fd">
+								<animateMotion dur="2.8s" repeatCount="indefinite" begin="1.4s">
+									<mpath href="#p-pc3" />
+								</animateMotion>
+							</use>
+							<use href="#flow-star" transform="scale(5.6)" fill="#ffffff">
+								<animateMotion dur="1.7s" repeatCount="indefinite" begin="0.3s">
+									<mpath href="#p-nas-app" />
+								</animateMotion>
+							</use>
+							<use href="#flow-star-o" transform="scale(4.6)">
+								<animateMotion dur="1.7s" repeatCount="indefinite" begin="1.15s">
+									<mpath href="#p-nas-app" />
+								</animateMotion>
+							</use>
+							<use href="#flow-star" transform="scale(5.8)" fill="#93c5fd">
+								<animateMotion dur="1.6s" repeatCount="indefinite" begin="0.5s">
+									<mpath href="#p-app-db" />
+								</animateMotion>
+							</use>
+						</g>
+
+						<!-- Column 1: 30 Shop-Floor Computers -->
+						<g class="node-group">
+							<rect x="26" y="30" width="152" height="44" fill="rgba(12,29,82,0.28)" stroke="rgba(191,219,254,0.45)" stroke-dasharray="2 4" />
+							<text x="102" y="50" text-anchor="middle" fill="#f8fafc" font-size="12" font-family="ui-monospace, monospace" font-weight="600">✦ PC-01</text>
+							<text x="102" y="65" text-anchor="middle" fill="#93c5fd" font-size="10" font-family="ui-monospace, monospace">inspection.csv</text>
+
+							<rect x="26" y="108" width="152" height="44" fill="rgba(12,29,82,0.28)" stroke="rgba(191,219,254,0.45)" stroke-dasharray="2 4" />
+							<text x="102" y="128" text-anchor="middle" fill="#f8fafc" font-size="12" font-family="ui-monospace, monospace" font-weight="600">✧ PC-02 .. 29</text>
+							<text x="102" y="143" text-anchor="middle" fill="#93c5fd" font-size="10" font-family="ui-monospace, monospace">CSV / TXT logs</text>
+
+							<rect x="26" y="186" width="152" height="44" fill="rgba(12,29,82,0.28)" stroke="rgba(191,219,254,0.45)" stroke-dasharray="2 4" />
+							<text x="102" y="206" text-anchor="middle" fill="#f8fafc" font-size="12" font-family="ui-monospace, monospace" font-weight="600">✦ PC-30</text>
+							<text x="102" y="221" text-anchor="middle" fill="#93c5fd" font-size="10" font-family="ui-monospace, monospace">inspection.txt</text>
+						</g>
+
+						<!-- Column 2: NAS / Network Share -->
+						<g class="node-group">
+							<rect x="294" y="92" width="148" height="76" fill="rgba(12,29,82,0.34)" stroke="rgba(191,219,254,0.55)" stroke-dasharray="2 4" />
+							<text x="368" y="118" text-anchor="middle" fill="#93c5fd" font-size="10" font-family="ui-monospace, monospace" letter-spacing="1.4">NETWORK SHARE</text>
+							<text x="368" y="138" text-anchor="middle" fill="#ffffff" font-size="13" font-family="ui-monospace, monospace" font-weight="600">✧ NAS Folder</text>
+							<text x="368" y="155" text-anchor="middle" fill="#cbd5e1" font-size="10" font-family="ui-monospace, monospace">Central Staging</text>
+						</g>
+
+						<!-- Column 3: .NET Console App (Selection-Box Highlight) -->
+						<g class="node-group">
+							<rect x="516" y="84" width="180" height="92" fill="rgba(59,130,246,0.2)" />
+							<line x1="516" y1="74" x2="516" y2="176" stroke="#3b82f6" stroke-width="2.2" />
+							<circle cx="516" cy="70" r="5" fill="#3b82f6" />
+							<line x1="696" y1="84" x2="696" y2="186" stroke="#3b82f6" stroke-width="2.2" />
+							<circle cx="696" cy="190" r="5" fill="#3b82f6" />
+							<text x="606" y="110" text-anchor="middle" fill="#93c5fd" font-size="10" font-family="ui-monospace, monospace" letter-spacing="1.4">C# · .NET APP</text>
+							<text x="606" y="132" text-anchor="middle" fill="#ffffff" font-size="13" font-family="ui-monospace, monospace" font-weight="600">✦ File Collector</text>
+							<text x="606" y="151" text-anchor="middle" fill="#dbeafe" font-size="10" font-family="ui-monospace, monospace">Scan · Parse · Validate</text>
+							<text x="606" y="165" text-anchor="middle" fill="#93c5fd" font-size="9.5" font-family="ui-monospace, monospace">File I/O (CSV / TXT)</text>
+						</g>
+
+						<!-- Column 4: MSSQL Database -->
+						<g class="node-group">
+							<rect x="764" y="92" width="132" height="76" fill="rgba(12,29,82,0.34)" stroke="rgba(191,219,254,0.55)" stroke-dasharray="2 4" />
+							<text x="830" y="118" text-anchor="middle" fill="#93c5fd" font-size="10" font-family="ui-monospace, monospace" letter-spacing="1.4">CENTRAL DB</text>
+							<text x="830" y="138" text-anchor="middle" fill="#ffffff" font-size="13" font-family="ui-monospace, monospace" font-weight="600">✦ MSSQL</text>
+							<text x="830" y="155" text-anchor="middle" fill="#cbd5e1" font-size="10" font-family="ui-monospace, monospace">Ready to Query</text>
+						</g>
+					</svg>
+
+					<!-- Live fictional console output -->
+					<div class="console-box" aria-live="polite">
+						<div class="console-header">
+							<span>✦ collector.exe — offline run log (fictional data)</span>
+							<span class="console-status" data-sim-status>READY</span>
+						</div>
+						<pre class="console-log" data-sim-log>Press "✦ run simulation" to watch a sample collection run across 30 machines.</pre>
+					</div>
+				</div>
+			</section>
+
+			<!-- Before vs After -->
+			<section class="compare-section" aria-labelledby="compare-heading">
+				<h2 id="compare-heading" class="section-label">
+					<span aria-hidden="true">✧</span> BEFORE &amp; AFTER
+				</h2>
+
+				<div class="compare-grid">
+					<div class="compare-card compare-before">
+						<h3 class="compare-title">✧ Before — Manual Saturday Routine</h3>
+						<ul class="compare-list">
+							<li>Manually collecting inspection CSV/TXT files across <strong>30 separate computers</strong>.</li>
+							<li>Repetitive copy-and-paste work eating into weekend hours every week.</li>
+							<li>Easy to miss a machine, duplicate files, or hit inconsistent formats.</li>
+						</ul>
+					</div>
+
+					<div class="compare-card compare-after">
+						<span class="selection-handle handle-tl" aria-hidden="true"></span>
+						<span class="selection-handle handle-br" aria-hidden="true"></span>
+						<h3 class="compare-title">✦ After — Automated .NET Collector</h3>
+						<ul class="compare-list">
+							<li>One <strong>C# .NET Console App</strong> pulls files from all 30 machines through the central <strong>NAS</strong>.</li>
+							<li>Automatic File I/O parsing, format validation, and clean insertion into <strong>MSSQL</strong>.</li>
+							<li>Zero repetitive manual runs — <strong>giving weekends back</strong> to the team.</li>
+						</ul>
+					</div>
+				</div>
+			</section>
+
+			<!-- Key Highlights -->
+			<section class="highlights-section" aria-labelledby="highlights-heading">
+				<h2 id="highlights-heading" class="section-label">
+					<span aria-hidden="true">✦</span> KEY HIGHLIGHTS
+				</h2>
+
+				<ol class="highlight-list">
+					<li class="highlight-row">
+						<span class="highlight-num">✦ 01</span>
+						<div class="highlight-body">
+							<h3>Built for an Offline Factory Network</h3>
+							<p>
+								Designed to run reliably inside an air-gapped shop-floor environment with zero internet
+								dependency, using local Network Share (NAS) paths and lightweight File I/O.
+							</p>
+						</div>
+					</li>
+					<li class="highlight-row">
+						<span class="highlight-num">✧ 02</span>
+						<div class="highlight-body">
+							<h3>Clean Parsing &amp; Centralized Storage</h3>
+							<p>
+								Reads scattered CSV/TXT inspection logs from 30 workstations, normalizes the records in
+								C#, and writes structured rows directly into Microsoft SQL Server for instant lookup.
+							</p>
+						</div>
+					</li>
+					<li class="highlight-row">
+						<span class="highlight-num">✦ 03</span>
+						<div class="highlight-body">
+							<h3>Real Human Impact</h3>
+							<p>
+								Removed a tedious weekend bottleneck so engineers no longer spend Saturdays chasing files
+								machine by machine.
+							</p>
+						</div>
+					</li>
+				</ol>
+			</section>
+		</div>
+
+		<DottedDivider idPrefix="div-story" />
+
+		<footer class="story-footer">
+			<a href={backUrl} class="back-link">
+				<span class="back-arrow" aria-hidden="true">←</span>
+				<span>all projects</span>
+			</a>
+			<a href={nextUrl} class="next-link">
+				<span>2. Dock to Line</span>
+				<span class="next-arrow" aria-hidden="true">→</span>
+			</a>
+		</footer>
+	</main>
+</Layout>
+
+<script>
+	const runBtn = document.querySelector<HTMLButtonElement>("[data-run-sim]");
+	const logEl = document.querySelector<HTMLElement>("[data-sim-log]");
+	const statusEl = document.querySelector<HTMLElement>("[data-sim-status]");
+	const layerFar = document.querySelector<HTMLElement>("[data-layer-far]");
+	const layerNear = document.querySelector<HTMLElement>("[data-layer-near]");
+	const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+	// Lightweight parallax stars on story page too
+	if (!prefersReduced && (layerFar || layerNear)) {
+		let rafId = 0;
+		const updateSky = () => {
+			rafId = 0;
+			const y = window.scrollY;
+			if (layerFar) layerFar.style.transform = `translate3d(0,${(-y * 0.05).toFixed(1)}px,0)`;
+			if (layerNear) layerNear.style.transform = `translate3d(0,${(-y * 0.12).toFixed(1)}px,0)`;
+		};
+		window.addEventListener(
+			"scroll",
+			() => {
+				if (!rafId) rafId = window.requestAnimationFrame(updateSky);
+			},
+			{ passive: true }
+		);
+	}
+
+	// Interactive fictional console simulation
+	if (runBtn && logEl && statusEl) {
+		const lines = [
+			"[08:00:01] ✦ Mounting NAS share \\\\FACTORY-NAS\\InspectionLogs ...",
+			"[08:00:01] ✧ Scanning 30 shop-floor machines (PC-01 .. PC-30)",
+			"[08:00:02]   ├─ PC-01..PC-10  ✓ 48 CSV files collected",
+			"[08:00:02]   ├─ PC-11..PC-20  ✓ 51 CSV/TXT files collected",
+			"[08:00:03]   └─ PC-21..PC-30  ✓ 43 CSV files collected",
+			"[08:00:03] ✦ Parsing & validating 142 files (0 duplicates, 0 errors)",
+			"[08:00:04] ✦ Bulk inserting into MSSQL [InspectionDB].[dbo].[Logs] ... OK",
+			"[08:00:04] ✓ Completed in 3.2s — Saturday is officially free! ✧",
+		];
+
+		let timerIds: number[] = [];
+		let running = false;
+
+		runBtn.addEventListener("click", () => {
+			timerIds.forEach((id) => window.clearTimeout(id));
+			timerIds = [];
+			running = true;
+			runBtn.disabled = true;
+			statusEl.textContent = "RUNNING";
+			statusEl.dataset.state = "running";
+			logEl.textContent = "";
+
+			lines.forEach((line, idx) => {
+				const delay = prefersReduced ? 0 : idx * 280;
+				const id = window.setTimeout(() => {
+					logEl.textContent = (logEl.textContent ? `${logEl.textContent}\n` : "") + line;
+					if (idx === lines.length - 1) {
+						running = false;
+						runBtn.disabled = false;
+						statusEl.textContent = "DONE ✓";
+						statusEl.dataset.state = "done";
+					}
+				}, delay);
+				timerIds.push(id);
+			});
+		});
+	}
+</script>
+
+<style>
+	:global(html),
+	:global(body) {
+		background-color: #01071C;
+	}
+
+	.sky-backdrop {
+		position: fixed;
+		inset: 0;
+		z-index: 0;
+		pointer-events: none;
+		background: linear-gradient(
+			to bottom,
+			#0C1D52 0%,
+			#03103A 50%,
+			#01071C 100%
+		);
+	}
+
+	.story-page {
+		position: relative;
+		z-index: 1;
+		width: 100%;
+		min-height: 100svh;
+		color: #f8fafc;
+		font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+	}
+
+	.story-inner {
+		width: 100%;
+		max-width: 960px;
+		margin-inline: auto;
+		padding: clamp(24px, 4.5vh, 48px) clamp(20px, 6vw, 48px) clamp(40px, 7vh, 72px);
+	}
+
+	.story-topbar {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+		padding-bottom: 18px;
+		border-bottom: 1px dotted rgba(191, 219, 254, 0.28);
+		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
+		font-size: 0.8rem;
+		letter-spacing: 0.08em;
+	}
+
+	.back-link,
+	.next-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		color: #dbeafe;
+		text-decoration: none;
+		padding-bottom: 2px;
+		border-bottom: 1px dotted transparent;
+		transition: color 0.2s ease, border-color 0.2s ease;
+	}
+
+	.back-arrow,
+	.next-arrow {
+		color: #93c5fd;
+		transition: transform 0.2s ease;
+	}
+
+	.back-link:hover,
+	.back-link:focus-visible,
+	.next-link:hover,
+	.next-link:focus-visible {
+		color: #ffffff;
+		border-bottom-color: rgba(191, 219, 254, 0.7);
+		outline: none;
+	}
+
+	.back-link:hover .back-arrow {
+		transform: translateX(-3px);
+	}
+
+	.next-link:hover .next-arrow {
+		transform: translateX(3px);
+	}
+
+	.story-code {
+		color: rgba(147, 197, 253, 0.7);
+	}
+
+	.story-header {
+		padding-top: clamp(32px, 6vh, 56px);
+	}
+
+	.story-kicker {
+		margin: 0 0 12px;
+		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
+		font-size: clamp(0.72rem, 0.92vw, 0.84rem);
+		letter-spacing: 0.18em;
+		color: #93c5fd;
+	}
+
+	.story-title {
+		margin: 0;
+		font-size: clamp(1.9rem, 4.2vw, 3.1rem);
+		font-weight: 700;
+		letter-spacing: -0.02em;
+		line-height: 1.15;
+		color: #ffffff;
+		text-shadow: 0 0 26px rgba(147, 197, 253, 0.22);
+	}
+
+	.story-lead {
+		margin: 16px 0 0;
+		max-width: 64ch;
+		font-size: clamp(0.95rem, 1.15vw, 1.08rem);
+		line-height: 1.65;
+		color: #cbd5e1;
+	}
+
+	.story-meta {
+		margin: 28px 0 0;
+		padding: 18px 0;
+		border-top: 1px dotted rgba(191, 219, 254, 0.26);
+		border-bottom: 1px dotted rgba(191, 219, 254, 0.26);
+		display: grid;
+		grid-template-columns: auto 1fr auto;
+		gap: 16px 32px;
+		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
+	}
+
+	.meta-cell dt {
+		font-size: 0.7rem;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: #93c5fd;
+		margin-bottom: 4px;
+	}
+
+	.meta-cell dd {
+		margin: 0;
+		font-size: 0.84rem;
+		color: #f8fafc;
+		line-height: 1.45;
+	}
+
+	.section-label-row {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+		flex-wrap: wrap;
+		margin-bottom: 16px;
+	}
+
+	.section-label {
+		margin: 0;
+		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
+		font-size: clamp(0.76rem, 0.95vw, 0.88rem);
+		font-weight: 600;
+		letter-spacing: 0.18em;
+		color: #93c5fd;
+	}
+
+	.flow-section,
+	.compare-section,
+	.highlights-section {
+		margin-top: clamp(40px, 7vh, 64px);
+	}
+
+	.sim-btn {
+		appearance: none;
+		cursor: pointer;
+		padding: 7px 14px;
+		background: rgba(59, 130, 246, 0.16);
+		border: 1px dotted rgba(191, 219, 254, 0.6);
+		color: #f8fafc;
+		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
+		font-size: 0.78rem;
+		letter-spacing: 0.08em;
+		transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+	}
+
+	.sim-btn:hover:not(:disabled),
+	.sim-btn:focus-visible {
+		background: rgba(59, 130, 246, 0.3);
+		border-color: #ffffff;
+		box-shadow: 0 0 16px rgba(147, 197, 253, 0.3);
+		outline: none;
+	}
+
+	.sim-btn:disabled {
+		opacity: 0.6;
+		cursor: wait;
+	}
+
+	.flow-frame {
+		border: 1px dotted rgba(191, 219, 254, 0.36);
+		background: rgba(2, 10, 36, 0.55);
+		padding: clamp(14px, 2.5vw, 24px);
+	}
+
+	.flow-svg {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	.console-box {
+		margin-top: 16px;
+		border-top: 1px dotted rgba(191, 219, 254, 0.26);
+		padding-top: 14px;
+		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
+	}
+
+	.console-header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		font-size: 0.72rem;
+		letter-spacing: 0.08em;
+		color: rgba(147, 197, 253, 0.78);
+		margin-bottom: 10px;
+	}
+
+	.console-status {
+		color: #93c5fd;
+	}
+
+	.console-status[data-state="running"] {
+		color: #fde68a;
+	}
+
+	.console-status[data-state="done"] {
+		color: #86efac;
+	}
+
+	.console-log {
+		margin: 0;
+		font-family: inherit;
+		font-size: clamp(0.72rem, 0.9vw, 0.82rem);
+		line-height: 1.65;
+		color: #dbeafe;
+		white-space: pre-wrap;
+		word-break: break-word;
+		min-height: 2.2em;
+	}
+
+	.compare-section .section-label,
+	.highlights-section .section-label {
+		margin-bottom: 18px;
+	}
+
+	.compare-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: clamp(18px, 3vw, 28px);
+		padding-block: 10px;
+	}
+
+	.compare-card {
+		position: relative;
+		padding: clamp(20px, 2.8vw, 28px);
+	}
+
+	.compare-before {
+		border: 1px dotted rgba(191, 219, 254, 0.3);
+		background: rgba(12, 29, 82, 0.14);
+	}
+
+	.compare-after {
+		background: rgba(59, 130, 246, 0.16);
+		border-left: 2.5px solid #3b82f6;
+		border-right: 2.5px solid #3b82f6;
+		box-shadow: inset 0 0 32px rgba(59, 130, 246, 0.08);
+	}
+
+	.selection-handle {
+		position: absolute;
+		width: 2.5px;
+		height: 14px;
+		background: #3b82f6;
+		pointer-events: none;
+	}
+
+	.selection-handle::before {
+		content: "";
+		position: absolute;
+		left: 50%;
+		width: 12px;
+		height: 12px;
+		border-radius: 50%;
+		background: #3b82f6;
+		box-shadow: 0 0 10px rgba(59, 130, 246, 0.65);
+		transform: translateX(-50%);
+	}
+
+	.handle-tl {
+		top: -14px;
+		left: -2.5px;
+	}
+
+	.handle-tl::before {
+		top: -9px;
+	}
+
+	.handle-br {
+		bottom: -14px;
+		right: -2.5px;
+	}
+
+	.handle-br::before {
+		bottom: -9px;
+	}
+
+	.compare-title {
+		margin: 0 0 14px;
+		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
+		font-size: clamp(0.84rem, 1vw, 0.94rem);
+		font-weight: 600;
+		color: #ffffff;
+	}
+
+	.compare-list {
+		margin: 0;
+		padding-left: 18px;
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		font-size: clamp(0.86rem, 0.98vw, 0.94rem);
+		line-height: 1.6;
+		color: #cbd5e1;
+	}
+
+	.compare-list strong {
+		color: #f8fafc;
+		font-weight: 600;
+	}
+
+	.highlight-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		border-top: 1px dotted rgba(191, 219, 254, 0.24);
+	}
+
+	.highlight-row {
+		display: grid;
+		grid-template-columns: 76px minmax(0, 1fr);
+		gap: 16px;
+		padding: 20px 0;
+		border-bottom: 1px dotted rgba(191, 219, 254, 0.24);
+	}
+
+	.highlight-num {
+		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
+		font-size: 0.84rem;
+		color: #93c5fd;
+		padding-top: 3px;
+	}
+
+	.highlight-body h3 {
+		margin: 0 0 6px;
+		font-size: clamp(1rem, 1.3vw, 1.12rem);
+		font-weight: 600;
+		color: #ffffff;
+	}
+
+	.highlight-body p {
+		margin: 0;
+		font-size: clamp(0.88rem, 1vw, 0.95rem);
+		line-height: 1.65;
+		color: #cbd5e1;
+	}
+
+	.story-footer {
+		width: 100%;
+		max-width: 960px;
+		margin-inline: auto;
+		padding: 28px clamp(20px, 6vw, 48px) 48px;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+		flex-wrap: wrap;
+		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
+		font-size: 0.8rem;
+		letter-spacing: 0.08em;
+	}
+
+	@media (max-width: 720px) {
+		.story-meta {
+			grid-template-columns: 1fr;
+			gap: 14px;
+		}
+
+		.compare-grid {
+			grid-template-columns: 1fr;
+			gap: 28px;
+		}
+
+		.highlight-row {
+			grid-template-columns: 1fr;
+			gap: 6px;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.flow-packets {
+			display: none;
+		}
+	}
+</style>

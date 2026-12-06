@@ -61,10 +61,13 @@ import Layout from "../layouts/Layout.astro";
 	const layerNear = document.querySelector<HTMLElement>("[data-layer-near]");
 	const navNodes = document.querySelectorAll<HTMLAnchorElement>("[data-nav-target]");
 	const selectionBox = document.querySelector<HTMLElement>("[data-selection-box]");
-	const projectsList = document.querySelector<HTMLElement>("[data-projects-list]");
+	const projectItems = document.querySelectorAll<HTMLElement>("[data-project-item]");
 	const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+	const isTouchDevice = window.matchMedia("(pointer: coarse)").matches;
 
 	const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
+	// Smoothstep curve for feather-soft start & end transitions (zero abrupt cutoffs)
+	const smoothstep = (t: number) => t * t * (3 - 2 * t);
 
 	let activeNav: "hero" | "tech" | "projects" = "hero";
 	const setActiveNav = (id: "hero" | "tech" | "projects") => {
@@ -83,6 +86,7 @@ import Layout from "../layouts/Layout.astro";
 		let techH = techStage ? techStage.offsetHeight : 0;
 		let heroScrolled = false;
 		let techScrolled = false;
+		let smoothY = window.scrollY;
 
 		const measure = () => {
 			vh = window.innerHeight;
@@ -90,54 +94,58 @@ import Layout from "../layouts/Layout.astro";
 			techH = techStage ? techStage.offsetHeight : 0;
 		};
 
-		const updateScroll = () => {
-			rafId = 0;
-			const scrollY = window.scrollY;
-			const techTop = heroH - scrollY;
-			const projTop = heroH + techH - scrollY;
+		const applyVisuals = (y: number) => {
+			const techTop = heroH - y;
+			const projTop = heroH + techH - y;
 
 			if (!prefersReduced) {
-				// Parallax stars (only 2 lightweight layers — zero DOM-wide CSS var recalc)
+				// Parallax stars (2 lightweight GPU layers)
 				if (layerFar) {
-					layerFar.style.transform = `translate3d(0,${(-scrollY * 0.06).toFixed(1)}px,0)`;
+					layerFar.style.transform = `translate3d(0,${(-y * 0.05).toFixed(1)}px,0)`;
 				}
 				if (layerNear) {
-					layerNear.style.transform = `translate3d(0,${(-scrollY * 0.14).toFixed(1)}px,0)`;
+					layerNear.style.transform = `translate3d(0,${(-y * 0.12).toFixed(1)}px,0)`;
 				}
 
-				// Stage 1: Hero fade & hands parting
-				const heroFadeDist = Math.max(240, heroH * 0.72);
-				const hp = clamp01(scrollY / heroFadeDist);
+				// Stage 1: Hero silky fade & hands gliding apart
+				const heroFadeDist = Math.max(240, heroH * 0.78);
+				const hpRaw = clamp01(y / heroFadeDist);
+				const hp = smoothstep(hpRaw);
+				const handTravel = lastWidth <= 640 ? 58 : 115;
+
 				if (heroScroll) {
-					heroScroll.style.opacity = String(clamp01(1 - hp * 1.3));
-					heroScroll.style.transform = `translate3d(0,${(-hp * 36).toFixed(1)}px,0) scale(${(1 - hp * 0.05).toFixed(4)})`;
+					heroScroll.style.opacity = (1 - smoothstep(clamp01(hpRaw * 1.15))).toFixed(3);
+					heroScroll.style.transform = `translate3d(0,${(-hp * 32).toFixed(1)}px,0) scale(${(1 - hp * 0.04).toFixed(4)})`;
 				}
-				const handOpacity = String(clamp01(1 - hp * 1.15));
+
+				const handOpacity = (1 - smoothstep(clamp01(hpRaw * 1.05))).toFixed(3);
 				if (handLeft) {
 					handLeft.style.opacity = handOpacity;
-					handLeft.style.transform = `translate3d(${(-hp * 120).toFixed(1)}px,0,0)`;
+					handLeft.style.transform = `translate3d(${(-hp * handTravel).toFixed(1)}px,0,0)`;
 				}
 				if (handRight) {
 					handRight.style.opacity = handOpacity;
-					handRight.style.transform = `translate3d(${(hp * 120).toFixed(1)}px,0,0)`;
+					handRight.style.transform = `translate3d(${(hp * handTravel).toFixed(1)}px,0,0)`;
 				}
 				if (handsCenter) {
-					handsCenter.style.opacity = String(clamp01(1 - hp * 1.35));
-					handsCenter.style.transform = `translate3d(0,${(-hp * 22).toFixed(1)}px,0) scale(${(1 - hp * 0.08).toFixed(4)})`;
+					handsCenter.style.opacity = (1 - smoothstep(clamp01(hpRaw * 1.2))).toFixed(3);
+					handsCenter.style.transform = `translate3d(0,${(-hp * 20).toFixed(1)}px,0) scale(${(1 - hp * 0.06).toFixed(4)})`;
 				}
-				const nextHeroScrolled = hp >= 0.85;
+
+				const nextHeroScrolled = hpRaw >= 0.88;
 				if (nextHeroScrolled !== heroScrolled) {
 					heroScrolled = nextHeroScrolled;
 					hero.dataset.scrolled = heroScrolled ? "true" : "false";
 				}
 
-				// Stage 2: Tech Stack fade out as Projects rises
+				// Stage 2: Tech Stack silky fade out as Projects rises
 				if (techStage && techInner && projectsStage) {
-					const techFadeDist = Math.max(240, vh * 0.72);
-					const tp = clamp01((vh - projTop) / techFadeDist);
-					techInner.style.opacity = String(clamp01(1 - tp * 1.25));
-					techInner.style.transform = `translate3d(0,${(-tp * 36).toFixed(1)}px,0) scale(${(1 - tp * 0.05).toFixed(4)})`;
-					const nextTechScrolled = tp >= 0.85;
+					const techFadeDist = Math.max(240, vh * 0.78);
+					const tpRaw = clamp01((vh - projTop) / techFadeDist);
+					const tp = smoothstep(tpRaw);
+					techInner.style.opacity = (1 - smoothstep(clamp01(tpRaw * 1.12))).toFixed(3);
+					techInner.style.transform = `translate3d(0,${(-tp * 32).toFixed(1)}px,0) scale(${(1 - tp * 0.04).toFixed(4)})`;
+					const nextTechScrolled = tpRaw >= 0.88;
 					if (nextTechScrolled !== techScrolled) {
 						techScrolled = nextTechScrolled;
 						techStage.dataset.scrolled = techScrolled ? "true" : "false";
@@ -157,56 +165,79 @@ import Layout from "../layouts/Layout.astro";
 			}
 		};
 
+		const tick = () => {
+			rafId = 0;
+			const targetY = window.scrollY;
+
+			// On touch screens, track finger 1:1 (native OS momentum is already silky);
+			// on desktop mouse wheel, apply subtle lerp damping to smooth stepped wheel notches
+			if (isTouchDevice || prefersReduced) {
+				smoothY = targetY;
+				applyVisuals(smoothY);
+				return;
+			}
+
+			const diff = targetY - smoothY;
+			if (Math.abs(diff) < 0.35) {
+				smoothY = targetY;
+				applyVisuals(smoothY);
+				return;
+			}
+
+			smoothY += diff * 0.18;
+			applyVisuals(smoothY);
+			rafId = window.requestAnimationFrame(tick);
+		};
+
 		const onScroll = () => {
 			if (!rafId) {
-				rafId = window.requestAnimationFrame(updateScroll);
+				rafId = window.requestAnimationFrame(tick);
 			}
 		};
 
 		const onResize = () => {
-			// Ignore tiny mobile URL-bar height jitter (< 120px), but remeasure on width or device switch
 			if (window.innerWidth !== lastWidth || Math.abs(window.innerHeight - vh) > 120) {
 				lastWidth = window.innerWidth;
 				measure();
-				onScroll();
+				smoothY = window.scrollY;
+				applyVisuals(smoothY);
 			}
 		};
 
 		measure();
-		updateScroll();
+		applyVisuals(smoothY);
 		window.addEventListener("scroll", onScroll, { passive: true });
 		window.addEventListener("resize", onResize, { passive: true });
 		window.addEventListener("load", () => {
 			measure();
-			updateScroll();
+			smoothY = window.scrollY;
+			applyVisuals(smoothY);
 		});
 	}
 
-	// Scroll-triggered reveals for Selection Box sweep & Projects stagger
-	if (prefersReduced) {
+	// Play-once reveals (zero jarring flicker on scroll-back) for Selection Box & each Project row
+	const revealAll = () => {
 		selectionBox?.setAttribute("data-revealed", "true");
-		projectsList?.setAttribute("data-revealed", "true");
-	} else if ("IntersectionObserver" in window) {
+		projectItems.forEach((item) => item.setAttribute("data-revealed", "true"));
+	};
+
+	if (prefersReduced || !("IntersectionObserver" in window)) {
+		revealAll();
+	} else {
 		const revealObserver = new IntersectionObserver(
 			(entries) => {
 				entries.forEach((entry) => {
-					const el = entry.target as HTMLElement;
 					if (entry.isIntersecting) {
-						el.dataset.revealed = "true";
-					} else if (entry.boundingClientRect.top > window.innerHeight * 0.95) {
-						// Reset when scrolled back above so effect replays cleanly on next scroll down
-						el.dataset.revealed = "false";
+						(entry.target as HTMLElement).dataset.revealed = "true";
+						revealObserver.unobserve(entry.target);
 					}
 				});
 			},
-			{ threshold: 0.08, rootMargin: "0px 0px -14% 0px" }
+			{ threshold: 0.1, rootMargin: "0px 0px -10% 0px" }
 		);
 
 		if (selectionBox) revealObserver.observe(selectionBox);
-		if (projectsList) revealObserver.observe(projectsList);
-	} else {
-		selectionBox?.setAttribute("data-revealed", "true");
-		projectsList?.setAttribute("data-revealed", "true");
+		projectItems.forEach((item) => revealObserver.observe(item));
 	}
 </script>
 
@@ -264,6 +295,7 @@ import Layout from "../layouts/Layout.astro";
 		display: flex;
 		justify-content: center;
 		margin-bottom: calc(min(27vw, 52svh, 420px) * -0.18);
+		backface-visibility: hidden;
 		will-change: transform, opacity;
 	}
 
@@ -296,6 +328,7 @@ import Layout from "../layouts/Layout.astro";
 
 	.tech-stage-inner {
 		width: 100%;
+		backface-visibility: hidden;
 		will-change: transform, opacity;
 	}
 
