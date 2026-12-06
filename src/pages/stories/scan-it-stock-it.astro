@@ -27,24 +27,25 @@ const nextUrl = `${base}/stories/when-parts-go-wrong`;
 				<p class="story-kicker">
 					<span aria-hidden="true">✦</span> EPISODE 02 · OFFLINE EDITION <span aria-hidden="true">✧</span>
 				</p>
-				<h1 class="story-title">Dock to Line</h1>
+				<h1 class="story-title">Scan It, Stock It</h1>
 				<p class="story-lead">
-					Records incoming stock at the receiving dock and automatically deducts inventory when parts
-					are issued to the production line — keeping physical stock and system records in sync.
+					PHP-based inventory management system for tracking parts, with handheld QR scanning for
+					stock receiving, Kanban-based production issuance, and inventory adjustments to maintain
+					accurate stock balances.
 				</p>
 
 				<dl class="story-meta">
 					<div class="meta-cell">
 						<dt>Language</dt>
-						<dd>C#</dd>
+						<dd>PHP</dd>
 					</div>
 					<div class="meta-cell">
 						<dt>Tech</dt>
-						<dd>ASP.NET Web Forms, LINQ, MSSQL</dd>
+						<dd>HTML · CSS · Bootstrap · MySQL · XAMPP</dd>
 					</div>
 					<div class="meta-cell">
-						<dt>Flow</dt>
-						<dd>Receiving Dock (IN) → Stock DB → Production Line (OUT)</dd>
+						<dt>Workflow</dt>
+						<dd>Handheld QR Scan → Receive · Kanban Issue · Adjust</dd>
 					</div>
 				</dl>
 			</header>
@@ -53,7 +54,7 @@ const nextUrl = `${base}/stories/when-parts-go-wrong`;
 			<section class="flow-section" aria-labelledby="flow-heading">
 				<div class="section-label-row">
 					<h2 id="flow-heading" class="section-label">
-						<span aria-hidden="true">✦</span> STOCK FLOW DIAGRAM
+						<span aria-hidden="true">✦</span> QR &amp; KANBAN STOCK FLOW
 					</h2>
 					<button type="button" class="sim-btn" data-run-sim>
 						<span aria-hidden="true">✦</span> run simulation
@@ -62,10 +63,10 @@ const nextUrl = `${base}/stories/when-parts-go-wrong`;
 
 				<div class="flow-frame">
 					<svg
-						viewBox="0 0 920 250"
+						viewBox="0 0 920 260"
 						class="flow-svg"
 						role="img"
-						aria-label="แผนภาพการรับสินค้าเข้าจาก Receiving Dock ผ่านระบบจัดการสต็อกลงฐานข้อมูล MSSQL และตัดสต็อกเมื่อเบิกไปยังสายการผลิต"
+						aria-label="แผนภาพการสแกน QR ด้วยเครื่อง Handheld สำหรับรับสินค้า เบิกจ่ายแบบ Kanban และปรับยอดสต็อกเข้าสู่ฐานข้อมูล MySQL"
 					>
 						<defs>
 							<path
@@ -79,93 +80,92 @@ const nextUrl = `${base}/stories/when-parts-go-wrong`;
 								stroke="#dbeafe"
 								stroke-width="0.22"
 							/>
-							<path id="p2-in" d="M 186 125 L 306 125" />
-							<path id="p2-db" d="M 498 106 C 560 106, 560 66, 626 66" />
-							<path id="p2-line" d="M 498 144 C 560 144, 560 184, 626 184" />
-							<path id="p2-sync" d="M 758 108 L 758 142" />
+							<path id="p2-recv" d="M 192 52 C 254 52, 254 130, 316 130" />
+							<path id="p2-kanban" d="M 192 130 L 316 130" />
+							<path id="p2-adj" d="M 192 208 C 254 208, 254 130, 316 130" />
+							<path id="p2-db" d="M 526 130 L 636 130" />
 						</defs>
 
 						<!-- Dotted connectors -->
 						<g fill="none" stroke="rgba(191, 219, 254, 0.36)" stroke-width="1.4" stroke-dasharray="2 6" stroke-linecap="round">
-							<use href="#p2-in" />
+							<use href="#p2-recv" />
+							<use href="#p2-kanban" />
+							<use href="#p2-adj" />
 							<use href="#p2-db" />
-							<use href="#p2-line" />
-							<use href="#p2-sync" />
 						</g>
 
 						<!-- Animated traveling ✦ ✧ packets -->
 						<g class="flow-packets">
-							<use href="#flow2-star" transform="scale(5.4)" fill="#86efac">
-								<animateMotion dur="2.1s" repeatCount="indefinite" begin="0s">
-									<mpath href="#p2-in" />
+							<use href="#flow2-star" transform="scale(5.2)" fill="#86efac">
+								<animateMotion dur="2.6s" repeatCount="indefinite" begin="0s">
+									<mpath href="#p2-recv" />
+								</animateMotion>
+							</use>
+							<use href="#flow2-star" transform="scale(5.2)" fill="#93c5fd">
+								<animateMotion dur="2.3s" repeatCount="indefinite" begin="0.8s">
+									<mpath href="#p2-kanban" />
 								</animateMotion>
 							</use>
 							<use href="#flow2-star-o" transform="scale(4.6)">
-								<animateMotion dur="2.1s" repeatCount="indefinite" begin="1.05s">
-									<mpath href="#p2-in" />
+								<animateMotion dur="2.6s" repeatCount="indefinite" begin="1.5s">
+									<mpath href="#p2-adj" />
 								</animateMotion>
 							</use>
-							<use href="#flow2-star" transform="scale(5.4)" fill="#f8fafc">
-								<animateMotion dur="2.2s" repeatCount="indefinite" begin="0.4s">
+							<use href="#flow2-star" transform="scale(5.8)" fill="#f8fafc">
+								<animateMotion dur="1.8s" repeatCount="indefinite" begin="0.3s">
 									<mpath href="#p2-db" />
 								</animateMotion>
 							</use>
-							<use href="#flow2-star" transform="scale(5.4)" fill="#93c5fd">
-								<animateMotion dur="2.2s" repeatCount="indefinite" begin="0.9s">
-									<mpath href="#p2-line" />
-								</animateMotion>
-							</use>
-							<use href="#flow2-star-o" transform="scale(4.4)">
-								<animateMotion dur="1.5s" repeatCount="indefinite" begin="0.2s">
-									<mpath href="#p2-sync" />
+							<use href="#flow2-star-o" transform="scale(4.6)">
+								<animateMotion dur="1.8s" repeatCount="indefinite" begin="1.2s">
+									<mpath href="#p2-db" />
 								</animateMotion>
 							</use>
 						</g>
 
-						<!-- Node 1: Receiving Dock -->
+						<!-- Column 1: Handheld QR Scan Actions -->
 						<g>
-							<rect x="24" y="84" width="162" height="82" fill="rgba(12,29,82,0.32)" stroke="rgba(191,219,254,0.5)" stroke-dasharray="2 4" />
-							<text x="105" y="109" text-anchor="middle" fill="#86efac" font-size="10" font-family="ui-monospace, monospace" letter-spacing="1.4">INCOMING (+)</text>
-							<text x="105" y="130" text-anchor="middle" fill="#ffffff" font-size="13" font-family="ui-monospace, monospace" font-weight="600">✦ Receiving Dock</text>
-							<text x="105" y="149" text-anchor="middle" fill="#cbd5e1" font-size="10" font-family="ui-monospace, monospace">Lot &amp; Qty Intake</text>
+							<rect x="24" y="28" width="168" height="48" fill="rgba(12,29,82,0.3)" stroke="rgba(191,219,254,0.48)" stroke-dasharray="2 4" />
+							<text x="108" y="49" text-anchor="middle" fill="#86efac" font-size="11" font-family="ui-monospace, monospace" font-weight="600">✦ QR Receive (+)</text>
+							<text x="108" y="65" text-anchor="middle" fill="#cbd5e1" font-size="9.5" font-family="ui-monospace, monospace">Handheld Intake</text>
+
+							<rect x="24" y="106" width="168" height="48" fill="rgba(12,29,82,0.3)" stroke="rgba(191,219,254,0.48)" stroke-dasharray="2 4" />
+							<text x="108" y="127" text-anchor="middle" fill="#93c5fd" font-size="11" font-family="ui-monospace, monospace" font-weight="600">✧ Kanban Issue (-)</text>
+							<text x="108" y="143" text-anchor="middle" fill="#cbd5e1" font-size="9.5" font-family="ui-monospace, monospace">Line Production Pull</text>
+
+							<rect x="24" y="184" width="168" height="48" fill="rgba(12,29,82,0.3)" stroke="rgba(191,219,254,0.48)" stroke-dasharray="2 4" />
+							<text x="108" y="205" text-anchor="middle" fill="#f8fafc" font-size="11" font-family="ui-monospace, monospace" font-weight="600">✦ Stock Adjust (±)</text>
+							<text x="108" y="221" text-anchor="middle" fill="#cbd5e1" font-size="9.5" font-family="ui-monospace, monospace">Balance Reconciliation</text>
 						</g>
 
-						<!-- Node 2: Inventory System (Selection-Box Highlight) -->
+						<!-- Column 2: Inventory System (Selection-Box Highlight) -->
 						<g>
-							<rect x="306" y="76" width="192" height="98" fill="rgba(59,130,246,0.2)" />
-							<line x1="306" y1="66" x2="306" y2="174" stroke="#3b82f6" stroke-width="2.2" />
-							<circle cx="306" cy="62" r="5" fill="#3b82f6" />
-							<line x1="498" y1="76" x2="498" y2="184" stroke="#3b82f6" stroke-width="2.2" />
-							<circle cx="498" cy="188" r="5" fill="#3b82f6" />
-							<text x="402" y="103" text-anchor="middle" fill="#93c5fd" font-size="10" font-family="ui-monospace, monospace" letter-spacing="1.4">C# · ASP.NET</text>
-							<text x="402" y="125" text-anchor="middle" fill="#ffffff" font-size="13" font-family="ui-monospace, monospace" font-weight="600">✦ Stock Ledger</text>
-							<text x="402" y="144" text-anchor="middle" fill="#dbeafe" font-size="10" font-family="ui-monospace, monospace">Receive · Issue · Balance</text>
-							<text x="402" y="160" text-anchor="middle" fill="#93c5fd" font-size="9.5" font-family="ui-monospace, monospace">LINQ Validation Rules</text>
+							<rect x="316" y="78" width="210" height="104" fill="rgba(59,130,246,0.2)" />
+							<line x1="316" y1="68" x2="316" y2="182" stroke="#3b82f6" stroke-width="2.2" />
+							<circle cx="316" cy="64" r="5" fill="#3b82f6" />
+							<line x1="526" y1="78" x2="526" y2="192" stroke="#3b82f6" stroke-width="2.2" />
+							<circle cx="526" cy="196" r="5" fill="#3b82f6" />
+							<text x="421" y="106" text-anchor="middle" fill="#93c5fd" font-size="10" font-family="ui-monospace, monospace" letter-spacing="1.4">HANDHELD · PHP</text>
+							<text x="421" y="128" text-anchor="middle" fill="#ffffff" font-size="13" font-family="ui-monospace, monospace" font-weight="600">✦ Inventory Core</text>
+							<text x="421" y="148" text-anchor="middle" fill="#dbeafe" font-size="10" font-family="ui-monospace, monospace">QR Parse · Kanban Rules</text>
+							<text x="421" y="164" text-anchor="middle" fill="#93c5fd" font-size="9.5" font-family="ui-monospace, monospace">Stock Validation &amp; Audit</text>
 						</g>
 
-						<!-- Node 3A: MSSQL Stock DB -->
+						<!-- Column 3: MySQL Stock Database -->
 						<g>
-							<rect x="626" y="30" width="264" height="78" fill="rgba(12,29,82,0.34)" stroke="rgba(191,219,254,0.52)" stroke-dasharray="2 4" />
-							<text x="758" y="55" text-anchor="middle" fill="#93c5fd" font-size="10" font-family="ui-monospace, monospace" letter-spacing="1.4">CENTRAL DATABASE</text>
-							<text x="758" y="75" text-anchor="middle" fill="#ffffff" font-size="13" font-family="ui-monospace, monospace" font-weight="600">✦ MSSQL Inventory</text>
-							<text x="758" y="93" text-anchor="middle" fill="#cbd5e1" font-size="10" font-family="ui-monospace, monospace">Live Balance &amp; Audit Trail</text>
-						</g>
-
-						<!-- Node 3B: Production Line -->
-						<g>
-							<rect x="626" y="142" width="264" height="78" fill="rgba(12,29,82,0.34)" stroke="rgba(191,219,254,0.52)" stroke-dasharray="2 4" />
-							<text x="758" y="167" text-anchor="middle" fill="#93c5fd" font-size="10" font-family="ui-monospace, monospace" letter-spacing="1.4">ISSUED TO FLOOR (-)</text>
-							<text x="758" y="187" text-anchor="middle" fill="#ffffff" font-size="13" font-family="ui-monospace, monospace" font-weight="600">✧ Production Line</text>
-							<text x="758" y="205" text-anchor="middle" fill="#cbd5e1" font-size="10" font-family="ui-monospace, monospace">Auto-Deduct on Material Issue</text>
+							<rect x="636" y="84" width="256" height="92" fill="rgba(12,29,82,0.34)" stroke="rgba(191,219,254,0.52)" stroke-dasharray="2 4" />
+							<text x="764" y="111" text-anchor="middle" fill="#93c5fd" font-size="10" font-family="ui-monospace, monospace" letter-spacing="1.4">XAMPP · LOCAL DB</text>
+							<text x="764" y="133" text-anchor="middle" fill="#ffffff" font-size="13.5" font-family="ui-monospace, monospace" font-weight="600">✦ MySQL Stock DB</text>
+							<text x="764" y="154" text-anchor="middle" fill="#cbd5e1" font-size="10" font-family="ui-monospace, monospace">Live On-Hand &amp; Movement Log</text>
 						</g>
 					</svg>
 
 					<div class="console-box" aria-live="polite">
 						<div class="console-header">
-							<span>✦ stock-ledger — offline transaction log (fictional data)</span>
+							<span>✦ qr-handheld — offline inventory log (fictional data)</span>
 							<span class="console-status" data-sim-status>READY</span>
 						</div>
-						<pre class="console-log" data-sim-log>Press "✦ run simulation" to watch a sample Dock-to-Line receive &amp; issue transaction.</pre>
+						<pre class="console-log" data-sim-log>Press "✦ run simulation" to watch QR receiving, Kanban issuance, and stock adjustment in action.</pre>
 					</div>
 				</div>
 			</section>
@@ -178,22 +178,22 @@ const nextUrl = `${base}/stories/when-parts-go-wrong`;
 
 				<div class="compare-grid">
 					<div class="compare-card compare-before">
-						<h3 class="compare-title">✧ Before — Disconnected Records</h3>
+						<h3 class="compare-title">✧ Before — Manual Entry &amp; Drift</h3>
 						<ul class="compare-list">
-							<li>Incoming deliveries and line withdrawals tracked on separate sheets or paper slips.</li>
-							<li>Stock balances updated late, making it hard to know true on-hand quantities.</li>
-							<li>Manual subtraction errors led to unexpected shortages on the production line.</li>
+							<li>Part numbers and quantities typed by hand, risking typos and mismatched lots.</li>
+							<li>Kanban pulls to production were logged after the fact, causing delayed stock counts.</li>
+							<li>Periodic stock adjustments took extra time to reconcile against physical shelves.</li>
 						</ul>
 					</div>
 
 					<div class="compare-card compare-after">
 						<span class="selection-handle handle-tl" aria-hidden="true"></span>
 						<span class="selection-handle handle-br" aria-hidden="true"></span>
-						<h3 class="compare-title">✦ After — Unified Dock-to-Line Flow</h3>
+						<h3 class="compare-title">✦ After — Scan It, Stock It</h3>
 						<ul class="compare-list">
-							<li>Incoming lots recorded immediately upon arrival at the <strong>receiving dock</strong>.</li>
-							<li>Stock is <strong>automatically deducted</strong> the moment materials are issued to production.</li>
-							<li>Full movement history stored in <strong>MSSQL</strong> for instant traceability.</li>
+							<li><strong>Handheld QR scanning</strong> captures incoming parts quickly with zero manual typing.</li>
+							<li><strong>Kanban-based issuance</strong> deducts exact quantities the moment parts leave for the line.</li>
+							<li>Built-in <strong>inventory adjustments</strong> keep system balances matched with real shelf counts.</li>
 						</ul>
 					</div>
 				</div>
@@ -209,30 +209,30 @@ const nextUrl = `${base}/stories/when-parts-go-wrong`;
 					<li class="highlight-row">
 						<span class="highlight-num">✦ 01</span>
 						<div class="highlight-body">
-							<h3>End-to-End Material Visibility</h3>
+							<h3>Fast Handheld QR Receiving</h3>
 							<p>
-								Connects receiving intake and line issuance in one workflow so warehouse and production
-								teams always look at the same up-to-date numbers.
+								Operators scan QR labels right at the receiving area to log part code, lot, and quantity
+								directly into MySQL with immediate validation.
 							</p>
 						</div>
 					</li>
 					<li class="highlight-row">
 						<span class="highlight-num">✧ 02</span>
 						<div class="highlight-body">
-							<h3>Safe Stock Deduction</h3>
+							<h3>Kanban-Based Production Issuance</h3>
 							<p>
-								Validates available stock before issuing to production, preventing negative balances and
-								recording every movement with timestamp and reference lot.
+								Links physical Kanban cards on the shop floor to real-time stock deductions so lines get
+								what they need while balances stay accurate.
 							</p>
 						</div>
 					</li>
 					<li class="highlight-row">
 						<span class="highlight-num">✦ 03</span>
 						<div class="highlight-body">
-							<h3>Built for Local Factory Speed</h3>
+							<h3>Controlled Inventory Adjustments</h3>
 							<p>
-								Runs smoothly on the internal factory network without cloud latency or external internet
-								dependencies.
+								Supports cycle-count adjustments with clear reason tracking so discrepancies are resolved
+								transparently without losing audit history.
 							</p>
 						</div>
 					</li>
@@ -282,12 +282,13 @@ const nextUrl = `${base}/stories/when-parts-go-wrong`;
 
 	if (runBtn && logEl && statusEl) {
 		const lines = [
-			"[09:12:04] ✦ [DOCK-IN]  Lot #LOT-2041 · SKU-A104  +500 pcs received",
-			"[09:12:04]   └─ MSSQL Balance updated: 750 → 1,250 pcs",
-			"[09:45:18] ✧ [ISSUE]    Work Order #WO-882 → Line 2 · SKU-A104  -180 pcs",
-			"[09:45:18]   ├─ Validating on-hand stock (1,250 >= 180) ... OK",
-			"[09:45:19]   └─ MSSQL Balance updated: 1,250 → 1,070 pcs",
-			"[09:45:19] ✓ Dock-to-Line ledger synced with 0 discrepancies ✧",
+			"[09:10:02] ✦ [QR-SCAN]  Received QR: SKU-A104 | LOT-2041 | +500 pcs",
+			"[09:10:02]   └─ Stock updated in MySQL: 750 → 1,250 pcs",
+			"[09:38:15] ✧ [KANBAN]   Scanned Kanban #KB-042 → Line 2 · -180 pcs",
+			"[09:38:15]   └─ Issued & deducted: 1,250 → 1,070 pcs",
+			"[11:05:40] ✦ [ADJUST]   Cycle count reconciliation · SKU-A104 · -2 pcs (Reason: Sample QA)",
+			"[11:05:40]   └─ Final accurate balance: 1,068 pcs",
+			"[11:05:41] ✓ All QR movements & audit logs synced cleanly ✧",
 		];
 
 		let timerIds: number[] = [];
@@ -301,7 +302,7 @@ const nextUrl = `${base}/stories/when-parts-go-wrong`;
 			logEl.textContent = "";
 
 			lines.forEach((line, idx) => {
-				const delay = prefersReduced ? 0 : idx * 320;
+				const delay = prefersReduced ? 0 : idx * 300;
 				const id = window.setTimeout(() => {
 					logEl.textContent = (logEl.textContent ? `${logEl.textContent}\n` : "") + line;
 					if (idx === lines.length - 1) {

@@ -28,6 +28,8 @@ export interface Project {
 	note?: string;
 	/** รายการตอนย่อย (ไม่ใส่ก็ได้) */
 	episodes?: ProjectEpisode[];
+	/** ลิงก์หน้ารวมโปรเจกต์ (ไม่ใส่ก็ได้) */
+	url?: string;
 	/** เครื่องมือ / เทคโนโลยีที่ใช้ (ไม่ใส่ก็ได้) */
 	tags?: string[];
 }
@@ -40,6 +42,7 @@ export const projects: Project[] = [
 	{
 		number: "01",
 		title: "Factory Stories: Offline Edition",
+		url: "/stories",
 		summary:
 			"Three tales from the shop floor. No internet required. Inspired by real factory work. All data is fictional.",
 		note: "✦ 3 episodes",
@@ -48,19 +51,19 @@ export const projects: Project[] = [
 				number: "1",
 				title: "Goodbye, Saturday Routine",
 				description:
-					"Automated the collection of inspection CSV files from 30 computers into a central computer, eliminating repetitive manual work and giving weekends back.",
+					"Automated the collection and summarization of inspection CSV files from 56 computers across 9 production belts on NAS into per-belt/master files and SQL Server, eliminating repetitive Saturday work.",
 				language: "C#",
 				tech: ".NET (Console App), MSSQL, File I/O (CSV/TXT), Network Share (NAS)",
 				url: "/stories/goodbye-saturday-routine",
 			},
 			{
 				number: "2",
-				title: "Dock to Line",
+				title: "Scan It, Stock It",
 				description:
-					"Records incoming stock and deducts it when issued to production.",
-				language: "C#",
-				tech: "ASP.NET Web Forms, LINQ, MSSQL",
-				url: "/stories/dock-to-line",
+					"PHP-based inventory management system for tracking parts, with handheld QR scanning for stock receiving, Kanban-based production issuance, and inventory adjustments to maintain accurate stock balances.",
+				language: "PHP",
+				tech: "HTML · CSS · Bootstrap · MySQL · XAMPP",
+				url: "/stories/scan-it-stock-it",
 			},
 			{
 				number: "3",

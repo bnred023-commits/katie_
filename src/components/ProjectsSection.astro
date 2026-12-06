@@ -31,7 +31,15 @@ const resolveUrl = (url: string) => (url.startsWith("/") ? `${base}${url}` : url
 						</div>
 
 						<div class="project-content">
-							<h3 class="project-title">{project.title}</h3>
+							<h3 class="project-title">
+								{project.url ? (
+									<a href={resolveUrl(project.url)} class="project-title-link">
+										{project.title}
+									</a>
+								) : (
+									project.title
+								)}
+							</h3>
 							<p class="project-summary">{project.summary}</p>
 							{project.note && <p class="project-note">{project.note}</p>}
 
@@ -247,6 +255,19 @@ const resolveUrl = (url: string) => (url.startsWith("/") ? `${base}${url}` : url
 		line-height: 1.25;
 		color: #f8fafc;
 		transition: color 0.2s ease, text-shadow 0.25s ease;
+	}
+
+	.project-title-link {
+		color: inherit;
+		text-decoration: none;
+		border-bottom: 1px dotted transparent;
+		transition: border-color 0.2s ease;
+	}
+
+	.project-title-link:hover,
+	.project-title-link:focus-visible {
+		border-bottom-color: rgba(191, 219, 254, 0.7);
+		outline: none;
 	}
 
 	.project-item:hover .project-title {
