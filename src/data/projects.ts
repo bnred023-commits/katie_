@@ -83,4 +83,13 @@ export const projects: Project[] = [
 		note: "✧ coming soon · MVP in planning",
 		tags: ["C#", "ASP.NET Core", "SignalR", "Leaflet Map", "PWA"],
 	},
+	{
+		number: "03",
+		title: "PawsHome",
+		url: "/projects/pawshome",
+		summary:
+			"Full-stack pet adoption and shelter management platform supporting 5 user roles (Adopter, Shelter, Foster, Rehoming, Admin) with Email OTP verification, multi-stage Docker deployment, and a read-only portfolio demo mode.",
+		note: "✧ work in progress · Phase 1 MVP",
+		tags: ["C#", ".NET 10 Web API", "React 19", "TypeScript", "PostgreSQL", "Docker"],
+	},
 ];
