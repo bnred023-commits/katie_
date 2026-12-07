@@ -75,4 +75,12 @@ export const projects: Project[] = [
 			},
 		],
 	},
+	{
+		number: "02",
+		title: "TruckTalk",
+		summary:
+			"Real-time route chat and live GPS incident map for long-haul truck drivers, built around 1-tap safety reporting, expiring road pins, and route-based rooms instead of noisy group chats.",
+		note: "✧ coming soon · MVP in planning",
+		tags: ["C#", "ASP.NET Core", "SignalR", "Leaflet Map", "PWA"],
+	},
 ];
