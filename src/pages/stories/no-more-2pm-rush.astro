@@ -1,0 +1,504 @@
+---
+import BookingWalkthrough from "../../components/BookingWalkthrough.astro";
+import DottedDivider from "../../components/DottedDivider.astro";
+import ParallaxStars from "../../components/ParallaxStars.astro";
+import Layout from "../../layouts/Layout.astro";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const backUrl = `${base}/stories`;
+const prevUrl = `${base}/stories/goodbye-saturday-routine`;
+const nextUrl = `${base}/stories/scan-it-stock-it`;
+const githubRepoUrl = "https://github.com/bnred023-commits/no-more-2pm-rush";
+---
+
+<Layout title="No More 2 PM Rush — Katie">
+	<div class="sky-backdrop" aria-hidden="true"></div>
+	<ParallaxStars />
+
+	<main class="story-page">
+		<div class="story-inner">
+			<div class="story-top-group">
+				<!-- Top bar -->
+				<nav class="story-topbar" aria-label="นำทางกลับ">
+					<a href={backUrl} class="back-link">
+						<span class="back-arrow" aria-hidden="true">←</span>
+						<span>all stories</span>
+					</a>
+					<span class="story-code">FACTORY STORIES · EP. 02</span>
+				</nav>
+
+				<!-- Editorial Header -->
+				<header class="story-header">
+					<h1 class="story-title">No More 2 PM Rush</h1>
+					<p class="story-lead">
+						Clubhouse bookings used to squeeze into a 2-hour Google Form window (14:00 to 16:00)
+						followed by a manual 17:00 email list. I built an ASP.NET Core (.NET 10) factory intranet
+						app so on-site staff can book in real time from a phone or PC.
+					</p>
+					<div class="story-stack-row">
+						<p class="story-stack">
+							<span>ASP.NET Core (.NET 10)</span>
+							<span aria-hidden="true">·</span>
+							<span>EF Core</span>
+							<span aria-hidden="true">·</span>
+							<span>Microsoft Entra ID SSO</span>
+							<span aria-hidden="true">·</span>
+							<span>Factory Intranet</span>
+						</p>
+						<a
+							href={githubRepoUrl}
+							target="_blank"
+							rel="noopener noreferrer"
+							class="github-link"
+							aria-label="View C# source code on GitHub"
+						>
+							<svg class="github-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+								<path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
+							</svg>
+							<span>view on github</span>
+							<span class="github-arrow" aria-hidden="true">↗</span>
+						</a>
+					</div>
+				</header>
+			</div>
+
+			<!-- Interactive 8-Scene Visual Story (Pixel Jimmy & Katie) -->
+			<BookingWalkthrough />
+
+			<!-- Before / After (Finalized 4-vs-4 comparison) -->
+			<section class="compare-section" aria-labelledby="compare-heading">
+				<h2 id="compare-heading" class="section-label">
+					<span aria-hidden="true">✧</span> BEFORE &amp; AFTER
+				</h2>
+
+				<div class="compare-grid">
+					<div class="compare-card compare-before">
+						<h3 class="compare-title">✧ Before: Google Form</h3>
+						<ul class="compare-list">
+							<li>Open on the public internet, so off-site people could take slots from on-site workers.</li>
+							<li>Only opened for 2 hours (14:00 to 16:00) for manual quota checks and a 17:00 email list, yet rush clicks still overbooked.</li>
+							<li>Tracking 30-minute no-shows and open seats for walk-ins had to be done by hand at the door.</li>
+							<li>Everything sat in one sheet, with no self-cancellation or admin room controls.</li>
+						</ul>
+					</div>
+
+					<div class="compare-card compare-after">
+						<span class="selection-handle handle-tl" aria-hidden="true"></span>
+						<span class="selection-handle handle-br" aria-hidden="true"></span>
+						<h3 class="compare-title">✦ After: .NET 10 Intranet</h3>
+						<ul class="compare-list">
+							<li>Restricted to factory Wi-Fi and LAN, so only on-site staff can book from a phone or PC.</li>
+							<li>Open 24/7 for real-time booking up to 2 days ahead, using database transactions to lock seat counts instantly.</li>
+							<li>Releases unclaimed seats after 30 minutes and lets admins register walk-ins straight into open spots.</li>
+							<li>Uses Microsoft Entra ID SSO to separate Employee and Admin (Jimmy) roles for self-cancellation, door check-ins, and room closures.</li>
+						</ul>
+					</div>
+				</div>
+
+				<!-- Single collapsible technical summary (open by default, matching Ep. 1) -->
+				<details class="dev-drawer" open>
+					<summary class="dev-toggle">
+						<span aria-hidden="true">✦</span>
+						<span>API &amp; BOOKING RULES AT A GLANCE</span>
+						<span class="dev-chevron" aria-hidden="true">▾</span>
+					</summary>
+
+					<div class="dev-panel">
+						<pre class="tree-code">Network &amp; Auth
+├─ FactorySubnetMiddleware   403 Forbidden outside factory LAN / Wi-Fi CIDR
+├─ GET  /api/auth/microsoft/login     Microsoft Entra ID SSO (OIDC + JWKS id_token)
+└─ POST /api/auth/demo-login          Local Demo fallback (1-command `dotnet run`)
+
+Employee (24/7 · Today to Day +2)
+├─ GET  /api/availability?date=       Live seats (auto-releases 30-min No-Shows first)
+├─ POST /api/bookings                 Serializable DB Transaction (0 overbooking)
+└─ POST /api/bookings/&#123;id&#125;/cancel     Self-cancel &amp; return seat immediately
+
+Admin · Jimmy (Door &amp; Room Controls)
+├─ GET  /api/admin/roster?date=       Live roster for Fitness, Badminton, Japanese Rest.
+├─ POST /api/admin/bookings/&#123;id&#125;/checkin   Mark arrival within 30-min window
+├─ POST /api/admin/walkin             Register waiting walk-in into open seat
+├─ PUT  /api/admin/facilities/&#123;id&#125;    Toggle room Open/Closed &amp; edit MaxCapacity
+└─ POST / DELETE /api/admin/closures  Schedule maintenance closure date / Reopen</pre>
+					</div>
+				</details>
+			</section>
+		</div>
+
+		<DottedDivider idPrefix="div-story-2" />
+
+		<footer class="story-footer">
+			<a href={prevUrl} class="back-link">
+				<span class="back-arrow" aria-hidden="true">←</span>
+				<span>1. Goodbye, Saturday Routine</span>
+			</a>
+			<a href={nextUrl} class="next-link">
+				<span>3. Scan It, Stock It</span>
+				<span class="next-arrow" aria-hidden="true">→</span>
+			</a>
+		</footer>
+	</main>
+</Layout>
+
+<script>
+	const layerFar = document.querySelector<HTMLElement>("[data-layer-far]");
+	const layerNear = document.querySelector<HTMLElement>("[data-layer-near]");
+	const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+	if (!prefersReduced && (layerFar || layerNear)) {
+		let rafId = 0;
+		const updateSky = () => {
+			rafId = 0;
+			const y = window.scrollY;
+			if (layerFar) layerFar.style.transform = `translate3d(0,${(-y * 0.05).toFixed(1)}px,0)`;
+			if (layerNear) layerNear.style.transform = `translate3d(0,${(-y * 0.12).toFixed(1)}px,0)`;
+		};
+		window.addEventListener(
+			"scroll",
+			() => {
+				if (!rafId) rafId = window.requestAnimationFrame(updateSky);
+			},
+			{ passive: true }
+		);
+	}
+</script>
+
+<style>
+	:global(html),
+	:global(body) {
+		background-color: #01071C;
+	}
+
+	.sky-backdrop {
+		position: fixed;
+		inset: 0;
+		z-index: 0;
+		pointer-events: none;
+		background: linear-gradient(
+			to bottom,
+			#0C1D52 0%,
+			#03103A 50%,
+			#01071C 100%
+		);
+	}
+
+	.story-page {
+		position: relative;
+		z-index: 1;
+		width: 100%;
+		min-height: 100svh;
+		color: #f1f5f9;
+	}
+
+	.story-inner {
+		width: 100%;
+		max-width: 920px;
+		margin-inline: auto;
+		padding: clamp(18px, 2.6vw, 28px) clamp(20px, 6vw, 44px) clamp(44px, 6vw, 72px);
+		display: flex;
+		flex-direction: column;
+		gap: clamp(36px, 5vw, 56px);
+	}
+
+	.story-top-group {
+		display: flex;
+		flex-direction: column;
+		gap: clamp(18px, 2.4vw, 26px);
+	}
+
+	.story-topbar {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+		padding-bottom: 14px;
+		border-bottom: 1px dotted rgba(191, 219, 254, 0.25);
+		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
+		font-size: 0.78rem;
+		letter-spacing: 0.08em;
+	}
+
+	.back-link,
+	.next-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		color: #dbeafe;
+		text-decoration: none;
+		padding-bottom: 2px;
+		border-bottom: 1px dotted transparent;
+		transition: color 180ms ease, border-color 180ms ease;
+	}
+
+	.back-arrow,
+	.next-arrow {
+		color: #93c5fd;
+		transition: transform 180ms ease;
+	}
+
+	.back-link:hover,
+	.back-link:focus-visible,
+	.next-link:hover,
+	.next-link:focus-visible {
+		color: #ffffff;
+		border-bottom-color: rgba(191, 219, 254, 0.7);
+		outline: none;
+	}
+
+	.back-link:hover .back-arrow {
+		transform: translateX(-3px);
+	}
+
+	.next-link:hover .next-arrow {
+		transform: translateX(3px);
+	}
+
+	.story-code {
+		color: rgba(147, 197, 253, 0.72);
+	}
+
+	.story-header {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+	}
+
+	.story-title {
+		margin: 0;
+		font-size: clamp(1.9rem, 4.2vw, 2.85rem);
+		font-weight: 700;
+		line-height: 1.15;
+		color: #ffffff;
+		letter-spacing: -0.015em;
+	}
+
+	.story-lead {
+		margin: 0;
+		font-size: clamp(0.95rem, 1.15vw, 1.05rem);
+		line-height: 1.7;
+		color: #cbd5e1;
+	}
+
+	.story-stack-row {
+		margin-top: 6px;
+		padding-top: 14px;
+		border-top: 1px dotted rgba(191, 219, 254, 0.24);
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		flex-wrap: wrap;
+		gap: 10px 20px;
+	}
+
+	.story-stack {
+		margin: 0;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px 10px;
+		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
+		font-size: 0.76rem;
+		letter-spacing: 0.06em;
+		color: #93c5fd;
+	}
+
+	.github-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 7px;
+		padding: 5px 11px;
+		border: 1px dotted rgba(147, 197, 253, 0.5);
+		background: rgba(59, 130, 246, 0.1);
+		color: #dbeafe;
+		text-decoration: none;
+		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
+		font-size: 0.74rem;
+		letter-spacing: 0.08em;
+		transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+	}
+
+	.github-link:hover {
+		background: rgba(59, 130, 246, 0.24);
+		border-color: #60a5fa;
+		color: #ffffff;
+	}
+
+	.github-icon {
+		width: 14px;
+		height: 14px;
+		flex-shrink: 0;
+	}
+
+	.github-arrow {
+		display: inline-block;
+		transition: transform 180ms ease;
+	}
+
+	.github-link:hover .github-arrow {
+		transform: translate(2px, -2px);
+	}
+
+	.section-label {
+		margin: 0;
+		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
+		font-size: 0.76rem;
+		font-weight: 600;
+		letter-spacing: 0.16em;
+		color: #93c5fd;
+	}
+
+	.compare-section {
+		display: flex;
+		flex-direction: column;
+		gap: 20px;
+	}
+
+	.compare-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 20px;
+	}
+
+	.compare-card {
+		position: relative;
+		padding: 20px 22px;
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+	}
+
+	.compare-before {
+		border: 1px dotted rgba(191, 219, 254, 0.34);
+		background: rgba(12, 29, 82, 0.16);
+	}
+
+	.compare-after {
+		background: rgba(59, 130, 246, 0.16);
+		border-left: 2px solid #3b82f6;
+		border-right: 2px solid #3b82f6;
+		border-top: 1px dotted rgba(147, 197, 253, 0.38);
+		border-bottom: 1px dotted rgba(147, 197, 253, 0.38);
+	}
+
+	.selection-handle {
+		position: absolute;
+		width: 8px;
+		height: 8px;
+		border-radius: 999px;
+		background: #3b82f6;
+		box-shadow: 0 0 8px rgba(59, 130, 246, 0.8);
+	}
+
+	.handle-tl {
+		top: -5px;
+		left: -5px;
+	}
+
+	.handle-br {
+		bottom: -5px;
+		right: -5px;
+	}
+
+	.compare-title {
+		margin: 0;
+		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
+		font-size: 0.86rem;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		color: #f8fafc;
+	}
+
+	.compare-list {
+		margin: 0;
+		padding-left: 18px;
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		font-size: 0.9rem;
+		line-height: 1.65;
+		color: #cbd5e1;
+	}
+
+	.dev-drawer {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+		margin-top: 8px;
+	}
+
+	.dev-toggle {
+		list-style: none;
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		align-self: flex-start;
+		cursor: pointer;
+		user-select: none;
+		padding: 4px 0;
+		border-bottom: 1px dotted rgba(147, 197, 253, 0.45);
+		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
+		font-size: 0.74rem;
+		font-weight: 600;
+		letter-spacing: 0.14em;
+		color: #93c5fd;
+		transition: color 180ms ease, border-color 180ms ease;
+	}
+
+	.dev-toggle::-webkit-details-marker {
+		display: none;
+	}
+
+	.dev-toggle:hover {
+		color: #f8fafc;
+		border-bottom-color: #60a5fa;
+	}
+
+	.dev-chevron {
+		display: inline-block;
+		font-size: 0.85em;
+		transform: rotate(-90deg);
+		transition: transform 180ms ease;
+	}
+
+	.dev-drawer[open] .dev-chevron {
+		transform: rotate(0deg);
+	}
+
+	.dev-panel {
+		padding-top: 12px;
+	}
+
+	.tree-code {
+		margin: 0;
+		padding: 16px 20px;
+		background: rgba(1, 7, 28, 0.52);
+		border: 1px solid rgba(191, 219, 254, 0.14);
+		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
+		font-size: clamp(0.74rem, 0.88vw, 0.82rem);
+		line-height: 1.7;
+		color: #dbeafe;
+		white-space: pre;
+		overflow-x: auto;
+	}
+
+	.story-footer {
+		width: 100%;
+		max-width: 920px;
+		margin-inline: auto;
+		padding: 28px clamp(20px, 6vw, 44px) 48px;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+		flex-wrap: wrap;
+		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
+		font-size: 0.8rem;
+		letter-spacing: 0.08em;
+	}
+
+	@media (max-width: 760px) {
+		.compare-grid {
+			grid-template-columns: 1fr;
+			gap: 28px;
+		}
+	}
+</style>

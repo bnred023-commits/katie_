@@ -1,0 +1,1145 @@
+---
+// Interactive 8-scene Midnight Star walkthrough for Episode 2: No More 2 PM Rush
+// Starring Pixel Jimmy & Pixel Katie — Factory Clubhouse Intranet Booking (.NET 8)
+---
+
+<section id="walkthrough" class="wt-section" aria-labelledby="wt-heading" data-booking-walkthrough>
+	<div class="wt-top">
+		<h2 id="wt-heading" class="wt-heading">
+			<span aria-hidden="true">✦</span> VISUAL STORY
+		</h2>
+		<span class="wt-scope-tag">✦ 3 Facilities · Factory Wi-Fi · 8 Scenes</span>
+	</div>
+
+	<div class="wt-stage" data-wt-stage>
+		<!-- Animated SVG viewport -->
+		<div class="wt-art" data-wt-art></div>
+
+		<!-- Thin Selection-Blue progress bar -->
+		<div class="wt-bar" aria-hidden="true">
+			<i data-wt-prog></i>
+		</div>
+
+		<!-- Playback controls -->
+		<div class="wt-actions">
+			<button type="button" class="wt-btn wt-btn--primary" data-wt-play>
+				<span aria-hidden="true">✦</span> Play
+			</button>
+			<button type="button" class="wt-btn" data-wt-prev aria-label="Previous scene">
+				← Back
+			</button>
+			<button type="button" class="wt-btn" data-wt-next aria-label="Next scene">
+				Next →
+			</button>
+		</div>
+
+		<!-- Scene title strip -->
+		<div class="wt-strip" data-wt-kt></div>
+
+		<!-- Bilingual caption (EN + TH) -->
+		<div class="wt-cap" aria-live="polite">
+			<b data-wt-title></b>
+			<p class="wt-en" data-wt-en></p>
+			<p class="wt-th" data-wt-th></p>
+		</div>
+	</div>
+
+	<!-- Clean 1..8 scene selector -->
+	<div class="wt-controls">
+		<div class="wt-dots" data-wt-dots aria-label="Select scene 1 to 8"></div>
+	</div>
+</section>
+
+<script>
+	const root = document.querySelector<HTMLElement>("[data-booking-walkthrough]");
+	if (root) {
+		const stageEl = root.querySelector<HTMLElement>("[data-wt-stage]")!;
+		const artEl = root.querySelector<HTMLElement>("[data-wt-art]")!;
+		const ktEl = root.querySelector<HTMLElement>("[data-wt-kt]")!;
+		const progEl = root.querySelector<HTMLElement>("[data-wt-prog]")!;
+		const titleEl = root.querySelector<HTMLElement>("[data-wt-title]")!;
+		const enEl = root.querySelector<HTMLElement>("[data-wt-en]")!;
+		const thEl = root.querySelector<HTMLElement>("[data-wt-th]")!;
+		const playBtn = root.querySelector<HTMLButtonElement>("[data-wt-play]")!;
+		const prevBtn = root.querySelector<HTMLButtonElement>("[data-wt-prev]")!;
+		const nextBtn = root.querySelector<HTMLButtonElement>("[data-wt-next]")!;
+		const dotsEl = root.querySelector<HTMLElement>("[data-wt-dots]")!;
+
+		const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+		// Midnight Star Palette
+		const MONO = "ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace";
+		const SANS = "'IBM Plex Sans Thai', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
+
+		const CARD_BG = "rgba(12, 29, 82, 0.72)";
+		const CARD_DARK = "#061030";
+		const STROKE_SOFT = "rgba(191, 219, 254, 0.42)";
+		const INK = "#f1f5f9";
+		const SUB = "#bfdbfe";
+		const MUTED = "#94a3b8";
+		const ACC = "#3b82f6";
+		const ICE = "#93c5fd";
+		const OK = "#34d399";
+		const ERR = "#fb7185";
+		const WARN = "#fbbf24";
+
+		const W = (s: string) =>
+			`<svg viewBox="0 0 800 450" role="img" aria-label="Scene illustration" xmlns="http://www.w3.org/2000/svg">` +
+			`<defs>` +
+			`<marker id="bk-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">` +
+			`<path d="M0 1 L9 5 L0 9 Z" fill="${ICE}"/></marker>` +
+			`<marker id="bk-ar-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">` +
+			`<path d="M0 1 L9 5 L0 9 Z" fill="${OK}"/></marker>` +
+			`<marker id="bk-ar-err" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">` +
+			`<path d="M0 1 L9 5 L0 9 Z" fill="${ERR}"/></marker>` +
+			`<pattern id="bk-grid" width="32" height="32" patternUnits="userSpaceOnUse">` +
+			`<circle cx="1.5" cy="1.5" r="0.7" fill="rgba(191,219,254,0.14)"/></pattern>` +
+			`<filter id="bk-px-glow" x="-25%" y="-25%" width="150%" height="150%">` +
+			`<feDropShadow dx="0" dy="0" stdDeviation="1.4" flood-color="#93c5fd" flood-opacity="0.58"/>` +
+			`</filter>` +
+			`</defs>` +
+			`<rect width="800" height="450" fill="url(#bk-grid)"/>` +
+			`${s}</svg>`;
+
+		const SEL_BX = (x: number, y: number, w: number, h: number, t1: string, t2: string, d: number) =>
+			`<g class="wt-pop" style="--d:${d}s">` +
+			`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="rgba(59,130,246,0.22)"/>` +
+			`<line x1="${x}" y1="${y - 8}" x2="${x}" y2="${y + h}" stroke="${ACC}" stroke-width="2.2"/>` +
+			`<circle cx="${x}" cy="${y - 11}" r="4.5" fill="${ACC}"/>` +
+			`<line x1="${x + w}" y1="${y}" x2="${x + w}" y2="${y + h + 8}" stroke="${ACC}" stroke-width="2.2"/>` +
+			`<circle cx="${x + w}" cy="${y + h + 11}" r="4.5" fill="${ACC}"/>` +
+			`<text x="${x + w / 2}" y="${y + h / 2 - 4}" text-anchor="middle" font-size="14.5" font-weight="600" fill="${INK}" font-family="${MONO}">${t1}</text>` +
+			`<text x="${x + w / 2}" y="${y + h / 2 + 16}" text-anchor="middle" font-size="11.5" fill="${SUB}" font-family="${SANS}">${t2}</text>` +
+			`</g>`;
+
+		// Shared 8-bit Pixel Art sprites (matching Episode 1 Jimmy & Katie!)
+		const PX_PALETTE: Record<string, string> = {
+			K: "#0b1120",
+			S: "#ffb9a3",
+			W: "#f8fafc",
+			B: "#38bdf8",
+			N: "#3b82f6",
+			L: "#60a5fa",
+			H: "#1e1b4b",
+			D: "#1e3a8a",
+			P: "#f472b6",
+			Y: "#fbbf24",
+			I: "#bfdbfe",
+		};
+
+		const renderPixels = (rows: string[], px: number) => {
+			let out = "";
+			for (let r = 0; r < rows.length; r++) {
+				const row = rows[r];
+				let c = 0;
+				while (c < row.length) {
+					const ch = row[c];
+					if (ch === ".") {
+						c++;
+						continue;
+					}
+					let span = 1;
+					while (c + span < row.length && row[c + span] === ch) span++;
+					const fill = PX_PALETTE[ch];
+					if (fill) {
+						out += `<rect x="${+(c * px).toFixed(2)}" y="${+(r * px).toFixed(2)}" width="${+(span * px + 0.12).toFixed(2)}" height="${+(px + 0.12).toFixed(2)}" fill="${fill}"/>`;
+					}
+					c += span;
+				}
+			}
+			return out;
+		};
+
+		const JIMMY_GRID = [
+			"..KKKKKKKKKK....",
+			".KKKKKKKKKKKK...",
+			".KKKKKKKKKKKK...",
+			".KKKKKKKKKKKK...",
+			".KKKKKKKKKKKKKKK",
+			".KSKSSSSSSSSK...",
+			".KKSKSSSKSSKK...",
+			".KSKSSSSKSSKK...",
+			".KSKSSSSSSKKK...",
+			"..KKKKSSKSSK....",
+			"..KWWKKKKKKK....",
+			".KWWWKKKKKKKW...",
+			".KWWKKWWWKKKW...",
+			".KWWKKKKKKKKW...",
+			".KSSKKKKKKKKS...",
+			"..KBBBBBBBBK....",
+			"..KBBBBBBKBK....",
+			".KBBBBBKBBBK....",
+			".KKKKKKKKKKK....",
+			".KKKKKKKKKKK....",
+		];
+
+		const KATIE_GRID = [
+			"...KKKKKKKK.....",
+			"..KHHLLHHHHK....",
+			".KHHHHHHHHHHK...",
+			".KHHHHHHHHHHK...",
+			".KHHHKSSSSSSK...",
+			".KHHKSSKSSKSK...",
+			".KHHKSSKSSKSK...",
+			".KHHKSPSSSSSK...",
+			".KHHKKSSSSSK....",
+			".KHHKKKWWWKK....",
+			".KHHKKNNNNNK....",
+			".KHHKLLNNNNNK...",
+			".KHHKLLNNNNNK...",
+			"..KKKLLNNNNLK...",
+			"...KKSSNNNNSK...",
+			"....KDDDDDDK....",
+			"....KDDDDKDK....",
+			"...KDDDDKDDK....",
+			"...KWWWKWWWK....",
+			"...KKKKKKKKK....",
+		];
+
+		const MUG_GRID = [
+			"KKKKKK..",
+			"KYYYYKK.",
+			"KYWWYK.K",
+			"KYYYYKK.",
+			"KKKKKK..",
+		];
+
+		const charKatie = (cx: number, cy: number, d: number) => {
+			const px = 2.7;
+			const w = 16 * px;
+			const h = 20 * px;
+			return (
+				`<g class="wt-pop" style="--d:${d.toFixed(2)}s" transform="translate(${cx},${cy})">` +
+				`<ellipse cx="0" cy="28" rx="19" ry="4" fill="rgba(59,130,246,0.26)"/>` +
+				`<g transform="translate(${(-w / 2).toFixed(1)},${(-h / 2).toFixed(1)})" shape-rendering="crispEdges" filter="url(#bk-px-glow)">` +
+				renderPixels(KATIE_GRID, px) +
+				`</g>` +
+				`<path class="wt-twinkle" d="M18-24 Q19.2-19.5 24-18.5 Q19.2-17.5 18-13 Q16.8-17.5 12-18.5 Q16.8-19.5 18-24 Z" fill="${ICE}"/>` +
+				`</g>`
+			);
+		};
+
+		const charJimmy = (cx: number, cy: number, d: number, flip = true, sweat = false) => {
+			const px = 2.7;
+			const w = 16 * px;
+			const h = 20 * px;
+			const innerTransform = flip
+				? `scale(-1,1) translate(${(-w / 2).toFixed(1)},${(-h / 2).toFixed(1)})`
+				: `translate(${(-w / 2).toFixed(1)},${(-h / 2).toFixed(1)})`;
+			return (
+				`<g class="wt-pop" style="--d:${d.toFixed(2)}s" transform="translate(${cx},${cy})">` +
+				`<ellipse cx="0" cy="28" rx="19" ry="4" fill="rgba(52,211,153,0.22)"/>` +
+				`<g transform="${innerTransform}" shape-rendering="crispEdges" filter="url(#bk-px-glow)">` +
+				renderPixels(JIMMY_GRID, px) +
+				`</g>` +
+				(sweat
+					? `<g class="wt-sweat" transform="translate(20,-22)" shape-rendering="crispEdges">` +
+						`<rect x="2" y="0" width="2.5" height="2.5" fill="${ICE}"/>` +
+						`<rect x="0" y="2.5" width="6.5" height="4" fill="${ICE}"/>` +
+						`<rect x="1.5" y="6.5" width="3.5" height="2" fill="${ICE}"/>` +
+						`</g>`
+					: `<text class="wt-twinkle" x="19" y="-19" font-size="11" font-weight="700" fill="${OK}" font-family="${MONO}">?!</text>`) +
+				`</g>`
+			);
+		};
+
+		const chillingJimmy = (cx: number, cy: number, d: number) => {
+			const px = 2.7;
+			const w = 16 * px;
+			const h = 20 * px;
+			return (
+				`<g class="wt-pop" style="--d:${d.toFixed(2)}s" transform="translate(${cx},${cy})">` +
+				`<ellipse cx="0" cy="28" rx="22" ry="4.5" fill="rgba(52,211,153,0.22)"/>` +
+				`<g transform="translate(${(-w / 2 - 4).toFixed(1)},${(-h / 2).toFixed(1)})" shape-rendering="crispEdges" filter="url(#bk-px-glow)">` +
+				renderPixels(JIMMY_GRID, px) +
+				`</g>` +
+				`<g transform="translate(13,2)" shape-rendering="crispEdges">` +
+				renderPixels(MUG_GRID, 2.2) +
+				`<rect class="wt-steam" x="3" y="-5" width="2.2" height="4" fill="${ICE}"/>` +
+				`<rect class="wt-steam" style="animation-delay:0.6s" x="8" y="-6" width="2.2" height="4.5" fill="${ICE}"/>` +
+				`</g>` +
+				`<path class="wt-twinkle" d="M-24-22 Q-23-18 -19-17 Q-23-16 -24-12 Q-25-16 -29-17 Q-25-18 -24-22 Z" fill="${OK}"/>` +
+				`</g>`
+			);
+		};
+
+		// Clean monoline icons for the 3 facilities
+		const iconFitness = (cx: number, cy: number) =>
+			`<g transform="translate(${cx},${cy})" fill="none" stroke="${ICE}" stroke-width="1.9" stroke-linecap="round">` +
+			`<line x1="-18" y1="0" x2="18" y2="0"/>` +
+			`<rect x="-22" y="-9" width="5" height="18" rx="1" fill="rgba(59,130,246,0.22)"/>` +
+			`<rect x="-15" y="-6" width="4" height="12" rx="1" fill="rgba(59,130,246,0.22)"/>` +
+			`<rect x="11" y="-6" width="4" height="12" rx="1" fill="rgba(59,130,246,0.22)"/>` +
+			`<rect x="17" y="-9" width="5" height="18" rx="1" fill="rgba(59,130,246,0.22)"/></g>`;
+
+		const iconBadminton = (cx: number, cy: number) =>
+			`<g transform="translate(${cx},${cy})" fill="none" stroke="${OK}" stroke-width="1.8" stroke-linecap="round">` +
+			`<ellipse cx="-5" cy="-7" rx="9" ry="11" transform="rotate(-35 -5 -7)" fill="rgba(52,211,153,0.14)"/>` +
+			`<line x1="2" y1="1" x2="15" y2="15"/>` +
+			`<circle cx="13" cy="-10" r="3" fill="${WARN}" stroke="${WARN}"/>` +
+			`<path d="M10-13 L6-18 M16-12 L19-17" stroke="${WARN}" stroke-width="1.4"/></g>`;
+
+		const iconJapanRest = (cx: number, cy: number) =>
+			`<g transform="translate(${cx},${cy})" fill="none" stroke="${WARN}" stroke-width="1.8" stroke-linecap="round">` +
+			`<path d="M-16 2 C-16 14 16 14 16 2 Z" fill="rgba(251,191,36,0.16)"/>` +
+			`<line x1="-7" y1="14" x2="7" y2="14"/>` +
+			`<line x1="-14" y1="-2" x2="17" y2="-10" stroke="${ICE}"/>` +
+			`<line x1="-14" y1="-6" x2="16" y2="-15" stroke="${ICE}"/></g>`;
+
+		interface Scene {
+			t: string;
+			e: string;
+			th: string;
+			d: number;
+			kt: string;
+			svg: () => string;
+		}
+
+		const SCENES: Scene[] = [
+			// 1. Overview: Factory Clubhouse (Fitness, Badminton, Japanese Restaurant)
+			{
+				t: "Overview: shared factory clubhouse facilities",
+				e: "Inside the factory clubhouse, staff share three popular spaces: Fitness, Badminton, and the Japanese Restaurant. Each runs on fixed daily sessions with limited seats per slot.",
+				th: "ภาพรวมคลับเฮาส์โรงงาน: พนักงานใช้พื้นที่ส่วนกลางร่วมกัน 3 จุด ได้แก่ Fitness, Badminton และ Japanese Restaurant โดยเปิดเป็นรอบเวลาชัดเจนและจำกัดจำนวนคนต่อรอบ",
+				kt: "Overview: Fitness · Badminton · Japanese Restaurant",
+				d: 7,
+				svg: () => {
+					const cards: [string, string, string, string, (cx: number, cy: number) => string][] = [
+						["Fitness", "06:00–07:30 · 17:30–19:00", "Max 10 seats / slot", ICE, iconFitness],
+						["Badminton", "06:00–07:30 · 17:30–19:00", "Max 8 players / slot", OK, iconBadminton],
+						["Japanese Restaurant", "11:30–13:00 · 17:30–19:00", "Max 12 seats / slot", WARN, iconJapanRest],
+					];
+					return W(
+						`<g class="wt-pop" style="--d:0.05s">` +
+							`<rect x="36" y="20" width="262" height="28" rx="2" fill="rgba(59,130,246,0.16)" stroke="${ACC}" stroke-width="1.2" stroke-dasharray="3 2"/>` +
+							`<text x="167" y="38" text-anchor="middle" font-size="11.5" font-weight="600" fill="${ICE}" font-family="${MONO}" letter-spacing="0.9">✦ OVERVIEW · FACTORY CLUBHOUSE</text>` +
+							`<text x="764" y="38" text-anchor="end" font-size="12" fill="${SUB}" font-family="${MONO}">3 Facilities · Fixed Sessions</text>` +
+							`</g>` +
+							cards
+								.map((c, idx) => {
+									const x = 36 + idx * 248;
+									return (
+										`<g class="wt-pop" style="--d:${(0.2 + idx * 0.25).toFixed(2)}s">` +
+										`<rect x="${x}" y="82" width="232" height="236" rx="3" fill="${CARD_BG}" stroke="${STROKE_SOFT}" stroke-dasharray="3 3"/>` +
+										`<circle cx="${x + 116}" cy="144" r="34" fill="${CARD_DARK}" stroke="${c[3]}" stroke-width="1.3"/>` +
+										c[4](x + 116, 144) +
+										`<text x="${x + 116}" y="208" text-anchor="middle" font-size="14.5" font-weight="600" fill="${INK}" font-family="${MONO}">${c[0]}</text>` +
+										`<line x1="${x + 24}" y1="224" x2="${x + 208}" y2="224" stroke="${STROKE_SOFT}" stroke-dasharray="2 3"/>` +
+										`<text x="${x + 116}" y="250" text-anchor="middle" font-size="11.5" fill="${SUB}" font-family="${MONO}">${c[1]}</text>` +
+										`<rect x="${x + 34}" y="268" width="164" height="28" rx="2" fill="rgba(59,130,246,0.16)" stroke="${c[3]}" stroke-width="1.1"/>` +
+										`<text x="${x + 116}" y="286" text-anchor="middle" font-size="11.5" font-weight="600" fill="${c[3]}" font-family="${MONO}">${c[2]}</text>` +
+										`</g>`
+									);
+								})
+								.join("") +
+							`<g class="wt-pop" style="--d:1.05s">` +
+							`<rect x="36" y="348" width="728" height="54" rx="3" fill="rgba(59,130,246,0.14)" stroke="${ACC}" stroke-dasharray="3 3"/>` +
+							`<text x="400" y="380" text-anchor="middle" font-size="13.5" font-weight="600" fill="${INK}" font-family="${MONO}">On-site staff benefit · every session has a strict capacity limit</text>` +
+							`</g>`
+					);
+				},
+			},
+
+			// 2. Before: The 2 PM Google Form Rush (Jimmy + Sheet + 17:00 Email)
+			{
+				t: "Before: the 2 PM Google Form rush and 5 PM email list",
+				e: "Jimmy opened a Google Form for just 2 hours (14:00 to 16:00) for the next day. Staff rushed to submit at once, off-site users could grab slots through shared links, and Jimmy spent 16:00 to 17:00 sorting Google Sheets to email the confirmed list.",
+				th: "แบบเดิม: Jimmy เปิด Google Form แค่วันละ 2 ชม. (14:00–16:00 สำหรับวันพรุ่งนี้) ทุกคนแห่กดส่งพร้อมกัน คนอยู่นอกโรงงานก็เข้าลิงก์มาแย่งจองได้ และ Jimmy ต้องมานั่งตรวจ Sheet ตั้งแต่ 16:00 เพื่อส่งอีเมลประกาศรายชื่อก่อน 17:00",
+				kt: "Before: 14:00–16:00 Google Form rush → 17:00 email",
+				d: 8,
+				svg: () =>
+					W(
+						`<g class="wt-pop" style="--d:0.05s">` +
+							`<rect x="36" y="20" width="194" height="28" rx="2" fill="rgba(251,113,133,0.16)" stroke="${ERR}" stroke-width="1.2" stroke-dasharray="3 2"/>` +
+							`<text x="133" y="38" text-anchor="middle" font-size="12" font-weight="600" fill="#fecdd3" font-family="${MONO}" letter-spacing="1">BEFORE · GOOGLE FORM</text>` +
+							`<text x="764" y="38" text-anchor="end" font-size="11.5" fill="${WARN}" font-family="${MONO}">Open 14:00–16:00 · Email list by 17:00</text>` +
+							`</g>` +
+							// Left: 3 callers rushing at 14:00
+							`<g class="wt-pop" style="--d:0.2s">` +
+							`<rect x="36" y="84" width="166" height="48" rx="3" fill="${CARD_BG}" stroke="${STROKE_SOFT}"/>` +
+							`<text x="119" y="105" text-anchor="middle" font-size="12" font-weight="600" fill="${INK}" font-family="${MONO}">On-site Staff A</text>` +
+							`<text x="119" y="123" text-anchor="middle" font-size="10.5" fill="${SUB}" font-family="${MONO}">14:00:05 · Submit</text>` +
+							`<rect x="36" y="148" width="166" height="48" rx="3" fill="${CARD_BG}" stroke="${STROKE_SOFT}"/>` +
+							`<text x="119" y="169" text-anchor="middle" font-size="12" font-weight="600" fill="${INK}" font-family="${MONO}">On-site Staff B</text>` +
+							`<text x="119" y="187" text-anchor="middle" font-size="10.5" fill="${SUB}" font-family="${MONO}">14:00:05 · Submit</text>` +
+							`<rect x="36" y="212" width="166" height="48" rx="3" fill="rgba(251,113,133,0.16)" stroke="${ERR}" stroke-width="1.3"/>` +
+							`<text x="119" y="233" text-anchor="middle" font-size="12" font-weight="600" fill="#fecdd3" font-family="${MONO}">Off-site (Home!)</text>` +
+							`<text x="119" y="251" text-anchor="middle" font-size="10.5" fill="${ERR}" font-family="${MONO}">Shared link · Submit</text>` +
+							`</g>` +
+							// Animated rush arrows
+							`<path class="wt-flow" d="M206 108 L266 156" stroke="${WARN}" stroke-width="1.8" fill="none" marker-end="url(#bk-ar)"/>` +
+							`<path class="wt-flow" d="M206 172 L266 172" stroke="${WARN}" stroke-width="1.8" fill="none" marker-end="url(#bk-ar)"/>` +
+							`<path class="wt-flow" d="M206 236 L266 188" stroke="${ERR}" stroke-width="1.8" fill="none" marker-end="url(#bk-ar-err)"/>` +
+							// Center: Google Form box accepting everyone
+							`<g class="wt-pop" style="--d:0.55s">` +
+							`<rect x="272" y="114" width="184" height="122" rx="3" fill="rgba(251,113,133,0.14)" stroke="${ERR}" stroke-width="1.4" stroke-dasharray="3 2"/>` +
+							`<text x="364" y="142" text-anchor="middle" font-size="13.5" font-weight="700" fill="${INK}" font-family="${MONO}">Google Form</text>` +
+							`<text x="364" y="164" text-anchor="middle" font-size="11" fill="${WARN}" font-family="${MONO}">“Response recorded”</text>` +
+							`<rect x="292" y="180" width="144" height="36" rx="2" fill="${CARD_DARK}" stroke="${ERR}"/>` +
+							`<text x="364" y="203" text-anchor="middle" font-size="12" font-weight="700" fill="${ERR}" font-family="${MONO}">12 / 10 OVERBOOKED</text>` +
+							`</g>` +
+							`<path class="wt-flow" d="M460 175 L506 175" stroke="${ERR}" stroke-width="1.8" fill="none" marker-end="url(#bk-ar-err)"/>` +
+							// Right: Pixel Jimmy sweating + speech bubble
+							`<g class="wt-pop" style="--d:0.85s">` +
+							`<rect x="512" y="76" width="252" height="68" rx="4" fill="rgba(12,29,82,0.85)" stroke="${ERR}" stroke-width="1.3" stroke-dasharray="3 2"/>` +
+							`<path d="M628 144 L636 156 L644 144" fill="rgba(12,29,82,0.85)" stroke="${ERR}" stroke-width="1.3"/>` +
+							`<text x="638" y="101" text-anchor="middle" font-size="11.5" font-weight="600" fill="${INK}" font-family="${MONO}">“16:00! Time to sort the</text>` +
+							`<text x="638" y="121" text-anchor="middle" font-size="11.5" font-weight="600" fill="#fecdd3" font-family="${MONO}">sheet &amp; email by 17:00...”</text>` +
+							`</g>` +
+							charJimmy(638, 200, 0.85, true, true) +
+							`<text x="638" y="250" text-anchor="middle" font-size="11" fill="#fecdd3" font-family="${MONO}">Jimmy + Google Sheet</text>` +
+							// Bottom summary bar
+							`<g class="wt-pop" style="--d:1.25s">` +
+							`<rect x="36" y="318" width="728" height="84" rx="3" fill="rgba(251,113,133,0.12)" stroke="${ERR}" stroke-dasharray="3 3"/>` +
+							`<text x="400" y="349" text-anchor="middle" font-size="13.5" font-weight="600" fill="#fecdd3" font-family="${MONO}">Busy lines &amp; night-shift workers miss the 14:00–16:00 window</text>` +
+							`<text x="400" y="376" text-anchor="middle" font-size="12.5" fill="${ERR}" font-family="${MONO}">Everyone waits until 17:00 email just to know if they got a seat</text>` +
+							`</g>`
+					),
+			},
+
+			// 3. Why Google Form Hits a Wall (4 Real Ceilings)
+			{
+				t: "Why Google Form hits a hard wall",
+				e: "Even with Add-ons or Apps Script, Google Form hits four real limits: it lives on the public internet, scripts only run after submission (so simultaneous clicks still overbook), it is write-only (no self-cancel or live door sync), and it has no role control.",
+				th: "เพดานที่ Google Form ทะลุไม่ได้: ต่อให้ติด Add-on หรือเขียน Apps Script ก็ยังติด 4 ข้อจำกัดจริง คืออยู่บนเน็ตสาธารณะ, สคริปต์ทำงานหลังกดส่ง (กดพร้อมกันยังเกินโควตา), ส่งได้ขาเดียว (ยกเลิกเอง/ซิงก์หน้าห้องไม่ได้) และแยกสิทธิ์ไม่ได้",
+				kt: "4 hard ceilings even with Add-ons & Apps Script",
+				d: 8,
+				svg: () => {
+					const walls: [string, string, string, string][] = [
+						["1. PUBLIC INTERNET", "Lives on docs.google.com, so it cannot check", "factory LAN IPs. Shared links leak off-site.", ERR],
+						["2. POST-SUBMIT ONLY", "Add-ons run 1–3s after submit. Rush clicks", "on the last seat still overbook.", WARN],
+						["3. WRITE-ONLY FORM", "Staff cannot self-cancel to free a seat,", "and door walk-ins never sync back.", ERR],
+						["4. ONE SHARED SHEET", "No built-in Employee vs Admin roles.", "Closing a room means manual announcements.", WARN],
+					];
+					return W(
+						`<g class="wt-pop" style="--d:0.05s">` +
+							`<rect x="36" y="20" width="356" height="28" rx="2" fill="rgba(251,191,36,0.14)" stroke="${WARN}" stroke-width="1.2" stroke-dasharray="3 2"/>` +
+							`<text x="214" y="38" text-anchor="middle" font-size="11.5" font-weight="600" fill="${WARN}" font-family="${MONO}" letter-spacing="0.8">✧ 4 HARD CEILINGS OF GOOGLE FORM</text>` +
+							`</g>` +
+							walls
+								.map((w, idx) => {
+									const col = idx % 2;
+									const row = Math.floor(idx / 2);
+									const x = 36 + col * 374;
+									const y = 78 + row * 146;
+									return (
+										`<g class="wt-pop" style="--d:${(0.2 + idx * 0.25).toFixed(2)}s">` +
+										`<rect x="${x}" y="${y}" width="354" height="126" rx="3" fill="${CARD_BG}" stroke="${w[3]}" stroke-dasharray="3 3"/>` +
+										`<text x="${x + 20}" y="${y + 34}" font-size="13.5" font-weight="700" fill="${w[3]}" font-family="${MONO}">${w[0]}</text>` +
+										`<line x1="${x + 20}" y1="${y + 48}" x2="${x + 334}" y2="${y + 48}" stroke="${STROKE_SOFT}" stroke-dasharray="2 3"/>` +
+										`<text x="${x + 20}" y="${y + 76}" font-size="12.5" fill="${INK}" font-family="${SANS}">${w[1]}</text>` +
+										`<text x="${x + 20}" y="${y + 98}" font-size="12.5" fill="${SUB}" font-family="${SANS}">${w[2]}</text>` +
+										`</g>`
+									);
+								})
+								.join("") +
+							`<g class="wt-pop" style="--d:1.3s">` +
+							`<rect x="36" y="376" width="728" height="44" rx="2" fill="rgba(59,130,246,0.16)" stroke="${ACC}" stroke-dasharray="3 3"/>` +
+							`<text x="400" y="403" text-anchor="middle" font-size="12.5" font-weight="600" fill="${ICE}" font-family="${MONO}">Jimmy pushed Google Form to its limit. Time for a real intranet app.</text>` +
+							`</g>`
+					);
+				},
+			},
+
+			// 4. After: Katie Steps In (Pixel Katie & Jimmy dialogue + Intranet Overview)
+			{
+				t: "After: Katie moves bookings onto factory Wi-Fi",
+				e: "Katie stepped in to replace the 2 PM form rush with an ASP.NET Core (.NET 10) web app hosted on the factory intranet, supporting Microsoft Entra ID SSO and accessible from any on-site phone or office PC.",
+				th: "แบบใหม่: Katie เข้ามาช่วยเปลี่ยนระบบจองจากการวิ่งแข่งกดฟอร์มบ่ายสอง มาเป็นเว็บแอป ASP.NET Core (.NET 10) บน Wi-Fi/LAN ภายในโรงงาน รองรับ Microsoft Entra ID SSO เปิดจองจากมือถือหรือคอมในโรงงานได้ทันที",
+				kt: "After: Katie to the rescue · Factory Intranet App",
+				d: 8,
+				svg: () =>
+					W(
+						`<g class="wt-pop" style="--d:0.05s">` +
+							`<rect x="26" y="18" width="218" height="28" rx="2" fill="rgba(52,211,153,0.14)" stroke="${OK}" stroke-width="1.2" stroke-dasharray="3 2"/>` +
+							`<text x="135" y="36" text-anchor="middle" font-size="12" font-weight="600" fill="${OK}" font-family="${MONO}" letter-spacing="1">AFTER · .NET 10 INTRANET</text>` +
+							`<rect x="260" y="18" width="514" height="28" rx="2" fill="rgba(59,130,246,0.14)" stroke="${ACC}" stroke-width="1.1" stroke-dasharray="2 3"/>` +
+							`<text x="517" y="36" text-anchor="middle" font-size="11.5" fill="${SUB}" font-family="${MONO}">✦ Local factory LAN · Phone or PC on factory Wi-Fi · Microsoft SSO</text>` +
+							`</g>` +
+							// Katie + speech bubble (left)
+							charKatie(54, 96, 0.18) +
+							`<g class="wt-pop" style="--d:0.25s">` +
+							`<rect x="86" y="62" width="376" height="68" rx="4" fill="rgba(59,130,246,0.18)" stroke="${ACC}" stroke-width="1.3"/>` +
+							`<path d="M86 90 L76 96 L86 102" fill="rgba(59,130,246,0.18)" stroke="${ACC}" stroke-width="1.3"/>` +
+							`<text x="102" y="81" font-size="11" font-weight="600" fill="${ICE}" font-family="${MONO}">Katie</text>` +
+							`<text x="102" y="100" font-size="12" font-weight="500" fill="${INK}" font-family="${SANS}">“Stop racing the 17:00 email clock, Jimmy.</text>` +
+							`<text x="102" y="118" font-size="11.5" fill="${SUB}" font-family="${SANS}">Let's move bookings onto factory Wi-Fi.”</text>` +
+							`</g>` +
+							// Jimmy + speech bubble (right)
+							`<g class="wt-pop" style="--d:0.85s">` +
+							`<rect x="480" y="62" width="232" height="68" rx="4" fill="rgba(52,211,153,0.12)" stroke="${OK}" stroke-width="1.2" stroke-dasharray="3 2"/>` +
+							`<path d="M712 90 L722 96 L712 102" fill="rgba(52,211,153,0.12)" stroke="${OK}" stroke-width="1.2"/>` +
+							`<text x="596" y="83" text-anchor="middle" font-size="11" font-weight="600" fill="${OK}" font-family="${MONO}">Jimmy</text>` +
+							`<text x="596" y="108" text-anchor="middle" font-size="12" font-weight="500" fill="${INK}" font-family="${SANS}">“Wait... no more 2 PM rush?!”</text>` +
+							`</g>` +
+							charJimmy(746, 96, 0.8, true, false) +
+							// Clean 3-box architecture flow
+							`<g class="wt-pop" style="--d:1.25s">` +
+							`<rect x="36" y="182" width="206" height="106" rx="3" fill="${CARD_BG}" stroke="${STROKE_SOFT}" stroke-dasharray="3 3"/>` +
+							`<text x="139" y="218" text-anchor="middle" font-size="14" font-weight="600" fill="${INK}" font-family="${MONO}">Staff Phone / PC</text>` +
+							`<text x="139" y="242" text-anchor="middle" font-size="11.5" fill="${SUB}" font-family="${SANS}">Connected to Factory Wi-Fi</text>` +
+							`<text x="139" y="264" text-anchor="middle" font-size="11" fill="${OK}" font-family="${MONO}">Factory Wi-Fi · Microsoft SSO</text>` +
+							`</g>` +
+							`<path class="wt-flow" d="M248 235 L290 235" stroke="${ICE}" stroke-width="2" fill="none" marker-end="url(#bk-ar)"/>` +
+							SEL_BX(296, 182, 212, 106, "✦ .NET 10 Booking App", "Live rules · Instant seat lock", 1.55) +
+							`<path class="wt-flow" d="M514 235 L556 235" stroke="${OK}" stroke-width="2" fill="none" marker-end="url(#bk-ar-ok)"/>` +
+							`<g class="wt-pop" style="--d:1.85s">` +
+							`<rect x="562" y="182" width="202" height="106" rx="3" fill="rgba(52,211,153,0.12)" stroke="${OK}" stroke-dasharray="3 3"/>` +
+							`<text x="663" y="218" text-anchor="middle" font-size="14" font-weight="600" fill="${OK}" font-family="${MONO}">Live Database</text>` +
+							`<text x="663" y="242" text-anchor="middle" font-size="11.5" fill="${INK}" font-family="${SANS}">Real-time seat counts</text>` +
+							`<text x="663" y="264" text-anchor="middle" font-size="11" fill="${SUB}" font-family="${MONO}">Zero overbooking</text>` +
+							`</g>` +
+							`<g class="wt-pop" style="--d:2.15s">` +
+							`<rect x="36" y="334" width="728" height="58" rx="3" fill="${CARD_DARK}" stroke="${STROKE_SOFT}" stroke-dasharray="2 3"/>` +
+							`<text x="400" y="368" text-anchor="middle" font-size="13" fill="${ICE}" font-family="${MONO}">Book anytime (up to 2 days ahead) · Instant confirmation · No 17:00 email</text>` +
+							`</g>`
+					),
+			},
+
+			// 5. On-Site Only: Factory Wi-Fi Access Guard
+			{
+				t: "On-site only: fair access on factory Wi-Fi and LAN",
+				e: "Because the app runs inside the factory intranet and checks the local network range, off-site phones on home internet or mobile data are blocked automatically. Slots stay reserved for staff actually at work.",
+				th: "จองได้เฉพาะคนในโรงงาน: ตัวเว็บทำงานในวง Intranet โรงงานและตรวจเครือข่ายภายใน มือถือที่อยู่นอกโรงงาน (เน็ตบ้าน/4G) จะเข้าไม่ได้ ทำให้สิทธิ์เป็นธรรมกับคนที่มาทำงานจริง",
+				kt: "Factory Wi-Fi / LAN only · off-site access blocked",
+				d: 7,
+				svg: () =>
+					W(
+						`<g class="wt-pop" style="--d:0.05s">` +
+							`<rect x="36" y="20" width="248" height="28" rx="2" fill="rgba(59,130,246,0.16)" stroke="${ACC}" stroke-width="1.2" stroke-dasharray="3 2"/>` +
+							`<text x="160" y="38" text-anchor="middle" font-size="11.5" font-weight="600" fill="${ICE}" font-family="${MONO}" letter-spacing="0.8">✦ ON-SITE NETWORK GUARD</text>` +
+							`</g>` +
+							// Allowed row 1: Staff phone on Factory Wi-Fi
+							`<g class="wt-pop" style="--d:0.25s">` +
+							`<rect x="36" y="88" width="268" height="68" rx="3" fill="rgba(52,211,153,0.12)" stroke="${OK}" stroke-width="1.3"/>` +
+							`<text x="56" y="116" font-size="13.5" font-weight="600" fill="${INK}" font-family="${MONO}">Staff Phone (Factory Wi-Fi)</text>` +
+							`<text x="56" y="138" font-size="11.5" fill="${OK}" font-family="${MONO}">Local LAN · Inside factory</text>` +
+							`</g>` +
+							// Allowed row 2: Office PC on Factory LAN
+							`<g class="wt-pop" style="--d:0.45s">` +
+							`<rect x="36" y="172" width="268" height="68" rx="3" fill="rgba(52,211,153,0.12)" stroke="${OK}" stroke-width="1.3"/>` +
+							`<text x="56" y="200" font-size="13.5" font-weight="600" fill="${INK}" font-family="${MONO}">Office PC (Factory LAN)</text>` +
+							`<text x="56" y="222" font-size="11.5" fill="${OK}" font-family="${MONO}">Local LAN · Inside factory</text>` +
+							`</g>` +
+							`<path class="wt-flow" d="M310 122 L462 152" stroke="${OK}" stroke-width="2" fill="none" marker-end="url(#bk-ar-ok)"/>` +
+							`<path class="wt-flow" d="M310 206 L462 174" stroke="${OK}" stroke-width="2" fill="none" marker-end="url(#bk-ar-ok)"/>` +
+							// Allowed target box
+							`<g class="wt-pop" style="--d:0.75s">` +
+							`<rect x="470" y="114" width="294" height="98" rx="3" fill="rgba(52,211,153,0.14)" stroke="${OK}" stroke-width="1.5"/>` +
+							`<text x="617" y="150" text-anchor="middle" font-size="15" font-weight="700" fill="${OK}" font-family="${MONO}">✓ ALLOWED</text>` +
+							`<text x="617" y="176" text-anchor="middle" font-size="12.5" fill="${INK}" font-family="${SANS}">Opens live booking page</text>` +
+							`<text x="617" y="196" text-anchor="middle" font-size="11" fill="${SUB}" font-family="${MONO}">Fitness · Badminton · Japanese Rest.</text>` +
+							`</g>` +
+							// Blocked row 3: Off-site user with animated red strikethrough!
+							`<g class="wt-pop" style="--d:1.05s">` +
+							`<rect x="36" y="274" width="268" height="68" rx="3" fill="rgba(251,113,133,0.12)" stroke="${ERR}" stroke-width="1.3" stroke-dasharray="3 2"/>` +
+							`<text x="56" y="302" font-size="13.5" font-weight="600" fill="#fecdd3" font-family="${MONO}">Off-Site Phone (Home / 4G)</text>` +
+							`<text x="56" y="324" font-size="11.5" fill="${ERR}" font-family="${MONO}">Outside factory network</text>` +
+							`<line class="wt-strike" style="--d:1.55s" x1="52" y1="298" x2="286" y2="298" stroke="${ERR}" stroke-width="2.4" stroke-linecap="round"/>` +
+							`</g>` +
+							`<path class="wt-pop" style="--d:1.3s" d="M310 308 L462 308" stroke="${ERR}" stroke-width="1.8" stroke-dasharray="4 4" fill="none" marker-end="url(#bk-ar-err)"/>` +
+							`<g class="wt-pop" style="--d:1.45s">` +
+							`<rect x="470" y="274" width="294" height="68" rx="3" fill="rgba(251,113,133,0.14)" stroke="${ERR}" stroke-width="1.4"/>` +
+							`<text x="617" y="304" text-anchor="middle" font-size="14.5" font-weight="700" fill="${ERR}" font-family="${MONO}">✕ BLOCKED (OFF-SITE)</text>` +
+							`<text x="617" y="326" text-anchor="middle" font-size="11.5" fill="#fecdd3" font-family="${SANS}">Cannot steal seats from on-site staff</text>` +
+							`</g>` +
+							`<g class="wt-pop" style="--d:1.85s">` +
+							`<rect x="36" y="372" width="728" height="46" rx="2" fill="${CARD_DARK}" stroke="${STROKE_SOFT}" stroke-dasharray="2 3"/>` +
+							`<text x="400" y="400" text-anchor="middle" font-size="12.5" fill="${ICE}" font-family="${MONO}">✦ Fair access by design: on-site Wi-Fi &amp; LAN only</text>` +
+							`</g>`
+					),
+			},
+
+			// 6. Real-Time 2-Day Booking & Zero Overbooking
+			{
+				t: "Real-time 2-day booking with zero overbooking",
+				e: "No more 14:00 to 16:00 rush window: staff can book anytime up to 2 days ahead. When two people click the last seat at the same millisecond, a database transaction handles them one by one, confirming the first and blocking the second immediately.",
+				th: "จอง Real-time ล่วงหน้าได้ 2 วัน ไม่มีจองเกิน: ไม่ต้องรอช่วง 14:00–16:00 อีกต่อไป พนักงานจองตอนไหนก็ได้ล่วงหน้าไม่เกิน 2 วัน และถ้า 2 คนกดที่นั่งสุดท้ายพร้อมกัน ระบบ Transaction จะจัดคิวทีละคน คนแรกได้สิทธิ์ทันที คนที่สองขึ้นว่าเต็มทันที",
+				kt: "24/7 booking (up to 2 days ahead) · DB lock prevents overbooking",
+				d: 8,
+				svg: () =>
+					W(
+						`<g class="wt-pop" style="--d:0.05s">` +
+							`<rect x="36" y="20" width="320" height="28" rx="2" fill="rgba(59,130,246,0.16)" stroke="${ACC}" stroke-width="1.2" stroke-dasharray="3 2"/>` +
+							`<text x="196" y="38" text-anchor="middle" font-size="11.5" font-weight="600" fill="${ICE}" font-family="${MONO}">✦ REAL-TIME BOOKING (UP TO 2 DAYS)</text>` +
+							`<text x="764" y="38" text-anchor="end" font-size="11.5" fill="${WARN}" font-family="${MONO}">Fitness 06:00 · 9 / 10 (1 seat left!)</text>` +
+							`</g>` +
+							// Left: Two simultaneous clicks
+							`<g class="wt-pop" style="--d:0.25s">` +
+							`<rect x="36" y="96" width="180" height="72" rx="3" fill="${CARD_BG}" stroke="${ICE}"/>` +
+							`<text x="126" y="124" text-anchor="middle" font-size="13" font-weight="600" fill="${INK}" font-family="${MONO}">Employee A</text>` +
+							`<text x="126" y="148" text-anchor="middle" font-size="11" fill="${SUB}" font-family="${MONO}">Clicks Book · 09:12:00.01</text>` +
+							`<rect x="36" y="202" width="180" height="72" rx="3" fill="${CARD_BG}" stroke="${ICE}"/>` +
+							`<text x="126" y="230" text-anchor="middle" font-size="13" font-weight="600" fill="${INK}" font-family="${MONO}">Employee B</text>` +
+							`<text x="126" y="254" text-anchor="middle" font-size="11" fill="${SUB}" font-family="${MONO}">Clicks Book · 09:12:00.01</text>` +
+							`</g>` +
+							`<path class="wt-flow" d="M222 132 L288 172" stroke="${ICE}" stroke-width="2" fill="none" marker-end="url(#bk-ar)"/>` +
+							`<path class="wt-flow" d="M222 238 L288 198" stroke="${ICE}" stroke-width="2" fill="none" marker-end="url(#bk-ar)"/>` +
+							// Center: Transaction Lock
+							SEL_BX(294, 128, 198, 114, "✦ DB Transaction", "Locks seat count · 1 at a time", 0.65) +
+							`<path class="wt-flow" d="M498 164 L548 132" stroke="${OK}" stroke-width="2" fill="none" marker-end="url(#bk-ar-ok)"/>` +
+							`<path class="wt-flow" d="M498 206 L548 238" stroke="${ERR}" stroke-width="2" fill="none" marker-end="url(#bk-ar-err)"/>` +
+							// Right: Deterministic outcomes
+							`<g class="wt-pop" style="--d:1.15s">` +
+							`<rect x="554" y="96" width="210" height="72" rx="3" fill="rgba(52,211,153,0.14)" stroke="${OK}" stroke-width="1.5"/>` +
+							`<text x="659" y="124" text-anchor="middle" font-size="13.5" font-weight="700" fill="${OK}" font-family="${MONO}">✓ CONFIRMED (10/10)</text>` +
+							`<text x="659" y="148" text-anchor="middle" font-size="11.5" fill="${INK}" font-family="${SANS}">Employee A gets seat #10</text>` +
+							`</g>` +
+							`<g class="wt-pop" style="--d:1.45s">` +
+							`<rect x="554" y="202" width="210" height="72" rx="3" fill="rgba(251,113,133,0.14)" stroke="${ERR}" stroke-width="1.5"/>` +
+							`<text x="659" y="230" text-anchor="middle" font-size="13.5" font-weight="700" fill="${ERR}" font-family="${MONO}">✕ SLOT FULL</text>` +
+							`<text x="659" y="254" text-anchor="middle" font-size="11.5" fill="#fecdd3" font-family="${SANS}">Employee B knows instantly</text>` +
+							`</g>` +
+							// Bottom bar
+							`<g class="wt-pop" style="--d:1.85s">` +
+							`<rect x="36" y="324" width="728" height="76" rx="3" fill="rgba(52,211,153,0.1)" stroke="${OK}" stroke-dasharray="3 3"/>` +
+							`<text x="400" y="355" text-anchor="middle" font-size="13.5" font-weight="600" fill="${OK}" font-family="${MONO}">0 overbooking · Night shift &amp; day shift can book anytime</text>` +
+							`<text x="400" y="381" text-anchor="middle" font-size="12" fill="${SUB}" font-family="${SANS}">Rolling 2-day window (Today, Tomorrow, Day +2) with instant on-screen confirmation</text>` +
+							`</g>`
+					),
+			},
+
+			// 7. 30-Minute Check-in Window & Walk-in Release
+			{
+				t: "30-minute check-in window and live walk-in release",
+				e: "No complicated waitlist needed: booked staff check in during the first 30 minutes (for example, 06:00 to 06:30). After 30 minutes, unclaimed seats automatically release back to the open count so waiting staff can walk in and register at the door.",
+				th: "กติกาเช็กอิน 30 นาทีและปล่อย Walk-in อัตโนมัติ: ไม่ต้องมีคิวสำรองให้วุ่นวาย คนจองมารายงานตัวใน 30 นาทีแรก (เช่น รอบ 06:00 มาไม่เกิน 06:30) เลย 30 นาทีระบบปลดที่นั่งคนไม่มาคืนให้อัตโนมัติ คนที่มารอหน้าห้องลงทะเบียน Walk-in เข้าใช้ได้ทันที",
+				kt: "06:00 Open → 06:30 Auto-Release No-Show → Walk-in",
+				d: 8,
+				svg: () => {
+					const steps: [string, string, string, string, string][] = [
+						["06:00", "Session Opens", "Booked staff arrive", "at Fitness / Court", ICE],
+						["06:00–06:30", "30-Min Check-in", "Jimmy taps Check-in", "for arriving staff", ACC],
+						["06:30", "No-Show Released", "Unclaimed seats auto-", "return to live count", WARN],
+						["06:30+", "Walk-in Ready", "Waiting staff register", "straight at the door", OK],
+					];
+					return W(
+						`<g class="wt-pop" style="--d:0.05s">` +
+							`<rect x="36" y="20" width="332" height="28" rx="2" fill="rgba(59,130,246,0.16)" stroke="${ACC}" stroke-width="1.2" stroke-dasharray="3 2"/>` +
+							`<text x="202" y="38" text-anchor="middle" font-size="11.5" font-weight="600" fill="${ICE}" font-family="${MONO}">✦ 30-MIN CHECK-IN &amp; WALK-IN FLOW</text>` +
+							`<text x="764" y="38" text-anchor="end" font-size="11.5" fill="${SUB}" font-family="${MONO}">Example: Morning 06:00–07:30</text>` +
+							`</g>` +
+							// Timeline bar
+							`<line x1="80" y1="124" x2="720" y2="124" stroke="rgba(191,219,254,0.34)" stroke-width="2" stroke-dasharray="4 4"/>` +
+							steps
+								.map((st, idx) => {
+									const cx = 122 + idx * 185;
+									const x = cx - 80;
+									return (
+										`<g class="wt-pop" style="--d:${(0.2 + idx * 0.32).toFixed(2)}s">` +
+										`<circle cx="${cx}" cy="124" r="10" fill="${CARD_DARK}" stroke="${st[4]}" stroke-width="2.4"/>` +
+										`<circle cx="${cx}" cy="124" r="4" fill="${st[4]}"/>` +
+										`<text x="${cx}" y="98" text-anchor="middle" font-size="14" font-weight="700" fill="${st[4]}" font-family="${MONO}">${st[0]}</text>` +
+										`<rect x="${x}" y="154" width="160" height="128" rx="3" fill="${CARD_BG}" stroke="${st[4]}" stroke-dasharray="3 3"/>` +
+										`<text x="${cx}" y="184" text-anchor="middle" font-size="12.5" font-weight="600" fill="${INK}" font-family="${MONO}">${st[1]}</text>` +
+										`<line x1="${x + 16}" y1="198" x2="${x + 144}" y2="198" stroke="${STROKE_SOFT}" stroke-dasharray="2 3"/>` +
+										`<text x="${cx}" y="226" text-anchor="middle" font-size="11.5" fill="${SUB}" font-family="${SANS}">${st[2]}</text>` +
+										`<text x="${cx}" y="248" text-anchor="middle" font-size="11.5" fill="${SUB}" font-family="${SANS}">${st[3]}</text>` +
+										`</g>`
+									);
+								})
+								.join("") +
+							// Bottom summary
+							`<g class="wt-pop" style="--d:1.65s">` +
+							`<rect x="36" y="324" width="728" height="76" rx="3" fill="rgba(52,211,153,0.12)" stroke="${OK}" stroke-dasharray="3 3"/>` +
+							`<text x="400" y="355" text-anchor="middle" font-size="13.5" font-weight="600" fill="${OK}" font-family="${MONO}">No paper lists, no guesswork: live seat count stays accurate</text>` +
+							`<text x="400" y="381" text-anchor="middle" font-size="12" fill="${SUB}" font-family="${SANS}">Unclaimed bookings free up at minute 30 and walk-ins register in one click</text>` +
+							`</g>`
+					);
+				},
+			},
+
+			// 8. 2 Clear Roles (Employee + Admin Jimmy) & Happy 16:00 Finale!
+			{
+				t: "Two clear roles and goodbye to the 2 PM rush",
+				e: "Employees book and self-cancel on their own. Jimmy, as Admin, checks in arrivals, registers 30-minute walk-ins, and opens or closes rooms from one screen, leaving his 16:00 afternoon completely spreadsheet-free.",
+				th: "แบ่งบทบาทชัด 2 ฝั่ง และบอกลาความวุ่นตอนบ่ายสอง: พนักงาน (Employee) จองและยกเลิกคืนที่นั่งได้เอง ส่วน Jimmy (Admin) กดเช็กอิน รับ Walk-in และเปิด-ปิดห้อง/ตั้งโควตาในหน้าเดียว บ่าย 4 โมงนั่งจิบกาแฟชิลล์ๆ ได้เลย!",
+				kt: "Employee & Admin (Jimmy) · No More 2 PM Rush!",
+				d: 8,
+				svg: () =>
+					W(
+						`<g class="wt-pop" style="--d:0.05s">` +
+							`<rect x="36" y="18" width="234" height="28" rx="2" fill="rgba(52,211,153,0.14)" stroke="${OK}" stroke-width="1.2" stroke-dasharray="3 2"/>` +
+							`<text x="153" y="36" text-anchor="middle" font-size="11.5" font-weight="600" fill="${OK}" font-family="${MONO}" letter-spacing="0.8">✦ 2 CLEAR ROLES · 1 APP</text>` +
+							`<text x="764" y="36" text-anchor="end" font-size="11.5" fill="${SUB}" font-family="${MONO}">Simple for staff · Effortless for Jimmy</text>` +
+							`</g>` +
+							// Left Role Card: Employee
+							`<g class="wt-pop" style="--d:0.25s">` +
+							`<rect x="36" y="68" width="352" height="148" rx="3" fill="${CARD_BG}" stroke="${STROKE_SOFT}" stroke-dasharray="3 3"/>` +
+							`<text x="58" y="100" font-size="14.5" font-weight="700" fill="${ICE}" font-family="${MONO}">✧ Employee</text>` +
+							`<line x1="58" y1="114" x2="366" y2="114" stroke="${STROKE_SOFT}" stroke-dasharray="2 3"/>` +
+							`<text x="58" y="142" font-size="12.5" fill="${INK}" font-family="${SANS}">✓ Book 24/7 (up to 2 days ahead) on Wi-Fi</text>` +
+							`<text x="58" y="168" font-size="12.5" fill="${INK}" font-family="${SANS}">✓ See real-time open seats instantly</text>` +
+							`<text x="58" y="194" font-size="12.5" fill="${SUB}" font-family="${SANS}">✓ Self-cancel anytime to free the seat</text>` +
+							`</g>` +
+							// Right Role Card: Admin (Jimmy) — Selection-Box motif!
+							`<g class="wt-pop" style="--d:0.55s">` +
+							`<rect x="412" y="68" width="352" height="148" fill="rgba(59,130,246,0.18)"/>` +
+							`<line x1="412" y1="60" x2="412" y2="216" stroke="${ACC}" stroke-width="2.2"/>` +
+							`<circle cx="412" cy="57" r="4.5" fill="${ACC}"/>` +
+							`<line x1="764" y1="68" x2="764" y2="224" stroke="${ACC}" stroke-width="2.2"/>` +
+							`<circle cx="764" cy="227" r="4.5" fill="${ACC}"/>` +
+							`<text x="434" y="100" font-size="14.5" font-weight="700" fill="${OK}" font-family="${MONO}">✦ Admin (Jimmy)</text>` +
+							`<line x1="434" y1="114" x2="742" y2="114" stroke="rgba(147,197,253,0.35)" stroke-dasharray="2 3"/>` +
+							`<text x="434" y="142" font-size="12.5" fill="${INK}" font-family="${SANS}">✓ Check-in arrivals &amp; 30-min walk-ins</text>` +
+							`<text x="434" y="168" font-size="12.5" fill="${INK}" font-family="${SANS}">✓ Open/close rooms &amp; edit seat quotas</text>` +
+							`<text x="434" y="194" font-size="12.5" fill="${SUB}" font-family="${SANS}">✓ Zero 16:00 sheet sorting or 17:00 emails</text>` +
+							`</g>` +
+							// Chilling Pixel Jimmy + Coffee + Speech Bubble at 16:00
+							chillingJimmy(212, 286, 1.05) +
+							`<g class="wt-pop" style="--d:1.3s">` +
+							`<rect x="256" y="254" width="368" height="62" rx="4" fill="rgba(52,211,153,0.14)" stroke="${OK}" stroke-width="1.3"/>` +
+							`<path d="M256 279 L246 285 L256 291" fill="rgba(52,211,153,0.14)" stroke="${OK}" stroke-width="1.3"/>` +
+							`<text x="440" y="279" text-anchor="middle" font-size="11" font-weight="600" fill="${OK}" font-family="${MONO}">Jimmy · 16:00</text>` +
+							`<text x="440" y="301" text-anchor="middle" font-size="13" font-weight="600" fill="${INK}" font-family="${MONO}">“16:00 and zero spreadsheets to sort! ✦”</text>` +
+							`</g>` +
+							// Bottom finale banner
+							`<g class="wt-pop" style="--d:1.7s">` +
+							`<rect x="54" y="352" width="692" height="48" fill="rgba(59,130,246,0.2)" stroke="${ACC}" stroke-dasharray="3 3"/>` +
+							`<text x="400" y="381" text-anchor="middle" font-size="14" font-weight="600" fill="${INK}" font-family="${MONO}">✦ Real-time on factory Wi-Fi · No More 2 PM Rush!</text>` +
+							`</g>`
+					),
+			},
+		];
+
+		let durationMs = 7000;
+		let index = 0;
+		let elapsedMs = 0;
+		let playing = false;
+		let hasAutoStarted = false;
+		const dotButtons: HTMLButtonElement[] = [];
+
+		function renderScene(k: number) {
+			index = Math.max(0, Math.min(SCENES.length - 1, k));
+			elapsedMs = 0;
+			const s = SCENES[index];
+			durationMs = s.d * 1000;
+
+			artEl.innerHTML = s.svg();
+			titleEl.textContent = `${index + 1}. ${s.t}`;
+			enEl.textContent = s.e;
+			thEl.textContent = s.th;
+
+			ktEl.innerHTML =
+				`<span class="wt-num">${String(index + 1).padStart(2, "0")}</span>` +
+				`<span class="wt-kt-text">${s.kt}</span>` +
+				`<small class="wt-step-count">Scene ${index + 1} / ${SCENES.length}</small>`;
+
+			progEl.style.width = "0%";
+
+			dotButtons.forEach((btn, j) => {
+				btn.setAttribute("aria-current", j === index ? "true" : "false");
+			});
+		}
+
+		function setPlaying(nextState: boolean) {
+			playing = nextState;
+			stageEl.classList.toggle("is-paused", !playing);
+			const isEnd = index === SCENES.length - 1 && elapsedMs >= durationMs;
+			playBtn.innerHTML = playing
+				? `<span aria-hidden="true">✦</span> Pause`
+				: isEnd
+					? `<span aria-hidden="true">✦</span> Replay`
+					: `<span aria-hidden="true">✦</span> Play`;
+		}
+
+		SCENES.forEach((scene, j) => {
+			const b = document.createElement("button");
+			b.type = "button";
+			b.className = "wt-dot";
+			b.textContent = String(j + 1);
+			b.setAttribute("aria-label", `Scene ${j + 1}: ${scene.kt}`);
+			b.addEventListener("click", () => {
+				renderScene(j);
+				setPlaying(true);
+			});
+			dotButtons[j] = b;
+			dotsEl.appendChild(b);
+		});
+
+		playBtn.addEventListener("click", () => {
+			if (!playing && index === SCENES.length - 1 && elapsedMs >= durationMs) {
+				renderScene(0);
+			}
+			setPlaying(!playing);
+		});
+
+		prevBtn.addEventListener("click", () => {
+			renderScene(index - 1);
+			setPlaying(true);
+		});
+
+		nextBtn.addEventListener("click", () => {
+			renderScene(index + 1);
+			setPlaying(true);
+		});
+
+		window.setInterval(() => {
+			if (!playing) return;
+			elapsedMs += 100;
+			progEl.style.width = `${Math.min(100, (elapsedMs / durationMs) * 100)}%`;
+			if (elapsedMs >= durationMs) {
+				if (index < SCENES.length - 1) {
+					renderScene(index + 1);
+				} else {
+					elapsedMs = durationMs;
+					setPlaying(false);
+				}
+			}
+		}, 100);
+
+		renderScene(0);
+		playing = false;
+		playBtn.innerHTML = `<span aria-hidden="true">✦</span> Play`;
+
+		if (!prefersReduced && "IntersectionObserver" in window) {
+			const io = new IntersectionObserver(
+				(entries) => {
+					if (entries[0]?.isIntersecting && !hasAutoStarted) {
+						hasAutoStarted = true;
+						elapsedMs = 0;
+						setPlaying(true);
+						io.disconnect();
+					}
+				},
+				{ threshold: 0.65 }
+			);
+			io.observe(stageEl);
+		}
+	}
+</script>
+
+<style>
+	.wt-section {
+		display: flex;
+		flex-direction: column;
+		gap: 14px;
+	}
+
+	.wt-top {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		flex-wrap: wrap;
+	}
+
+	.wt-heading {
+		margin: 0;
+		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
+		font-size: 0.78rem;
+		font-weight: 500;
+		letter-spacing: 0.2em;
+		color: #93c5fd;
+	}
+
+	.wt-scope-tag {
+		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
+		font-size: 0.7rem;
+		letter-spacing: 0.08em;
+		color: #6ee7b7;
+		border: 1px dotted rgba(52, 211, 153, 0.45);
+		background: rgba(16, 185, 129, 0.1);
+		padding: 3px 9px;
+	}
+
+	.wt-stage {
+		border: 1px solid rgba(191, 219, 254, 0.16);
+		background: rgba(3, 16, 58, 0.5);
+		overflow: hidden;
+	}
+
+	.wt-art {
+		background: linear-gradient(180deg, rgba(12, 29, 82, 0.38) 0%, rgba(1, 7, 28, 0.7) 100%);
+	}
+
+	.wt-art :global(svg) {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	.wt-bar {
+		height: 3px;
+		background: rgba(191, 219, 254, 0.12);
+	}
+
+	.wt-bar i {
+		display: block;
+		height: 100%;
+		width: 0;
+		background: linear-gradient(90deg, #3b82f6, #93c5fd);
+		transition: width 100ms linear;
+	}
+
+	.wt-actions {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		flex-wrap: wrap;
+		padding: 12px clamp(16px, 2.6vw, 24px);
+		border-top: 1px dotted rgba(191, 219, 254, 0.22);
+		background: rgba(6, 16, 48, 0.65);
+	}
+
+	.wt-strip {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		flex-wrap: wrap;
+		padding: 12px clamp(16px, 2.6vw, 24px);
+		border-top: 1px dotted rgba(191, 219, 254, 0.2);
+		background: rgba(1, 7, 28, 0.58);
+		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
+		font-size: clamp(0.78rem, 1vw, 0.86rem);
+	}
+
+	.wt-strip :global(.wt-num) {
+		display: inline-grid;
+		place-items: center;
+		padding: 2px 7px;
+		border: 1px solid #3b82f6;
+		background: rgba(59, 130, 246, 0.2);
+		color: #f1f5f9;
+		font-size: 0.74rem;
+		font-weight: 600;
+	}
+
+	.wt-strip :global(.wt-kt-text) {
+		flex: 1 1 220px;
+		color: #f1f5f9;
+		font-weight: 500;
+	}
+
+	.wt-strip :global(.wt-step-count) {
+		margin-left: auto;
+		color: #94a3b8;
+		font-size: 0.72rem;
+		white-space: nowrap;
+	}
+
+	.wt-cap {
+		padding: clamp(18px, 2.6vw, 24px) clamp(18px, 2.8vw, 28px);
+		border-top: 1px dotted rgba(191, 219, 254, 0.2);
+		background: rgba(1, 7, 28, 0.45);
+		min-height: 120px;
+	}
+
+	.wt-cap b {
+		display: block;
+		font-size: clamp(1.02rem, 1.45vw, 1.18rem);
+		font-weight: 600;
+		color: #f1f5f9;
+		line-height: 1.4;
+	}
+
+	.wt-en {
+		margin: 8px 0 0;
+		font-size: clamp(0.88rem, 1vw, 0.95rem);
+		line-height: 1.7;
+		color: #dbeafe;
+	}
+
+	.wt-th {
+		margin: 10px 0 0;
+		padding-top: 10px;
+		border-top: 1px dotted rgba(191, 219, 254, 0.16);
+		font-size: clamp(0.84rem, 0.96vw, 0.9rem);
+		line-height: 1.78;
+		color: #94a3b8;
+	}
+
+	.wt-controls {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+	}
+
+	.wt-btn {
+		appearance: none;
+		border: 1px dotted rgba(191, 219, 254, 0.36);
+		background: rgba(12, 29, 82, 0.3);
+		color: #e2e8f0;
+		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
+		font-size: 0.76rem;
+		letter-spacing: 0.08em;
+		padding: 7px 14px;
+		cursor: pointer;
+		transition:
+			background-color 180ms ease,
+			border-color 180ms ease,
+			color 180ms ease;
+	}
+
+	.wt-btn:hover {
+		background: rgba(59, 130, 246, 0.2);
+		border-color: #60a5fa;
+		color: #f8fafc;
+	}
+
+	.wt-btn:focus-visible,
+	.wt-dots :global(.wt-dot:focus-visible) {
+		outline: 2px solid #60a5fa;
+		outline-offset: 2px;
+	}
+
+	.wt-btn--primary {
+		border-style: solid;
+		border-color: #3b82f6;
+		background: rgba(59, 130, 246, 0.24);
+		color: #f8fafc;
+		min-width: 102px;
+	}
+
+	.wt-btn--primary:hover {
+		background: rgba(59, 130, 246, 0.38);
+	}
+
+	.wt-dots {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+	}
+
+	.wt-dots :global(.wt-dot) {
+		appearance: none;
+		width: 32px;
+		height: 30px;
+		padding: 0;
+		border: 1px dotted rgba(191, 219, 254, 0.28);
+		background: rgba(1, 7, 28, 0.44);
+		color: #94a3b8;
+		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
+		font-size: 0.74rem;
+		cursor: pointer;
+		transition:
+			background-color 160ms ease,
+			border-color 160ms ease,
+			color 160ms ease;
+	}
+
+	.wt-dots :global(.wt-dot:hover) {
+		border-color: #93c5fd;
+		color: #f8fafc;
+	}
+
+	.wt-dots :global(.wt-dot[aria-current="true"]) {
+		border-style: solid;
+		border-color: #3b82f6;
+		background: rgba(59, 130, 246, 0.28);
+		color: #f8fafc;
+		font-weight: 600;
+		box-shadow: 0 0 10px rgba(59, 130, 246, 0.32);
+	}
+
+	.wt-stage :global(.wt-pop) {
+		opacity: 0;
+		animation: wtPop 0.45s var(--d, 0s) ease-out forwards;
+	}
+
+	.wt-stage :global(.wt-flow) {
+		stroke-dasharray: 6 6;
+		animation: wtDash 1.1s linear infinite;
+	}
+
+	.wt-stage :global(.wt-sweat) {
+		animation: wtSweat 1.15s ease-in infinite;
+	}
+
+	.wt-stage :global(.wt-steam) {
+		animation: wtSteam 1.8s ease-out infinite;
+	}
+
+	.wt-stage :global(.wt-twinkle) {
+		transform-box: fill-box;
+		transform-origin: center;
+		animation: wtTwinkle 1.6s ease-in-out infinite;
+	}
+
+	.wt-stage :global(.wt-strike) {
+		stroke-dasharray: 260;
+		stroke-dashoffset: 260;
+		animation: wtStrike 0.45s var(--d, 0s) ease-out forwards;
+	}
+
+	.wt-stage.is-paused .wt-art :global(*) {
+		animation-play-state: paused !important;
+	}
+
+	@keyframes wtPop {
+		to {
+			opacity: 1;
+		}
+	}
+
+	@keyframes wtDash {
+		to {
+			stroke-dashoffset: -12;
+		}
+	}
+
+	@keyframes wtSweat {
+		0% {
+			transform: translateY(0);
+			opacity: 0;
+		}
+		25% {
+			opacity: 0.9;
+		}
+		100% {
+			transform: translateY(9px);
+			opacity: 0;
+		}
+	}
+
+	@keyframes wtSteam {
+		0% {
+			transform: translateY(3px);
+			opacity: 0;
+		}
+		40% {
+			opacity: 0.85;
+		}
+		100% {
+			transform: translateY(-8px);
+			opacity: 0;
+		}
+	}
+
+	@keyframes wtTwinkle {
+		0%,
+		100% {
+			opacity: 0.45;
+			transform: scale(0.85);
+		}
+		50% {
+			opacity: 1;
+			transform: scale(1.15);
+		}
+	}
+
+	@keyframes wtStrike {
+		to {
+			stroke-dashoffset: 0;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.wt-stage :global(.wt-flow),
+		.wt-stage :global(.wt-sweat),
+		.wt-stage :global(.wt-steam),
+		.wt-stage :global(.wt-twinkle) {
+			animation: none;
+		}
+
+		.wt-stage :global(.wt-pop) {
+			opacity: 1;
+			animation: none;
+		}
+
+		.wt-stage :global(.wt-strike) {
+			stroke-dashoffset: 0;
+			animation: none;
+		}
+	}
+</style>

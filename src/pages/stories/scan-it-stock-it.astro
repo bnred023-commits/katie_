@@ -5,11 +5,11 @@ import Layout from "../../layouts/Layout.astro";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const backUrl = `${base}/#projects-stage`;
-const prevUrl = `${base}/stories/goodbye-saturday-routine`;
-const nextUrl = `${base}/stories/when-parts-go-wrong`;
+const prevUrl = `${base}/stories/no-more-2pm-rush`;
+const storiesUrl = `${base}/stories`;
 ---
 
-<Layout>
+<Layout title="Scan It, Stock It — Katie">
 	<div class="sky-backdrop" aria-hidden="true"></div>
 	<ParallaxStars />
 
@@ -20,12 +20,12 @@ const nextUrl = `${base}/stories/when-parts-go-wrong`;
 					<span class="back-arrow" aria-hidden="true">←</span>
 					<span>back to projects</span>
 				</a>
-				<span class="story-code">FACTORY STORIES · EP. 02</span>
+				<span class="story-code">FACTORY STORIES · EP. 03</span>
 			</nav>
 
 			<header class="story-header">
 				<p class="story-kicker">
-					<span aria-hidden="true">✦</span> EPISODE 02 · OFFLINE EDITION <span aria-hidden="true">✧</span>
+					<span aria-hidden="true">✦</span> EPISODE 03 · OFFLINE EDITION <span aria-hidden="true">✧</span>
 				</p>
 				<h1 class="story-title">Scan It, Stock It</h1>
 				<p class="story-lead">
@@ -245,10 +245,10 @@ const nextUrl = `${base}/stories/when-parts-go-wrong`;
 		<footer class="story-footer">
 			<a href={prevUrl} class="back-link">
 				<span class="back-arrow" aria-hidden="true">←</span>
-				<span>1. Goodbye, Saturday Routine</span>
+				<span>2. No More 2 PM Rush</span>
 			</a>
-			<a href={nextUrl} class="next-link">
-				<span>3. When Parts Go Wrong</span>
+			<a href={storiesUrl} class="next-link">
+				<span>all stories</span>
 				<span class="next-arrow" aria-hidden="true">→</span>
 			</a>
 		</footer>

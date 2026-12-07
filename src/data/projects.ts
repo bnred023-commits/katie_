@@ -51,13 +51,22 @@ export const projects: Project[] = [
 				number: "1",
 				title: "Goodbye, Saturday Routine",
 				description:
-					"Automated the collection and summarization of inspection CSV files from 56 computers across 9 production belts on NAS into per-belt/master files and SQL Server, eliminating repetitive Saturday work.",
+					"Automated the collection and summarization of inspection CSV files from 58 computers across 10 belts (2 product models) on NAS into per-belt/master files and SQL Server, eliminating repetitive Saturday work.",
 				language: "C#",
-				tech: ".NET (Console App), MSSQL, File I/O (CSV/TXT), Network Share (NAS)",
+				tech: ".NET 8 (Console App), MSSQL, File I/O (CSV/TXT), Network Share (NAS)",
 				url: "/stories/goodbye-saturday-routine",
 			},
 			{
 				number: "2",
+				title: "No More 2 PM Rush",
+				description:
+					"Factory intranet room booking web app built in ASP.NET Core (.NET 10) with Microsoft Entra ID SSO, subnet guard, real-time 2-day booking, transaction-locked seats, and 30-minute walk-in check-in.",
+				language: "C#",
+				tech: "ASP.NET Core (.NET 10), EF Core, Microsoft Entra ID SSO, SQLite / MSSQL",
+				url: "/stories/no-more-2pm-rush",
+			},
+			{
+				number: "3",
 				title: "Scan It, Stock It",
 				description:
 					"PHP-based inventory management system for tracking parts, with handheld QR scanning for stock receiving, Kanban-based production issuance, and inventory adjustments to maintain accurate stock balances.",
@@ -65,31 +74,6 @@ export const projects: Project[] = [
 				tech: "HTML · CSS · Bootstrap · MySQL · XAMPP",
 				url: "/stories/scan-it-stock-it",
 			},
-			{
-				number: "3",
-				title: "When Parts Go Wrong",
-				description:
-					"Deducts stock automatically when defects are found during production.",
-				language: "C#",
-				tech: ".NET / .NET Core, LINQ, MSSQL",
-				url: "/stories/when-parts-go-wrong",
-			},
 		],
-	},
-	{
-		number: "02",
-		title: "Project Title Two",
-		year: "2025",
-		summary:
-			"Short overview of your second project — highlight your role, key features, or the outcome you achieved.",
-		tags: ["Python", "Data", "UI"],
-	},
-	{
-		number: "03",
-		title: "Project Title Three",
-		year: "2025",
-		summary:
-			"Another favorite piece of work, side experiment, or learning project you'd love visitors to check out.",
-		tags: ["JavaScript", "Web", "Design"],
 	},
 ];

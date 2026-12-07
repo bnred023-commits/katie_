@@ -6,9 +6,8 @@ import Layout from "../../layouts/Layout.astro";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const backUrl = `${base}/#projects-stage`;
-const nextUrl = `${base}/stories/scan-it-stock-it`;
-// TODO: เปลี่ยนเป็น URL จริงเมื่ออัปโหลดโปรเจกต์ C# ขึ้น GitHub แล้ว
-const githubRepoUrl = "https://github.com/bnred023-commits/saturday-summary-engine";
+const nextUrl = `${base}/stories/no-more-2pm-rush`;
+const githubRepoUrl = "https://github.com/bnred023-commits/saturday-summary-data";
 ---
 
 <Layout title="Goodbye, Saturday Routine — Katie">
@@ -78,62 +77,51 @@ const githubRepoUrl = "https://github.com/bnred023-commits/saturday-summary-engi
 
 				<div class="compare-grid">
 					<div class="compare-card compare-before">
-						<h3 class="compare-title">✧ Before — Manual Saturday Routine</h3>
+						<h3 class="compare-title">✧ Before: Manual Routine</h3>
 						<ul class="compare-list">
-							<li>Walking 58 computers across 10 belts with a USB flash drive and merging CSVs by hand took ~4 hours every working Saturday (~8 hours/month).</li>
-							<li>Easy to accidentally pull in <code>*_test.csv</code> files or leave duplicate header rows inside merged sheets.</li>
-							<li>Inspection data stayed unorganized until a working Saturday, with a high risk of missing a station folder.</li>
+							<li>Spent ~8 hours/month collecting and merging inspection CSVs by hand.</li>
+							<li>Easy to make mistakes, like mixed-in test files, duplicate rows, or missed stations.</li>
+							<li>Data was only updated twice a month, after each working Saturday.</li>
 						</ul>
 					</div>
 
 					<div class="compare-card compare-after">
 						<span class="selection-handle handle-tl" aria-hidden="true"></span>
 						<span class="selection-handle handle-br" aria-hidden="true"></span>
-						<h3 class="compare-title">✦ After — Automated 07:00 C# Engine</h3>
+						<h3 class="compare-title">✦ After: 07:00 C# Engine</h3>
 						<ul class="compare-list">
-							<li>Runs automatically at 07:00 via Task Scheduler (between shifts), merging all 58 computers into 24 CSV/TXT summaries and SQL Server before 08:00.</li>
-							<li>Reads belts and stations from <code>config.json</code>, skips <code>*_test.csv</code>, writes a daily <code>run_log.txt</code>, and handles re-runs without duplicating rows.</li>
-							<li>Saves ~8 hours/month of repetitive weekend work — giving Saturdays back.</li>
+							<li>Runs on its own at 07:00 between shifts and finishes before 08:00, with no manual steps.</li>
+							<li>Filters out test files, blocks duplicate records, and logs any offline station.</li>
+							<li>24 daily summaries and SQL Server records are ready every morning.</li>
 						</ul>
 					</div>
 				</div>
 
-				<!-- Single minimalist inline toggle for curious devs -->
-				<details class="dev-drawer">
+				<!-- Single collapsible section (open by default) -->
+				<details class="dev-drawer" open>
 					<summary class="dev-toggle">
-						<span aria-hidden="true">✧</span>
-						<span class="toggle-closed">inspect folder tree &amp; live console simulation</span>
-						<span class="toggle-open">hide folder tree &amp; console simulation</span>
+						<span aria-hidden="true">✦</span>
+						<span>NAS INPUT &amp; OUTPUT TREE (FICTIONALIZED)</span>
+						<span class="dev-chevron" aria-hidden="true">▾</span>
 					</summary>
 
 					<div class="dev-panel">
-						<div class="tree-col">
-							<p class="panel-label">✦ NAS INPUT &amp; OUTPUT TREE (FICTIONALIZED)</p>
-							<pre class="tree-code">\\FACTORY-NAS\Inspection_Data\
-├─ BELT3\                  (Model Beta · 2 PCs)
-├─ BELT4\ .. BELT13\       (Model Alpha · 56 PCs)
-│  └─ Process_QC\
-│     └─ JIG1\ .. JIG8\
+						<pre class="tree-code">\\FACTORY-NAS\Inspection_Data\
+├─ BELT3\                  (ModelBeta · 2 PCs · PROG-B01)
+├─ BELT4\ .. BELT13\       (ModelAlpha · 56 PCs · PROG-A01)
+│  └─ Final_QC\
+│     └─ JIG1\ .. JIG7\
 │        └─ PROG-A01\
-│           ├─ 20260110_3G.csv   ✓ read
-│           ├─ 20260110_test.csv ✕ skipped
-│           └─ 20251231_3G.csv   ✕ other month
+│           ├─ 20260110.csv        ✓ read (streaming)
+│           ├─ 20260110_test.csv   ✕ skipped before read
+│           └─ 20251231.csv        ✕ other month
 
-Output\
-├─ Belt3 .. Belt13\        (sumdata_BeltN .csv/.txt)
-├─ logs\run_log_20260110.txt
-└─ sumdata_20260110 .csv / .txt (master)</pre>
-						</div>
-
-						<div class="sim-col">
-							<div class="sim-head">
-								<p class="panel-label">✦ SIMULATED 07:00 RUN</p>
-								<button type="button" class="sim-btn" data-run-sim>
-									<span aria-hidden="true">✦</span> run
-								</button>
-							</div>
-							<pre class="console-log" data-sim-log>Click "✦ run" to preview the offline 07:00 console output.</pre>
-						</div>
+Output\Center\
+├─ ModelAlpha\Final_QC\
+│  ├─ BELT4 .. BELT13\     (summary_QC_BELTN_20260110 .csv/.txt)
+│  └─ summary_QC_ALL_20260110 .csv / .txt (master)
+├─ ModelBeta\Final_QC\     (BELT3 + master .csv/.txt)
+└─ logs\run_log.txt</pre>
 					</div>
 				</details>
 			</section>
@@ -147,7 +135,7 @@ Output\
 				<span>all projects</span>
 			</a>
 			<a href={nextUrl} class="next-link">
-				<span>2. Scan It, Stock It</span>
+				<span>2. No More 2 PM Rush</span>
 				<span class="next-arrow" aria-hidden="true">→</span>
 			</a>
 		</footer>
@@ -155,8 +143,6 @@ Output\
 </Layout>
 
 <script>
-	const runBtn = document.querySelector<HTMLButtonElement>("[data-run-sim]");
-	const logEl = document.querySelector<HTMLElement>("[data-sim-log]");
 	const layerFar = document.querySelector<HTMLElement>("[data-layer-far]");
 	const layerNear = document.querySelector<HTMLElement>("[data-layer-near]");
 	const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -176,39 +162,6 @@ Output\
 			},
 			{ passive: true }
 		);
-	}
-
-	if (runBtn && logEl) {
-		const lines = [
-			"[07:00:00] Loaded config.json (2 models · 10 belts · 58 PCs)",
-			"[07:00:01] [OK]   Alpha · B4–B5 (12 PCs): 1,050 rows",
-			"[07:00:02] [SKIP] Missing: .../BELT6/Process_QC/JIG8/PROG-A01",
-			"[07:00:02] [OK]   Alpha · B6–B13 (44 PCs): 3,810 rows",
-			"[07:00:02] [OK]   Beta  · B3 (2 PCs): 180 rows",
-			"[07:00:03] [DONE] Atomic outputs written (24 files)",
-			"[07:00:03] [DB]   MSSQL upserted 5,040 rows (0 duplicates)",
-			"[07:00:03] [LOG]  Saved Center/logs/run_log_20260110.txt ✓",
-		];
-
-		let timerIds: number[] = [];
-
-		runBtn.addEventListener("click", () => {
-			timerIds.forEach((id) => window.clearTimeout(id));
-			timerIds = [];
-			runBtn.disabled = true;
-			logEl.textContent = "";
-
-			lines.forEach((line, idx) => {
-				const delay = prefersReduced ? 0 : idx * 230;
-				const id = window.setTimeout(() => {
-					logEl.textContent = (logEl.textContent ? `${logEl.textContent}\n` : "") + line;
-					if (idx === lines.length - 1) {
-						runBtn.disabled = false;
-					}
-				}, delay);
-				timerIds.push(id);
-			});
-		});
 	}
 </script>
 
@@ -326,7 +279,6 @@ Output\
 
 	.story-lead {
 		margin: 0;
-		max-width: 62ch;
 		font-size: clamp(0.95rem, 1.25vw, 1.06rem);
 		line-height: 1.7;
 		color: #cbd5e1;
@@ -515,8 +467,9 @@ Output\
 		padding: 4px 0;
 		border-bottom: 1px dotted rgba(147, 197, 253, 0.45);
 		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
-		font-size: 0.78rem;
-		letter-spacing: 0.08em;
+		font-size: 0.74rem;
+		font-weight: 600;
+		letter-spacing: 0.14em;
 		color: #93c5fd;
 		transition: color 180ms ease, border-color 180ms ease;
 	}
@@ -530,89 +483,32 @@ Output\
 		border-bottom-color: #60a5fa;
 	}
 
-	.toggle-open {
-		display: none;
+	.dev-chevron {
+		display: inline-block;
+		font-size: 0.85em;
+		transform: rotate(-90deg);
+		transition: transform 180ms ease;
 	}
 
-	.dev-drawer[open] .toggle-closed {
-		display: none;
-	}
-
-	.dev-drawer[open] .toggle-open {
-		display: inline;
+	.dev-drawer[open] .dev-chevron {
+		transform: rotate(0deg);
 	}
 
 	.dev-panel {
-		display: grid;
-		grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-		gap: 20px;
-		padding-top: 16px;
-		border-top: 1px dotted rgba(191, 219, 254, 0.22);
-	}
-
-	.panel-label {
-		margin: 0 0 10px;
-		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
-		font-size: 0.7rem;
-		letter-spacing: 0.14em;
-		color: #93c5fd;
-	}
-
-	.sim-head {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 10px;
-		margin-bottom: 10px;
-	}
-
-	.sim-head .panel-label {
-		margin: 0;
-	}
-
-	.sim-btn {
-		appearance: none;
-		border: 1px dotted rgba(147, 197, 253, 0.55);
-		background: rgba(59, 130, 246, 0.14);
-		color: #f1f5f9;
-		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
-		font-size: 0.72rem;
-		letter-spacing: 0.1em;
-		padding: 4px 11px;
-		cursor: pointer;
-		transition: background-color 180ms ease, border-color 180ms ease;
-	}
-
-	.sim-btn:hover:not(:disabled) {
-		background: rgba(59, 130, 246, 0.28);
-		border-color: #93c5fd;
-	}
-
-	.sim-btn:disabled {
-		opacity: 0.55;
-		cursor: wait;
-	}
-
-	.tree-code,
-	.console-log {
-		margin: 0;
-		padding: 14px 16px;
-		background: rgba(1, 7, 28, 0.52);
-		border: 1px solid rgba(191, 219, 254, 0.14);
-		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
-		font-size: clamp(0.7rem, 0.84vw, 0.77rem);
-		line-height: 1.65;
-		color: #dbeafe;
-		overflow-x: auto;
+		padding-top: 12px;
 	}
 
 	.tree-code {
+		margin: 0;
+		padding: 16px 20px;
+		background: rgba(1, 7, 28, 0.52);
+		border: 1px solid rgba(191, 219, 254, 0.14);
+		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
+		font-size: clamp(0.74rem, 0.88vw, 0.82rem);
+		line-height: 1.7;
+		color: #dbeafe;
 		white-space: pre;
-	}
-
-	.console-log {
-		white-space: pre-wrap;
-		min-height: 200px;
+		overflow-x: auto;
 	}
 
 	.story-footer {
@@ -631,12 +527,8 @@ Output\
 	}
 
 	@media (max-width: 760px) {
-		.dev-panel,
 		.compare-grid {
 			grid-template-columns: 1fr;
-		}
-
-		.compare-grid {
 			gap: 28px;
 		}
 	}

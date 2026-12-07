@@ -91,6 +91,9 @@
 			`<path d="M0 1 L9 5 L0 9 Z" fill="${ICE}"/></marker>` +
 			`<pattern id="wt-grid" width="32" height="32" patternUnits="userSpaceOnUse">` +
 			`<circle cx="1.5" cy="1.5" r="0.7" fill="rgba(191,219,254,0.14)"/></pattern>` +
+			`<filter id="wt-px-glow" x="-25%" y="-25%" width="150%" height="150%">` +
+			`<feDropShadow dx="0" dy="0" stdDeviation="1.4" flood-color="#93c5fd" flood-opacity="0.58"/>` +
+			`</filter>` +
 			`</defs>` +
 			`<rect width="800" height="450" fill="url(#wt-grid)"/>` +
 			`${s}</svg>`;
@@ -151,76 +154,188 @@
 			`<ellipse cx="0" cy="-10" rx="13" ry="5"/><path d="M-13-10v20c0 2.8 5.8 5 13 5s13-2.2 13-5v-20"/>` +
 			`<path d="M-13 0c0 2.8 5.8 5 13 5s13-2.2 13-5"/></g>`;
 
-		// Animated full-body walking Jimmy with USB flash drive (Scene 2)
-		const walkingJimmy = () =>
-			`<g>` +
-			`<animateMotion path="M 96 196 L 664 196" dur="6.8s" repeatCount="indefinite"/>` +
-			`<g class="wt-bob">` +
-			// Head & tidy cap stroke
-			`<circle cx="0" cy="-22" r="8" fill="${CARD_DARK}" stroke="${INK}" stroke-width="1.6"/>` +
-			`<path d="M-7-26 C-4-32 5-32 8-26" fill="none" stroke="${ICE}" stroke-width="1.6" stroke-linecap="round"/>` +
-			// Tired eyes & tiny wavy mouth
-			`<circle cx="2" cy="-23" r="1" fill="${INK}"/><circle cx="5.5" cy="-23" r="1" fill="${INK}"/>` +
-			`<path d="M1-18 Q3.5-20 6-18" fill="none" stroke="${ERR}" stroke-width="1.2" stroke-linecap="round"/>` +
-			// Animated sweat drop
-			`<path class="wt-sweat" d="M-12-26 C-10-23 -10-20 -12-20 C-14-20 -14-23 -12-26 Z" fill="${ICE}"/>` +
-			// Torso & arms holding glowing USB drive
-			`<path d="M0-14 L0 8" stroke="${INK}" stroke-width="1.8" stroke-linecap="round"/>` +
-			`<path d="M0-8 L15-2 M0-8 L-9 2" stroke="${INK}" stroke-width="1.6" stroke-linecap="round"/>` +
-			// Tiny glowing USB drive in Jimmy's hand
-			`<g transform="translate(15,-7)">` +
-			`<rect x="0" y="2" width="14" height="8" rx="2" fill="rgba(251,113,133,0.28)" stroke="${ERR}" stroke-width="1.2"/>` +
-			`<rect x="14" y="3.5" width="5" height="5" fill="${ICE}"/>` +
-			`</g>` +
-			// Walking legs
-			`<path d="M0 8 L-8 24 M0 8 L9 24" stroke="${INK}" stroke-width="1.8" stroke-linecap="round"/>` +
-			`<text x="0" y="-36" text-anchor="middle" font-size="10.5" font-weight="600" fill="#fecdd3" font-family="${MONO}">Jimmy</text>` +
-			`</g></g>`;
+		// 8-bit Pixel Art sprite renderer (crispEdges + horizontal run merging)
+		const PX_PALETTE: Record<string, string> = {
+			K: "#0b1120", // 8-bit outline / cap / vest / boots
+			S: "#ffb9a3", // warm peach skin
+			W: "#f8fafc", // crisp white sleeves / shirt / sneakers
+			B: "#38bdf8", // Jimmy's sky-blue pants
+			N: "#3b82f6", // Katie's Midnight-Star blue sweater
+			L: "#60a5fa", // blue highlight / hair sheen
+			H: "#1e1b4b", // Katie's dark navy hair
+			D: "#1e3a8a", // Katie's dark indigo skirt/pants
+			P: "#f472b6", // subtle pink cheek blush
+			R: "#fb7185", // USB flash drive coral-red
+			Y: "#fbbf24", // warm amber coffee mug
+			I: "#bfdbfe", // metallic USB tip / sparkle
+		};
 
-		// Chilling Jimmy with steaming Saturday coffee mug (Scene 12)
-		const chillingJimmy = (cx: number, cy: number, d: number) =>
-			`<g class="wt-pop" style="--d:${d.toFixed(2)}s" transform="translate(${cx},${cy})">` +
-			`<circle r="24" fill="rgba(52,211,153,0.14)" stroke="${OK}" stroke-width="1.5"/>` +
-			// Happy Jimmy face
-			`<circle cx="-4" cy="-7" r="6.5" fill="none" stroke="${INK}" stroke-width="1.5"/>` +
-			`<path d="M-9-11 C-7-15 -1-15 1-11" fill="none" stroke="${ICE}" stroke-width="1.4" stroke-linecap="round"/>` +
-			`<path d="M-6.5-5 Q-4-3 -1.5-5" fill="none" stroke="${OK}" stroke-width="1.3" stroke-linecap="round"/>` +
-			`<path d="M-13 13 C-12 5 4 5 5 13" fill="none" stroke="${INK}" stroke-width="1.5" stroke-linecap="round"/>` +
-			// Coffee mug + animated steam
-			`<g transform="translate(7,2)">` +
-			`<rect x="0" y="2" width="10" height="10" rx="1.5" fill="${CARD_DARK}" stroke="${WARN}" stroke-width="1.3"/>` +
-			`<path d="M10 4 C14 4 14 10 10 10" fill="none" stroke="${WARN}" stroke-width="1.2"/>` +
-			`<path class="wt-steam" d="M3 0 Q1-4 3-7" fill="none" stroke="${ICE}" stroke-width="1.1" stroke-linecap="round"/>` +
-			`<path class="wt-steam" style="animation-delay:0.6s" d="M7 0 Q5-4 7-7" fill="none" stroke="${ICE}" stroke-width="1.1" stroke-linecap="round"/>` +
-			`</g>` +
-			`<path class="wt-twinkle" d="M-18-18 Q-17-14 -13-13 Q-17-12 -18-8 Q-19-12 -23-13 Q-19-14 -18-18 Z" fill="${OK}"/>` +
-			`</g>`;
+		const renderPixels = (rows: string[], px: number) => {
+			let out = "";
+			for (let r = 0; r < rows.length; r++) {
+				const row = rows[r];
+				let c = 0;
+				while (c < row.length) {
+					const ch = row[c];
+					if (ch === ".") {
+						c++;
+						continue;
+					}
+					let span = 1;
+					while (c + span < row.length && row[c + span] === ch) span++;
+					const fill = PX_PALETTE[ch];
+					if (fill) {
+						out += `<rect x="${+(c * px).toFixed(2)}" y="${+(r * px).toFixed(2)}" width="${+(span * px + 0.12).toFixed(2)}" height="${+(px + 0.12).toFixed(2)}" fill="${fill}"/>`;
+					}
+					c += span;
+				}
+			}
+			return out;
+		};
 
-		// Minimalist Midnight-Star character avatars (Jimmy & Katie for dialogue)
-		const charJimmy = (cx: number, cy: number, d: number, r = 20) => {
-			const sc = +(r / 22).toFixed(2);
+		// Pixel Jimmy (16x20 — black cap + visor, white sleeves, black vest, sky-blue pants)
+		const JIMMY_GRID = [
+			"..KKKKKKKKKK....",
+			".KKKKKKKKKKKK...",
+			".KKKKKKKKKKKK...",
+			".KKKKKKKKKKKK...",
+			".KKKKKKKKKKKKKKK",
+			".KSKSSSSSSSSK...",
+			".KKSKSSSKSSKK...",
+			".KSKSSSSKSSKK...",
+			".KSKSSSSSSKKK...",
+			"..KKKKSSKSSK....",
+			"..KWWKKKKKKK....",
+			".KWWWKKKKKKKW...",
+			".KWWKKWWWKKKW...",
+			".KWWKKKKKKKKW...",
+			".KSSKKKKKKKKS...",
+			"..KBBBBBBBBK....",
+			"..KBBBBBBKBK....",
+			".KBBBBBKBBBK....",
+			".KKKKKKKKKKK....",
+			".KKKKKKKKKKK....",
+		];
+
+		// Pixel Katie (16x20 — crisp 3/4 right-facing profile matching Jimmy's pose & scale)
+		const KATIE_GRID = [
+			"...KKKKKKKK.....",
+			"..KHHLLHHHHK....",
+			".KHHHHHHHHHHK...",
+			".KHHHHHHHHHHK...",
+			".KHHHKSSSSSSK...",
+			".KHHKSSKSSKSK...",
+			".KHHKSSKSSKSK...",
+			".KHHKSPSSSSSK...",
+			".KHHKKSSSSSK....",
+			".KHHKKKWWWKK....",
+			".KHHKKNNNNNK....",
+			".KHHKLLNNNNNK...",
+			".KHHKLLNNNNNK...",
+			"..KKKLLNNNNLK...",
+			"...KKSSNNNNSK...",
+			"....KDDDDDDK....",
+			"....KDDDDKDK....",
+			"...KDDDDKDDK....",
+			"...KWWWKWWWK....",
+			"...KKKKKKKKK....",
+		];
+
+		// 8-bit pixel USB flash drive prop
+		const USB_GRID = [
+			".KKKKK..",
+			"KRRRRKII",
+			"KRWWKKII",
+			".KKKKK..",
+		];
+
+		// 8-bit pixel coffee mug prop
+		const MUG_GRID = [
+			"KKKKKK..",
+			"KYYYYKK.",
+			"KYWWYK.K",
+			"KYYYYKK.",
+			"KKKKKK..",
+		];
+
+		// Animated full-body Pixel Jimmy walking with 8-bit USB flash drive (Scene 2)
+		const walkingJimmy = () => {
+			const px = 2.6;
+			const w = 16 * px;
+			const h = 20 * px;
 			return (
-				`<g class="wt-pop" style="--d:${d.toFixed(2)}s" transform="translate(${cx},${cy}) scale(${sc})">` +
-				`<circle r="22" fill="rgba(52,211,153,0.12)" stroke="${OK}" stroke-width="1.4"/>` +
-				`<circle cx="0" cy="-6" r="6" fill="none" stroke="${INK}" stroke-width="1.5"/>` +
-				`<path d="M-6-9 C-4-14 4-14 6-9" fill="none" stroke="${ICE}" stroke-width="1.4" stroke-linecap="round"/>` +
-				`<circle cx="-2" cy="-6.5" r="1" fill="${INK}"/><circle cx="2" cy="-6.5" r="1" fill="${INK}"/>` +
-				`<circle cx="0" cy="-2.5" r="1.4" fill="none" stroke="${OK}" stroke-width="1.1"/>` +
-				`<path d="M-11 13 C-10 4 10 4 11 13" fill="none" stroke="${INK}" stroke-width="1.5" stroke-linecap="round"/>` +
+				`<g>` +
+				`<animateMotion path="M 96 225 L 664 225" dur="6.8s" repeatCount="indefinite"/>` +
+				`<g class="wt-bob">` +
+				`<ellipse cx="0" cy="0" rx="16" ry="3.5" fill="rgba(56,189,248,0.22)"/>` +
+				`<g transform="translate(${(-w / 2).toFixed(1)},${(-h).toFixed(1)})" shape-rendering="crispEdges" filter="url(#wt-px-glow)">` +
+				renderPixels(JIMMY_GRID, px) +
+				`</g>` +
+				// 8-bit USB drive held out in front of Jimmy
+				`<g transform="translate(15,-22)" shape-rendering="crispEdges">` +
+				renderPixels(USB_GRID, 2.3) +
+				`</g>` +
+				// Pixel sweat drop
+				`<g class="wt-sweat" transform="translate(-25,-42)" shape-rendering="crispEdges">` +
+				`<rect x="2" y="0" width="2.5" height="2.5" fill="${ICE}"/>` +
+				`<rect x="0" y="2.5" width="6.5" height="4" fill="${ICE}"/>` +
+				`<rect x="1.5" y="6.5" width="3.5" height="2" fill="${ICE}"/>` +
+				`</g>` +
+				`<text x="0" y="${(-h - 7).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#fecdd3" font-family="${MONO}">Jimmy</text>` +
+				`</g></g>`
+			);
+		};
+
+		// Chilling Pixel Jimmy with steaming 8-bit Saturday coffee mug (Scene 12)
+		const chillingJimmy = (cx: number, cy: number, d: number) => {
+			const px = 2.7;
+			const w = 16 * px;
+			const h = 20 * px;
+			return (
+				`<g class="wt-pop" style="--d:${d.toFixed(2)}s" transform="translate(${cx},${cy})">` +
+				`<ellipse cx="0" cy="28" rx="22" ry="4.5" fill="rgba(52,211,153,0.22)"/>` +
+				`<g transform="translate(${(-w / 2 - 4).toFixed(1)},${(-h / 2).toFixed(1)})" shape-rendering="crispEdges" filter="url(#wt-px-glow)">` +
+				renderPixels(JIMMY_GRID, px) +
+				`</g>` +
+				// 8-bit coffee mug + animated pixel steam
+				`<g transform="translate(13,2)" shape-rendering="crispEdges">` +
+				renderPixels(MUG_GRID, 2.2) +
+				`<rect class="wt-steam" x="3" y="-5" width="2.2" height="4" fill="${ICE}"/>` +
+				`<rect class="wt-steam" style="animation-delay:0.6s" x="8" y="-6" width="2.2" height="4.5" fill="${ICE}"/>` +
+				`</g>` +
+				`<path class="wt-twinkle" d="M-24-22 Q-23-18 -19-17 Q-23-16 -24-12 Q-25-16 -29-17 Q-25-18 -24-22 Z" fill="${OK}"/>` +
 				`</g>`
 			);
 		};
 
-		const charKatie = (cx: number, cy: number, d: number, r = 20) => {
-			const sc = +(r / 22).toFixed(2);
+		// Matching 8-bit Pixel Art avatars (Katie facing right, Jimmy facing left!)
+		const charJimmy = (cx: number, cy: number, d: number, _r = 20) => {
+			const px = 2.7;
+			const w = 16 * px;
+			const h = 20 * px;
 			return (
-				`<g class="wt-pop" style="--d:${d.toFixed(2)}s" transform="translate(${cx},${cy}) scale(${sc})">` +
-				`<circle r="22" fill="rgba(59,130,246,0.22)" stroke="${ACC}" stroke-width="1.5"/>` +
-				`<circle cx="0" cy="-6" r="5.5" fill="none" stroke="${INK}" stroke-width="1.5"/>` +
-				`<path d="M-8-6 C-9-15 9-15 8-6 C9 0 9 5 7 8 M-8-6 C-9 0 -9 5 -7 8" fill="none" stroke="${ICE}" stroke-width="1.4" stroke-linecap="round"/>` +
-				`<path d="M-2.2-4.2 Q0-2.5 2.2-4.2" fill="none" stroke="${ICE}" stroke-width="1.1" stroke-linecap="round"/>` +
-				`<path d="M-10 13 C-9 5 9 5 10 13" fill="none" stroke="${INK}" stroke-width="1.5" stroke-linecap="round"/>` +
-				`<path class="wt-twinkle" d="M16-18 Q17.2-13.5 22-12.5 Q17.2-11.5 16-7 Q14.8-11.5 10-12.5 Q14.8-13.5 16-18 Z" fill="${ICE}"/>` +
+				`<g class="wt-pop" style="--d:${d.toFixed(2)}s" transform="translate(${cx},${cy})">` +
+				`<ellipse cx="0" cy="28" rx="19" ry="4" fill="rgba(52,211,153,0.22)"/>` +
+				// Flip horizontally so Jimmy faces Katie on the left!
+				`<g transform="scale(-1,1) translate(${(-w / 2).toFixed(1)},${(-h / 2).toFixed(1)})" shape-rendering="crispEdges" filter="url(#wt-px-glow)">` +
+				renderPixels(JIMMY_GRID, px) +
+				`</g>` +
+				`<text class="wt-twinkle" x="19" y="-19" font-size="11" font-weight="700" fill="${OK}" font-family="${MONO}">?!</text>` +
+				`</g>`
+			);
+		};
+
+		const charKatie = (cx: number, cy: number, d: number, _r = 20) => {
+			const px = 2.7;
+			const w = 16 * px;
+			const h = 20 * px;
+			return (
+				`<g class="wt-pop" style="--d:${d.toFixed(2)}s" transform="translate(${cx},${cy})">` +
+				`<ellipse cx="0" cy="28" rx="19" ry="4" fill="rgba(59,130,246,0.26)"/>` +
+				`<g transform="translate(${(-w / 2).toFixed(1)},${(-h / 2).toFixed(1)})" shape-rendering="crispEdges" filter="url(#wt-px-glow)">` +
+				renderPixels(KATIE_GRID, px) +
+				`</g>` +
+				`<path class="wt-twinkle" d="M18-24 Q19.2-19.5 24-18.5 Q19.2-17.5 18-13 Q16.8-17.5 12-18.5 Q16.8-19.5 18-24 Z" fill="${ICE}"/>` +
 				`</g>`
 			);
 		};
