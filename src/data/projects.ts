@@ -72,7 +72,6 @@ export const projects: Project[] = [
 					"PHP-based inventory management system for tracking parts, with handheld QR scanning for stock receiving, Kanban-based production issuance, and inventory adjustments to maintain accurate stock balances.",
 				language: "PHP",
 				tech: "HTML · CSS · Bootstrap · MySQL · XAMPP",
-				url: "/stories/scan-it-stock-it",
 			},
 		],
 	},

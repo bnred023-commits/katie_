@@ -34,30 +34,55 @@ const episodes = factoryProject.episodes ?? [];
 				{
 					episodes.map((ep) => (
 						<li>
-							<a href={resolveUrl(ep.url ?? "/stories")} class="episode-card">
-								<div class="episode-header">
-									<span class="episode-num">✦ {ep.number}</span>
-									<h2 class="episode-title">{ep.title}</h2>
-									<span class="episode-cta">
-										read <span class="episode-arrow" aria-hidden="true">→</span>
-									</span>
-								</div>
-								<p class="episode-desc">{ep.description}</p>
-								{(ep.language || ep.tech) && (
-									<div class="episode-stack">
-										{ep.language && (
-											<p>
-												<span class="stack-label">Language:</span> {ep.language}
-											</p>
-										)}
-										{ep.tech && (
-											<p>
-												<span class="stack-label">Tech:</span> {ep.tech}
-											</p>
-										)}
+							{ep.url ? (
+								<a href={resolveUrl(ep.url)} class="episode-card">
+									<div class="episode-header">
+										<span class="episode-num">✦ {ep.number}</span>
+										<h2 class="episode-title">{ep.title}</h2>
+										<span class="episode-cta">
+											read <span class="episode-arrow" aria-hidden="true">→</span>
+										</span>
 									</div>
-								)}
-							</a>
+									<p class="episode-desc">{ep.description}</p>
+									{(ep.language || ep.tech) && (
+										<div class="episode-stack">
+											{ep.language && (
+												<p>
+													<span class="stack-label">Language:</span> {ep.language}
+												</p>
+											)}
+											{ep.tech && (
+												<p>
+													<span class="stack-label">Tech:</span> {ep.tech}
+												</p>
+											)}
+										</div>
+									)}
+								</a>
+							) : (
+								<div class="episode-card episode-soon" aria-disabled="true">
+									<div class="episode-header">
+										<span class="episode-num episode-num-soon">✧ {ep.number}</span>
+										<h2 class="episode-title">{ep.title}</h2>
+										<span class="episode-soon-badge">soon</span>
+									</div>
+									<p class="episode-desc">{ep.description}</p>
+									{(ep.language || ep.tech) && (
+										<div class="episode-stack">
+											{ep.language && (
+												<p>
+													<span class="stack-label">Language:</span> {ep.language}
+												</p>
+											)}
+											{ep.tech && (
+												<p>
+													<span class="stack-label">Tech:</span> {ep.tech}
+												</p>
+											)}
+										</div>
+									)}
+								</div>
+							)}
 						</li>
 					))
 				}
@@ -203,6 +228,33 @@ const episodes = factoryProject.episodes ?? [];
 		transform: translateX(3px);
 		box-shadow: 0 0 22px rgba(59, 130, 246, 0.18);
 		outline: none;
+	}
+
+	.episode-soon {
+		cursor: default;
+		opacity: 0.72;
+		border-color: rgba(191, 219, 254, 0.25);
+		background: rgba(12, 29, 82, 0.1);
+	}
+
+	.episode-soon:hover {
+		border-color: rgba(191, 219, 254, 0.25);
+		background: rgba(12, 29, 82, 0.1);
+		transform: none;
+		box-shadow: none;
+	}
+
+	.episode-num-soon {
+		color: #94a3b8;
+	}
+
+	.episode-soon-badge {
+		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
+		font-size: 0.72rem;
+		letter-spacing: 0.12em;
+		color: #94a3b8;
+		border: 1px dotted rgba(148, 163, 184, 0.45);
+		padding: 2px 8px;
 	}
 
 	.episode-header {

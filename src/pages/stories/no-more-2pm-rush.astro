@@ -7,7 +7,6 @@ import Layout from "../../layouts/Layout.astro";
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const backUrl = `${base}/stories`;
 const prevUrl = `${base}/stories/goodbye-saturday-routine`;
-const nextUrl = `${base}/stories/scan-it-stock-it`;
 const githubRepoUrl = "https://github.com/bnred023-commits/no-more-2pm-rush";
 ---
 
@@ -132,8 +131,8 @@ Admin · Jimmy (Door &amp; Room Controls)
 				<span class="back-arrow" aria-hidden="true">←</span>
 				<span>1. Goodbye, Saturday Routine</span>
 			</a>
-			<a href={nextUrl} class="next-link">
-				<span>3. Scan It, Stock It</span>
+			<a href={backUrl} class="next-link">
+				<span>all stories</span>
 				<span class="next-arrow" aria-hidden="true">→</span>
 			</a>
 		</footer>
