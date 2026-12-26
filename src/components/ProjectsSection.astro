@@ -112,17 +112,32 @@ const resolveUrl = (url: string) => (url.startsWith("/") ? `${base}${url}` : url
 								</div>
 							)}
 
-							{project.tags && project.tags.length > 0 && (
-								<ul class="project-tags" aria-label="Technologies used">
-									{project.tags.map((tag, index) => (
-										<li class="project-tag">
-											{tag}
-											{index < project.tags!.length - 1 && (
-												<span class="tag-sep" aria-hidden="true">·</span>
-											)}
-										</li>
-									))}
-								</ul>
+							{project.language || project.tech ? (
+								<div class="episode-stack project-stack">
+									{project.language && (
+										<p class="episode-stack-line">
+											<span class="stack-label">Language:</span> {project.language}
+										</p>
+									)}
+									{project.tech && (
+										<p class="episode-stack-line">
+											<span class="stack-label">Tech:</span> {project.tech}
+										</p>
+									)}
+								</div>
+							) : (
+								project.tags && project.tags.length > 0 && (
+									<ul class="project-tags" aria-label="Technologies used">
+										{project.tags.map((tag, index) => (
+											<li class="project-tag">
+												{tag}
+												{index < project.tags!.length - 1 && (
+													<span class="tag-sep" aria-hidden="true">·</span>
+												)}
+											</li>
+										))}
+									</ul>
+								)
 							)}
 						</div>
 					</li>
@@ -484,6 +499,10 @@ const resolveUrl = (url: string) => (url.startsWith("/") ? `${base}${url}` : url
 	.stack-label {
 		color: #93c5fd;
 		font-weight: 600;
+	}
+
+	.project-stack {
+		margin-top: 14px;
 	}
 
 	.project-tags {

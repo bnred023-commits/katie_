@@ -30,6 +30,10 @@ export interface Project {
 	episodes?: ProjectEpisode[];
 	/** ลิงก์หน้ารวมโปรเจกต์ (ไม่ใส่ก็ได้) */
 	url?: string;
+	/** ภาษาที่ใช้ เช่น "C#, TypeScript" (ไม่ใส่ก็ได้) */
+	language?: string;
+	/** เทคโนโลยีที่ใช้ (ไม่ใส่ก็ได้) */
+	tech?: string;
 	/** เครื่องมือ / เทคโนโลยีที่ใช้ (ไม่ใส่ก็ได้) */
 	tags?: string[];
 }
@@ -91,5 +95,14 @@ export const projects: Project[] = [
 			"Full-stack pet adoption and shelter management platform supporting 5 user roles (Adopter, Shelter, Foster, Rehoming, Admin) with Email OTP verification, multi-stage Docker deployment, and a read-only portfolio demo mode.",
 		note: "✧ work in progress · Phase 1 MVP",
 		tags: ["C#", ".NET 10 Web API", "React 19", "TypeScript", "PostgreSQL", "Docker"],
+	},
+	{
+		number: "04",
+		title: "No More PDFs in SQL: CDN Vault",
+		url: "/projects/media-cdn",
+		summary:
+			"Integrated an existing internal edge CDN so the database keeps tiny pointers instead of heavy files. Includes default-private access, XSS block-lists, HTTP streaming proxy, short-lived HMAC-SHA256 signed URLs, audit logs, and a read-only storage-check CLI.",
+		language: "C#, TypeScript",
+		tech: ".NET 10, React, SQL Server, HMAC-SHA256, Docker",
 	},
 ];
