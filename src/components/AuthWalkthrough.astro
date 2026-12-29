@@ -1,0 +1,836 @@
+---
+// Interactive 6-scene Midnight Star walkthrough for Project 05: ADFS to JWT
+// Mature, clean technical layout with calm static Pixel Jimmy & Pixel Katie anchors
+---
+
+<section
+	id="walkthrough"
+	class="wt-section"
+	aria-labelledby="wt-heading"
+	data-auth-walkthrough
+>
+	<div class="wt-top">
+		<h2 id="wt-heading" class="wt-heading">
+			<span aria-hidden="true">✦</span> VISUAL STORY
+		</h2>
+		<span class="wt-scope-tag">
+			✦ ADFS · Bridge · Unwrap · Verify · Map · Log · 6 Scenes
+		</span>
+	</div>
+
+	<div class="wt-stage" data-wt-stage>
+		<div class="wt-art" data-wt-art></div>
+
+		<div class="wt-bar" aria-hidden="true">
+			<i data-wt-prog></i>
+		</div>
+
+		<div class="wt-actions">
+			<button type="button" class="wt-btn wt-btn--primary" data-wt-play>
+				<span aria-hidden="true">✦</span> Play
+			</button>
+			<button
+				type="button"
+				class="wt-btn"
+				data-wt-prev
+				aria-label="Previous scene"
+			>
+				← Back
+			</button>
+			<button
+				type="button"
+				class="wt-btn"
+				data-wt-next
+				aria-label="Next scene"
+			>
+				Next →
+			</button>
+		</div>
+
+		<div class="wt-strip" data-wt-kt></div>
+
+		<div class="wt-cap" aria-live="polite">
+			<b data-wt-title></b>
+			<p class="wt-en" data-wt-en></p>
+			<p class="wt-th" data-wt-th></p>
+		</div>
+	</div>
+
+	<div class="wt-controls">
+		<div
+			class="wt-dots"
+			data-wt-dots
+			aria-label="Select scene 1 to 6"
+		></div>
+	</div>
+</section>
+
+<script>
+	const root = document.querySelector<HTMLElement>("[data-auth-walkthrough]");
+	if (root) {
+		const artEl = root.querySelector<HTMLElement>("[data-wt-art]")!;
+		const ktEl = root.querySelector<HTMLElement>("[data-wt-kt]")!;
+		const progEl = root.querySelector<HTMLElement>("[data-wt-prog]")!;
+		const titleEl = root.querySelector<HTMLElement>("[data-wt-title]")!;
+		const enEl = root.querySelector<HTMLElement>("[data-wt-en]")!;
+		const thEl = root.querySelector<HTMLElement>("[data-wt-th]")!;
+		const playBtn =
+			root.querySelector<HTMLButtonElement>("[data-wt-play]")!;
+		const prevBtn =
+			root.querySelector<HTMLButtonElement>("[data-wt-prev]")!;
+		const nextBtn =
+			root.querySelector<HTMLButtonElement>("[data-wt-next]")!;
+		const dotsEl = root.querySelector<HTMLElement>("[data-wt-dots]")!;
+
+		const MONO =
+			"ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace";
+		const SANS =
+			"'IBM Plex Sans Thai', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
+
+		const CARD_BG = "rgba(10, 22, 60, 0.72)";
+		const CARD_DARK = "#061030";
+		const LINE = "rgba(148, 163, 184, 0.34)";
+		const INK = "#f1f5f9";
+		const SUB = "#cbd5e1";
+		const MUTED = "#94a3b8";
+		const ICE = "#93c5fd";
+		const OK = "#34d399";
+		const WARN = "#fbbf24";
+		const ERR = "#fb7185";
+
+		// Subtle static Pixel Jimmy & Pixel Katie (same grids as CdnWalkthrough.astro, zero bounce/sweat)
+		const PX_PALETTE: Record<string, string> = {
+			K: "#0b1120",
+			S: "#ffb9a3",
+			W: "#f8fafc",
+			B: "#38bdf8",
+			N: "#3b82f6",
+			L: "#60a5fa",
+			H: "#1e1b4b",
+			D: "#1e3a8a",
+			P: "#f472b6",
+		};
+
+		const renderPixels = (rows: string[], px: number) => {
+			let out = "";
+			for (let r = 0; r < rows.length; r++) {
+				const row = rows[r];
+				let c = 0;
+				while (c < row.length) {
+					const ch = row[c];
+					if (ch === ".") {
+						c++;
+						continue;
+					}
+					let span = 1;
+					while (c + span < row.length && row[c + span] === ch)
+						span++;
+					const fill = PX_PALETTE[ch];
+					if (fill) {
+						out += `<rect x="${+(c * px).toFixed(2)}" y="${+(r * px).toFixed(2)}" width="${+(span * px + 0.1).toFixed(2)}" height="${+(px + 0.1).toFixed(2)}" fill="${fill}"/>`;
+					}
+					c += span;
+				}
+			}
+			return out;
+		};
+
+		const JIMMY_GRID = [
+			"..KKKKKKKKKK....",
+			".KKKKKKKKKKKK...",
+			".KKKKKKKKKKKK...",
+			".KKKKKKKKKKKK...",
+			".KKKKKKKKKKKKKKK",
+			".KSKSSSSSSSSK...",
+			".KKSKSSSKSSKK...",
+			".KSKSSSSKSSKK...",
+			".KSKSSSSSSKKK...",
+			"..KKKKSSKSSK....",
+			"..KWWKKKKKKK....",
+			".KWWWKKKKKKKW...",
+			".KWWKKWWWKKKW...",
+			".KWWKKKKKKKKW...",
+			".KSSKKKKKKKKS...",
+			"..KBBBBBBBBK....",
+			"..KBBBBBBKBK....",
+			".KBBBBBKBBBK....",
+			".KKKKKKKKKKK....",
+			".KKKKKKKKKKK....",
+		];
+
+		const KATIE_GRID = [
+			"...KKKKKKKK.....",
+			"..KHHLLHHHHK....",
+			".KHHHHHHHHHHK...",
+			".KHHHHHHHHHHK...",
+			".KHHHKSSSSSSK...",
+			".KHHKSSKSSKSK...",
+			".KHHKSSKSSKSK...",
+			".KHHKSPSSSSSK...",
+			".KHHKKSSSSSK....",
+			".KHHKKKWWWKK....",
+			".KHHKKNNNNNK....",
+			".KHHKLLNNNNNK...",
+			".KHHKLLNNNNNK...",
+			"..KKKLLNNNNLK...",
+			"...KKSSNNNNSK...",
+			"....KDDDDDDK....",
+			"....KDDDDKDK....",
+			"...KDDDDKDDK....",
+			"...KWWWKWWWK....",
+			"...KKKKKKKKK....",
+		];
+
+		const actor = (
+			who: "jimmy" | "katie",
+			cx: number,
+			cy: number,
+			role: string,
+			badge?: "question" | "spark" | "check",
+			flip = false,
+		) => {
+			const px = 2.9;
+			const grid = who === "jimmy" ? JIMMY_GRID : KATIE_GRID;
+			const w = 16 * px;
+			const h = 20 * px;
+			const label = who === "jimmy" ? "JIMMY" : "KATIE";
+			const color = who === "jimmy" ? OK : ICE;
+			const shadowFill =
+				who === "jimmy"
+					? "rgba(52,211,153,0.22)"
+					: "rgba(59,130,246,0.28)";
+			const badgeSvg =
+				badge === "question"
+					? `<g class="jw-badge"><text x="34" y="-32" text-anchor="middle" font-size="17" font-weight="700" fill="${WARN}" font-family="${MONO}">?</text></g>`
+					: badge === "spark"
+						? `<g class="jw-badge"><text x="34" y="-32" text-anchor="middle" font-size="16" font-weight="700" fill="${ICE}" font-family="${MONO}">✦</text></g>`
+						: badge === "check"
+							? `<g class="jw-badge"><text x="34" y="-32" text-anchor="middle" font-size="17" font-weight="700" fill="${OK}" font-family="${MONO}">✓</text></g>`
+							: "";
+			const spriteTransform = flip
+				? `scale(-1,1) translate(${(-w / 2).toFixed(1)},${(-h / 2 - 12).toFixed(1)})`
+				: `translate(${(-w / 2).toFixed(1)},${(-h / 2 - 12).toFixed(1)})`;
+			return (
+				`<g transform="translate(${cx},${cy})">` +
+				`<g class="jw-enter">` +
+				`<ellipse cx="0" cy="22" rx="22" ry="4.5" fill="${shadowFill}"/>` +
+				`<g transform="${spriteTransform}" shape-rendering="crispEdges" filter="url(#jw-px-glow)">` +
+				renderPixels(grid, px) +
+				`</g>` +
+				badgeSvg +
+				`<text x="0" y="42" text-anchor="middle" font-size="10.5" font-weight="700" fill="${color}" font-family="${MONO}" letter-spacing="1">${label}</text>` +
+				`<text x="0" y="58" text-anchor="middle" font-size="9.5" fill="${MUTED}" font-family="${SANS}">${role}</text>` +
+				`</g>` +
+				`</g>`
+			);
+		};
+
+		const W = (s: string) =>
+			`<svg viewBox="0 0 800 320" role="img" aria-label="ADFS to JWT step illustration" xmlns="http://www.w3.org/2000/svg">` +
+			`<defs>` +
+			`<marker id="jw-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 Z" fill="${ICE}"/></marker>` +
+			`<marker id="jw-ar-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 Z" fill="${OK}"/></marker>` +
+			`<marker id="jw-ar-warn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 Z" fill="${WARN}"/></marker>` +
+			`<pattern id="jw-grid" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="0.65" fill="rgba(191,219,254,0.12)"/></pattern>` +
+			`<filter id="jw-px-glow" x="-25%" y="-25%" width="150%" height="150%">` +
+			`<feDropShadow dx="0" dy="0" stdDeviation="1.4" flood-color="#93c5fd" flood-opacity="0.58"/>` +
+			`</filter>` +
+			`</defs>` +
+			`<rect width="800" height="320" fill="url(#jw-grid)"/>` +
+			`${s}</svg>`;
+
+		const panel = (
+			x: number,
+			y: number,
+			w: number,
+			h: number,
+			kicker: string,
+			kColor: string,
+			title: string,
+			sub: string,
+			stroke = LINE,
+		) =>
+			`<g class="jw-enter">` +
+			`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${CARD_BG}" stroke="${stroke}" stroke-width="1"/>` +
+			`<text x="${x + 16}" y="${y + 24}" font-size="9.5" font-weight="700" fill="${kColor}" font-family="${MONO}" letter-spacing="1.2">${kicker}</text>` +
+			`<line x1="${x + 16}" y1="${y + 34}" x2="${x + w - 16}" y2="${y + 34}" stroke="rgba(148,163,184,0.2)"/>` +
+			`<text x="${x + 16}" y="${y + 60}" font-size="13.5" font-weight="600" fill="${INK}" font-family="${MONO}">${title}</text>` +
+			`<text x="${x + 16}" y="${y + 82}" font-size="11" fill="${SUB}" font-family="${SANS}">${sub}</text>` +
+			`</g>`;
+
+		const pill = (
+			x: number,
+			y: number,
+			w: number,
+			text: string,
+			color: string,
+			bg: string,
+		) =>
+			`<g class="jw-enter">` +
+			`<rect x="${x}" y="${y}" width="${w}" height="24" rx="12" fill="${bg}" stroke="${color}" stroke-width="0.9"/>` +
+			`<text x="${x + w / 2}" y="${y + 15.5}" text-anchor="middle" font-size="10" font-weight="600" fill="${color}" font-family="${MONO}">${text}</text>` +
+			`</g>`;
+
+		const scenes = [
+			{
+				chip: "01 · OLD KEY",
+				strip: "LEGACY ADFS LOGIN IS RETIRING",
+				title: "01 · The Old Key Is Retiring",
+				en: "Jimmy's WebForms app (built in 2013) still works well, but it redirects users to an old ADFS login page that is being replaced by a new central JWT service.",
+				th: "เว็บ WebForms เก่าของ Jimmy (สร้างตั้งแต่ปี 2013) ยังใช้งานได้ดีตามปกติ แต่ยังส่งคนไปล็อกอินที่หน้า ADFS เดิม ซึ่งกำลังจะถูกเปลี่ยนเป็นระบบ JWT กลางแบบใหม่",
+				svg: () =>
+					W(
+						actor("jimmy", 96, 152, "App owner", "question") +
+							`<line class="jw-flow" x1="160" y1="152" x2="210" y2="152" stroke="${OK}" stroke-width="1.5" marker-end="url(#jw-ar-ok)"/>` +
+							panel(
+								220,
+								96,
+								222,
+								112,
+								"2013 · STILL WORKS",
+								OK,
+								"WebForms App",
+								"Keep this app, don't rebuild",
+								OK,
+							) +
+							`<line x1="448" y1="130" x2="516" y2="96" stroke="${ERR}" stroke-width="1.5" stroke-dasharray="4 4"/>` +
+							`<text x="484" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="${ERR}" font-family="${MONO}">✕</text>` +
+							panel(
+								524,
+								42,
+								236,
+								96,
+								"DEPRECATED",
+								ERR,
+								"ADFS SSO",
+								"Legacy redirect · sunsetting",
+								ERR,
+							) +
+							`<line class="jw-flow" x1="448" y1="176" x2="516" y2="208" stroke="${WARN}" stroke-width="1.5" marker-end="url(#jw-ar-warn)"/>` +
+							`<text x="484" y="206" text-anchor="middle" font-size="12" font-weight="700" fill="${WARN}" font-family="${MONO}">?</text>` +
+							panel(
+								524,
+								158,
+								236,
+								96,
+								"NEW STANDARD",
+								ICE,
+								"Central JWT Auth",
+								"No token parser yet",
+								ICE,
+							) +
+							pill(
+								200,
+								274,
+								400,
+								"PROBLEM: ADFS IS RETIRING · APP CAN'T READ JWT",
+								WARN,
+								"rgba(251,191,36,0.1)",
+							),
+					),
+			},
+			{
+				chip: "02 · BRIDGE",
+				strip: "NO FULL REWRITE NEEDED",
+				title: "02 · Katie Builds a Front-Door Bridge",
+				en: "The old app doesn't understand JWT yet. Instead of rewriting every page, Katie places one small bridge at the entrance to translate new passes into the old Session.",
+				th: "บ้านเก่าของ Jimmy ยังอ่านบัตร JWT ไม่ได้ แต่แทนที่จะรื้อเขียนเว็บใหม่ทั้งหมด Katie สร้างแค่ตัวแปลงบัตรเล็กๆ มาวางไว้หน้าประตู เพื่อเชื่อมเข้ากับระบบ Session เดิม",
+				svg: () =>
+					W(
+						actor("katie", 88, 152, "Builds adapter", "spark") +
+							panel(
+								168,
+								96,
+								178,
+								112,
+								"NEW LOGIN",
+								ICE,
+								"JWT Token",
+								"POST ?action=authen",
+							) +
+							`<line class="jw-flow" x1="352" y1="152" x2="386" y2="152" stroke="${ICE}" stroke-width="1.5" marker-end="url(#jw-ar)"/>` +
+							panel(
+								394,
+								96,
+								174,
+								112,
+								"TRANSLATOR",
+								OK,
+								"JWT Bridge",
+								"Unwrap · Check · Convert",
+								OK,
+							) +
+							`<line class="jw-flow" x1="574" y1="152" x2="606" y2="152" stroke="${OK}" stroke-width="1.5" marker-end="url(#jw-ar-ok)"/>` +
+							panel(
+								614,
+								96,
+								158,
+								112,
+								"OLD APP (2013)",
+								SUB,
+								"Session",
+								"No pages changed",
+							) +
+							pill(
+								220,
+								248,
+								360,
+								"TRANSLATE AT THE DOOR · NO REWRITE NEEDED",
+								OK,
+								"rgba(52,211,153,0.1)",
+							),
+					),
+			},
+			{
+				chip: "03 · UNWRAP",
+				strip: "POST /authen · BASE64 TO JWT",
+				title: "03 · Decoding the Token Payload",
+				en: "The central Auth service posts a Base64-encoded JSON payload (sometimes double-encoded, stripping stray &correlationId= params). Katie decodes it, extracts the JWT, and checks Split('.') == 3 to confirm all 3 parts (header, payload, signature) are present.",
+				th: "ระบบ Auth กลางส่ง token มาในรูป Base64 ที่หุ้ม JSON ไว้ (รองรับการ encode ซ้อน 2 ชั้น และตัด &correlationId= ที่ติดมา) Katie จึง decode ออกมา ดึง JWT และเช็ก Split('.') == 3 เพื่อยืนยันว่าตัดด้วยจุด . แล้วได้ครบ 3 ส่วน (header · payload · signature)",
+				svg: () =>
+					W(
+						actor("katie", 82, 138, "Unwraps token", "spark") +
+							panel(
+								162,
+								72,
+								184,
+								112,
+								"STEP 1",
+								SUB,
+								"POST token",
+								"Decode Base64",
+							) +
+							`<line class="jw-flow" x1="352" y1="128" x2="386" y2="128" stroke="${ICE}" stroke-width="1.5" marker-end="url(#jw-ar)"/>` +
+							panel(
+								394,
+								72,
+								180,
+								112,
+								"STEP 2",
+								ICE,
+								"JSON Payload",
+								'{ "STAFF": "eyJ..." }',
+							) +
+							`<line class="jw-flow" x1="580" y1="128" x2="612" y2="128" stroke="${OK}" stroke-width="1.5" marker-end="url(#jw-ar-ok)"/>` +
+							panel(
+								620,
+								72,
+								150,
+								112,
+								"STEP 3",
+								OK,
+								"3-Part JWT",
+								"Split('.') == 3",
+								OK,
+							) +
+							`<line class="jw-flow" x1="695" y1="186" x2="695" y2="218" stroke="${OK}" stroke-width="1.5" marker-end="url(#jw-ar-ok)"/>` +
+							`<g class="jw-enter">` +
+							`<text x="162" y="250" font-size="9.5" font-weight="700" fill="${MUTED}" font-family="${MONO}" letter-spacing="1.2">INSIDE JWT:</text>` +
+							`<rect x="248" y="226" width="154" height="44" rx="4" fill="rgba(147,197,253,0.1)" stroke="${ICE}" stroke-width="0.9"/>` +
+							`<text x="325" y="245" text-anchor="middle" font-size="11.5" font-weight="700" fill="${ICE}" font-family="${MONO}">header</text>` +
+							`<text x="325" y="261" text-anchor="middle" font-size="9.5" fill="${SUB}" font-family="${SANS}">type &amp; alg</text>` +
+							`<text x="411" y="252" text-anchor="middle" font-size="14" font-weight="700" fill="${MUTED}" font-family="${MONO}">.</text>` +
+							`<rect x="420" y="226" width="166" height="44" rx="4" fill="rgba(52,211,153,0.1)" stroke="${OK}" stroke-width="0.9"/>` +
+							`<text x="503" y="245" text-anchor="middle" font-size="11.5" font-weight="700" fill="${OK}" font-family="${MONO}">payload</text>` +
+							`<text x="503" y="261" text-anchor="middle" font-size="9.5" fill="${SUB}" font-family="${SANS}">user &amp; expiry</text>` +
+							`<text x="595" y="252" text-anchor="middle" font-size="14" font-weight="700" fill="${MUTED}" font-family="${MONO}">.</text>` +
+							`<rect x="604" y="226" width="166" height="44" rx="4" fill="rgba(251,191,36,0.1)" stroke="${WARN}" stroke-width="0.9"/>` +
+							`<text x="687" y="245" text-anchor="middle" font-size="11.5" font-weight="700" fill="${WARN}" font-family="${MONO}">signature</text>` +
+							`<text x="687" y="261" text-anchor="middle" font-size="9.5" fill="${SUB}" font-family="${SANS}">Auth Team seal</text>` +
+							`</g>`,
+					),
+			},
+			{
+				chip: "04 · VERIFY",
+				strip: "AUTH TEAM ISSUES · OUR APP DOUBLE-CHECKS",
+				title: "04 · Two Teams, Three Checks Before Entry",
+				en: "Katie's app sends the decoded JWT + SystemKey to the central Auth API (GET /v1/access over TLS 1.2/1.3) to verify the signature and receive tokenAccess. It then validates 3 payload claims (Type, SystemKey, Exp) and rejects with 401 on any failure.",
+				th: "แอปของ Katie ส่ง JWT + SystemKey ไปให้ Auth API กลาง (GET /v1/access ผ่าน TLS 1.2/1.3) ตรวจลายเซ็นและออก tokenAccess จากนั้นตรวจ payload claims อีก 3 ข้อ (Type, SystemKey, Exp) และ reject ด้วย 401 หากไม่ผ่าน",
+				svg: () =>
+					W(
+						`<g class="jw-enter">` +
+							`<rect x="34" y="46" width="76" height="18" rx="9" fill="rgba(147,197,253,0.14)" stroke="${ICE}" stroke-width="0.8"/>` +
+							`<text x="72" y="58.5" text-anchor="middle" font-size="8.5" font-weight="700" fill="${ICE}" font-family="${MONO}" letter-spacing="0.9">EXTERNAL</text>` +
+							`<rect x="34" y="72" width="214" height="160" rx="4" fill="rgba(15, 34, 84, 0.48)" stroke="${ICE}" stroke-width="1.1" stroke-dasharray="4 3"/>` +
+							`<g transform="translate(50,85)" fill="none" stroke="${ICE}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">` +
+							`<circle cx="4.5" cy="7.5" r="3"/>` +
+							`<path d="M7.5 7.5 H14 M11.5 7.5 V10 M13.5 7.5 V9.5"/>` +
+							`</g>` +
+							`<text x="70" y="96" font-size="9.5" font-weight="700" fill="${ICE}" font-family="${MONO}" letter-spacing="1.2">AUTH TEAM</text>` +
+							`<line x1="50" y1="106" x2="232" y2="106" stroke="rgba(147,197,253,0.22)"/>` +
+							`<text x="50" y="132" font-size="13.5" font-weight="600" fill="${INK}" font-family="${MONO}">Central Auth API</text>` +
+							`<text x="50" y="154" font-size="11" fill="${SUB}" font-family="${SANS}">Login &amp; token verification</text>` +
+							`<rect x="50" y="176" width="182" height="36" rx="3" fill="${CARD_DARK}" stroke="rgba(147,197,253,0.32)"/>` +
+							`<text x="141" y="198" text-anchor="middle" font-size="10.5" fill="${ICE}" font-family="${MONO}">verifies via /v1/access</text>` +
+							`</g>` +
+							`<line x1="279" y1="54" x2="279" y2="136" stroke="rgba(148,163,184,0.32)" stroke-width="1" stroke-dasharray="3 3"/>` +
+							`<line x1="279" y1="168" x2="279" y2="252" stroke="rgba(148,163,184,0.32)" stroke-width="1" stroke-dasharray="3 3"/>` +
+							`<text x="279" y="45" text-anchor="middle" font-size="8" font-weight="700" fill="${MUTED}" font-family="${MONO}" letter-spacing="0.8">TEAM BOUNDARY</text>` +
+							`<line class="jw-flow" x1="252" y1="152" x2="304" y2="152" stroke="${OK}" stroke-width="1.5" marker-end="url(#jw-ar-ok)"/>` +
+							`<g class="jw-enter">` +
+							`<rect x="310" y="54" width="318" height="198" rx="4" fill="${CARD_BG}" stroke="${OK}" stroke-width="1"/>` +
+							`<text x="330" y="82" font-size="9.5" font-weight="700" fill="${OK}" font-family="${MONO}" letter-spacing="1.2">KATIE'S APP · 3 CHECKS (tokenAccess)</text>` +
+							`<line x1="330" y1="92" x2="608" y2="92" stroke="rgba(148,163,184,0.2)"/>` +
+							`<text x="330" y="122" font-size="12" font-weight="600" fill="${INK}" font-family="${MONO}">1. Type == "access"</text>` +
+							`<text x="330" y="139" font-size="10.5" fill="${MUTED}" font-family="${SANS}">Access token only</text>` +
+							`<text x="330" y="168" font-size="12" font-weight="600" fill="${INK}" font-family="${MONO}">2. SystemKey matches</text>` +
+							`<text x="330" y="185" font-size="10.5" fill="${MUTED}" font-family="${SANS}">Match this app's key</text>` +
+							`<text x="330" y="214" font-size="12" font-weight="600" fill="${INK}" font-family="${MONO}">3. Exp not expired</text>` +
+							`<text x="330" y="231" font-size="10.5" fill="${MUTED}" font-family="${SANS}">Allow 5m clock skew</text>` +
+							`<text x="608" y="231" text-anchor="end" font-size="9.5" font-weight="600" fill="${ERR}" font-family="${MONO}">fail → 401</text>` +
+							`</g>` +
+							actor(
+								"katie",
+								706,
+								152,
+								"Double-checks",
+								"spark",
+								true,
+							) +
+							pill(
+								220,
+								272,
+								360,
+								"CLEAR SPLIT: AUTH TEAM vs APP VERIFICATION",
+								OK,
+								"rgba(52,211,153,0.1)",
+							),
+					),
+			},
+			{
+				chip: "05 · MAP NAME",
+				strip: "COMPATIBLE WITH OLD & NEW CLAIMS",
+				title: "05 · Normalizing Username Claims",
+				en: "Legacy ADFS claims and new JWT claims name the username field differently. Katie maps both formats into one Username and strips @domain if present (e.g. somchai@example.com → somchai).",
+				th: "claim ของ ADFS เดิมกับ JWT ใหม่เรียกชื่อช่อง username ไม่เหมือนกัน Katie จึงทำ fallback รองรับทั้งสองรูปแบบ และตัด @domain ออกให้เหลือชื่อเดียว (เช่น somchai@example.com → somchai)",
+				svg: () =>
+					W(
+						actor("jimmy", 96, 152, "Expects Username") +
+							panel(
+								190,
+								52,
+								250,
+								96,
+								"NEW JWT CLAIMS",
+								ICE,
+								"preferred_username",
+								"username · StaffId · sub",
+							) +
+							panel(
+								190,
+								162,
+								250,
+								96,
+								"LEGACY ADFS CLAIM",
+								WARN,
+								"ws/2005/.../name",
+								"Legacy URI claim format",
+							) +
+							`<line class="jw-flow" x1="446" y1="100" x2="508" y2="146" stroke="${ICE}" stroke-width="1.5" marker-end="url(#jw-ar)"/>` +
+							`<line class="jw-flow" x1="446" y1="210" x2="508" y2="162" stroke="${WARN}" stroke-width="1.5" marker-end="url(#jw-ar-warn)"/>` +
+							panel(
+								516,
+								100,
+								248,
+								108,
+								"NORMALIZED OUTPUT",
+								OK,
+								"ExtractUsername()",
+								"Strips @domain if present",
+								OK,
+							) +
+							pill(
+								250,
+								274,
+								300,
+								"BOTH FORMATS → ONE USERNAME",
+								ICE,
+								"rgba(147,197,253,0.1)",
+							),
+					),
+			},
+			{
+				chip: "06 · OPEN + LOG",
+				strip: "SESSION READY & AUDIT TRAIL SAVED",
+				title: "06 · Open the Door & Log Every Entry",
+				en: "Once all checks pass, Katie stores the verified user in the existing Session so every legacy page works unchanged. Every pass and rejection is recorded with a correlation ID.",
+				th: "เมื่อผ่านครบทุกข้อ ก็บันทึกลง Session เดิมให้หน้าเว็บทำงานต่อได้ทันที พร้อมจด Audit Log ทุกครั้งว่าใครเข้าสู่ระบบสำเร็จ (200) หรือถูกปฏิเสธ (401)",
+				svg: () =>
+					W(
+						actor("jimmy", 96, 152, "Same old UI", "check") +
+							`<line class="jw-flow" x1="160" y1="152" x2="202" y2="152" stroke="${OK}" stroke-width="1.5" marker-end="url(#jw-ar-ok)"/>` +
+							panel(
+								210,
+								96,
+								200,
+								112,
+								"SESSION READY",
+								OK,
+								'authen = "true"',
+								"username + systemKey saved",
+								OK,
+							) +
+							`<line class="jw-flow" x1="416" y1="152" x2="452" y2="152" stroke="${ICE}" stroke-width="1.5" marker-end="url(#jw-ar)"/>` +
+							panel(
+								460,
+								96,
+								178,
+								112,
+								"AUDIT LOG",
+								ICE,
+								"EventLogService",
+								"correlationId · 200 / 401",
+							) +
+							actor(
+								"katie",
+								704,
+								152,
+								"Verified &amp; logged",
+								"check",
+								true,
+							) +
+							pill(
+								210,
+								248,
+								380,
+								"RESULT: MODERN SSO · ZERO REWRITE · TRACEABLE",
+								OK,
+								"rgba(52,211,153,0.1)",
+							),
+					),
+			},
+		];
+
+		let idx = 0;
+		let timer: number | undefined;
+
+		scenes.forEach((s, i) => {
+			const b = document.createElement("button");
+			b.type = "button";
+			b.className = "wt-dot";
+			b.textContent = s.chip;
+			b.addEventListener("click", () => {
+				stop();
+				render(i);
+			});
+			dotsEl.appendChild(b);
+		});
+
+		const render = (n: number) => {
+			idx = (n + scenes.length) % scenes.length;
+			const s = scenes[idx];
+			artEl.innerHTML = s.svg();
+			ktEl.textContent = s.strip;
+			titleEl.textContent = s.title;
+			enEl.textContent = s.en;
+			thEl.textContent = s.th;
+			progEl.style.width = `${((idx + 1) / scenes.length) * 100}%`;
+			Array.from(dotsEl.children).forEach((el, i) => {
+				el.classList.toggle("is-active", i === idx);
+			});
+		};
+
+		const stop = () => {
+			if (timer !== undefined) {
+				window.clearInterval(timer);
+				timer = undefined;
+			}
+			playBtn.innerHTML = '<span aria-hidden="true">✦</span> Play';
+		};
+
+		playBtn.addEventListener("click", () => {
+			if (timer !== undefined) {
+				stop();
+			} else {
+				playBtn.innerHTML = '<span aria-hidden="true">❚❚</span> Pause';
+				timer = window.setInterval(() => render(idx + 1), 4200);
+			}
+		});
+		prevBtn.addEventListener("click", () => {
+			stop();
+			render(idx - 1);
+		});
+		nextBtn.addEventListener("click", () => {
+			stop();
+			render(idx + 1);
+		});
+
+		render(0);
+	}
+</script>
+
+<style>
+	.wt-section {
+		width: 100%;
+		display: flex;
+		flex-direction: column;
+		gap: 14px;
+	}
+	.wt-top {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		flex-wrap: wrap;
+	}
+	.wt-heading {
+		margin: 0;
+		font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+		font-size: 0.78rem;
+		font-weight: 700;
+		letter-spacing: 0.16em;
+		color: #93c5fd;
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+	}
+	.wt-scope-tag {
+		font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+		font-size: 0.68rem;
+		letter-spacing: 0.1em;
+		color: #6ee7b7;
+	}
+	.wt-stage {
+		background: rgba(1, 7, 28, 0.48);
+		border: 1px solid rgba(191, 219, 254, 0.16);
+		padding: 18px 20px 20px;
+		display: flex;
+		flex-direction: column;
+		gap: 14px;
+	}
+	.wt-art {
+		width: 100%;
+		min-height: 180px;
+	}
+	.wt-art :global(svg) {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+	.wt-bar {
+		width: 100%;
+		height: 2px;
+		background: rgba(191, 219, 254, 0.12);
+		overflow: hidden;
+	}
+	.wt-bar i {
+		display: block;
+		height: 100%;
+		width: 16.6%;
+		background: linear-gradient(90deg, #60a5fa, #34d399);
+		transition: width 260ms ease;
+	}
+	.wt-actions {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		flex-wrap: wrap;
+	}
+	.wt-btn {
+		appearance: none;
+		background: rgba(15, 44, 89, 0.3);
+		border: 1px solid rgba(191, 219, 254, 0.22);
+		color: #dbeafe;
+		padding: 6px 12px;
+		font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+		font-size: 0.72rem;
+		letter-spacing: 0.06em;
+		cursor: pointer;
+	}
+	.wt-btn--primary {
+		background: rgba(37, 99, 235, 0.32);
+		border-color: rgba(147, 197, 253, 0.55);
+		color: #f8fafc;
+	}
+	.wt-btn:hover {
+		border-color: #93c5fd;
+	}
+	.wt-strip {
+		font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+		font-size: 0.68rem;
+		letter-spacing: 0.14em;
+		color: #60a5fa;
+	}
+	.wt-cap b {
+		display: block;
+		font-size: 0.96rem;
+		color: #f8fafc;
+		margin-bottom: 6px;
+	}
+	.wt-en {
+		margin: 0 0 6px;
+		font-size: 0.88rem;
+		line-height: 1.65;
+		color: #dbeafe;
+	}
+	.wt-th {
+		margin: 0;
+		font-size: 0.84rem;
+		line-height: 1.65;
+		color: #94a3b8;
+	}
+	.wt-dots {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+	.wt-controls :global(.wt-dot) {
+		appearance: none;
+		background: rgba(1, 7, 28, 0.35);
+		border: 1px solid rgba(191, 219, 254, 0.18);
+		color: #94a3b8;
+		padding: 5px 10px;
+		font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+		font-size: 0.66rem;
+		letter-spacing: 0.08em;
+		cursor: pointer;
+	}
+	.wt-controls :global(.wt-dot.is-active) {
+		background: rgba(37, 99, 235, 0.28);
+		border-color: #60a5fa;
+		color: #f8fafc;
+	}
+	.wt-art :global(.jw-enter) {
+		animation: jwEnter 360ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+	}
+	.wt-art :global(.jw-flow) {
+		stroke-dasharray: 5 5;
+		animation: jwFlow 1.4s linear infinite;
+	}
+	.wt-art :global(.jw-badge) {
+		animation: jwFloat 2.2s ease-in-out infinite;
+	}
+	@keyframes jwEnter {
+		from {
+			opacity: 0;
+			transform: translateY(4px);
+		}
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+	@keyframes jwFlow {
+		to {
+			stroke-dashoffset: -20;
+		}
+	}
+	@keyframes jwFloat {
+		0%,
+		100% {
+			transform: translateY(0);
+			opacity: 0.85;
+		}
+		50% {
+			transform: translateY(-4px);
+			opacity: 1;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.wt-art :global(.jw-enter),
+		.wt-art :global(.jw-flow),
+		.wt-art :global(.jw-badge) {
+			animation: none;
+		}
+	}
+</style>

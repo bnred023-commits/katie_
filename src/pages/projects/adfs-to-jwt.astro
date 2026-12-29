@@ -1,0 +1,485 @@
+---
+import AuthWalkthrough from "../../components/AuthWalkthrough.astro";
+import DottedDivider from "../../components/DottedDivider.astro";
+import ParallaxStars from "../../components/ParallaxStars.astro";
+import Layout from "../../layouts/Layout.astro";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const backUrl = `${base}/#projects-stage`;
+const cdnUrl = `${base}/projects/media-cdn`;
+const githubRepoUrl = "https://github.com/bnred023-commits/adfs-to-jwt-bridge";
+---
+
+<Layout title="ADFS to JWT: Changing the Key, Keeping the House - Katie">
+	<div class="sky-backdrop" aria-hidden="true"></div>
+	<ParallaxStars />
+
+	<main class="story-page">
+		<div class="story-inner">
+			<div class="story-top-group">
+				<nav class="story-topbar" aria-label="Back navigation">
+					<a href={backUrl} class="back-link">
+						<span class="back-arrow" aria-hidden="true">
+							←
+						</span>
+						<span>back to projects</span>
+					</a>
+					<span class="story-code">
+						PROJECT 05 · LEGACY AUTH MIGRATION
+					</span>
+				</nav>
+
+				<header class="story-header">
+					<h1 class="story-title">
+						ADFS to JWT: Changing the Key, Keeping the House
+					</h1>
+					<p class="story-lead">
+						Jimmy's <strong>ASP.NET WebForms</strong> app (built in
+						2013) still worked well, so rebuilding it from scratch
+						was unnecessary. When the organization replaced its old{" "}
+						<strong>ADFS</strong> login with a central team's{" "}
+						<strong>JWT</strong> service, Katie built a small bridge
+						at the front door: unwrap the token envelope,
+						double-check 3 claims, map the username into the
+						existing <code>Session</code>, and log every entry.
+					</p>
+					<div class="story-stack-row">
+						<p class="story-stack">
+							<span>C#</span>
+							<span aria-hidden="true">·</span>
+							<span>ASP.NET WebForms</span>
+							<span aria-hidden="true">·</span>
+							<span>JWT</span>
+							<span aria-hidden="true">·</span>
+							<span>Base64</span>
+							<span aria-hidden="true">·</span>
+							<span>Session</span>
+							<span aria-hidden="true">·</span>
+							<span>Audit Log</span>
+						</p>
+						<a
+							href={githubRepoUrl}
+							target="_blank"
+							rel="noopener noreferrer"
+							class="github-link"
+							aria-label="View source code on GitHub"
+						>
+							<svg
+								class="github-icon"
+								viewBox="0 0 16 16"
+								fill="currentColor"
+								aria-hidden="true"
+							>
+								<path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
+							</svg>
+							<span>view on github</span>
+							<span class="github-arrow" aria-hidden="true">
+								↗
+							</span>
+						</a>
+					</div>
+				</header>
+			</div>
+
+			<AuthWalkthrough />
+
+			<section class="arch-section" aria-labelledby="split-heading">
+				<div class="section-head">
+					<h2 id="split-heading" class="section-label">
+						<span aria-hidden="true">✦</span> WHO OWNS WHAT · AUTH
+						TEAM VS APP
+					</h2>
+					<span class="scope-tag">
+						✦ Clear Boundary · Zero Rewrite
+					</span>
+				</div>
+
+				<div class="matrix-wrap">
+					<table class="matrix-table">
+						<thead>
+							<tr>
+								<th>Layer</th>
+								<th>Responsibility</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td>
+									<code>Auth Team</code>
+								</td>
+								<td>
+									Central Auth API: login &amp; token
+									verification via <code>/v1/access</code>
+								</td>
+							</tr>
+							<tr>
+								<td>
+									<code>Katie's Bridge (App)</code>
+								</td>
+								<td>
+									Unwraps Base64 + JSON envelope, extracts
+									3-part JWT
+								</td>
+							</tr>
+							<tr>
+								<td>
+									<code>Katie's Bridge (Verify)</code>
+								</td>
+								<td>
+									Validates <code>tokenAccess</code> payload
+									via{" "}
+									<code>
+										ValidateAccessTokenClaims(payload,
+										SystemKey)
+									</code>{" "}
+									(<code>Type</code>, <code>SystemKey</code>{" "}
+									from config, <code>Exp</code> +5m skew)
+								</td>
+							</tr>
+							<tr>
+								<td>
+									<code>Legacy WebForms App</code>
+								</td>
+								<td>
+									Reads existing{" "}
+									<code>Session["authen"]</code> &amp; logs
+									every entry with <code>correlationId</code>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+
+				<div
+					class="compare-grid"
+					aria-label="Before and after comparison"
+				>
+					<div class="compare-card compare-card--before">
+						<span class="compare-kicker">BEFORE · 2013 (ADFS)</span>
+						<pre class="compare-code"><code>Response.Redirect(".../login.aspx");
+// no token validation
+// no audit correlation ID</code></pre>
+					</div>
+					<div class="compare-card compare-card--after">
+						<span class="compare-kicker">AFTER · JWT BRIDGE</span>
+						<pre class="compare-code"><code>var jwt = JwtPayloadHelper.Extract(token);
+var err = JwtPayloadHelper.ValidateClaims(jwt);
+if (err == null) Session["authen"] = "true";
+log.Complete(correlationId, statusCode);</code></pre>
+					</div>
+				</div>
+
+				<div class="tradeoff-grid">
+					<div class="tradeoff-card tradeoff-card--pro">
+						<span class="tradeoff-tag">PRO:</span>
+						<p>
+							Upgrades a 2013 app to central SSO with zero
+							business-logic rewrite and adds full audit logging
+							on every login attempt.
+						</p>
+					</div>
+					<div class="tradeoff-card tradeoff-card--cost">
+						<span class="tradeoff-tag">COST:</span>
+						<p>
+							Still keeps a small translation layer and legacy{" "}
+							<code>Session</code> bridge until the app is
+							eventually rebuilt on a modern stack.
+						</p>
+					</div>
+				</div>
+			</section>
+
+			<DottedDivider />
+
+			<footer class="story-footer">
+				<a href={cdnUrl} class="back-link">
+					<span class="back-arrow" aria-hidden="true">
+						←
+					</span>
+					<span>project 04: cdn vault</span>
+				</a>
+				<a href={backUrl} class="back-link">
+					<span>back to projects</span>
+					<span class="back-arrow" aria-hidden="true">
+						→
+					</span>
+				</a>
+			</footer>
+		</div>
+	</main>
+</Layout>
+
+<style>
+	.sky-backdrop {
+		position: fixed;
+		inset: 0;
+		z-index: -2;
+		background:
+			radial-gradient(
+				circle at 18% 12%,
+				rgba(30, 58, 138, 0.28),
+				transparent 46%
+			),
+			radial-gradient(
+				circle at 82% 8%,
+				rgba(16, 185, 129, 0.12),
+				transparent 40%
+			),
+			#01071c;
+	}
+	.story-page {
+		min-height: 100vh;
+		padding: clamp(28px, 5vw, 56px) clamp(16px, 5vw, 32px) 64px;
+		color: #e2e8f0;
+	}
+	.story-inner {
+		width: 100%;
+		max-width: 920px;
+		margin-inline: auto;
+		display: flex;
+		flex-direction: column;
+		gap: 42px;
+	}
+	.story-top-group {
+		display: flex;
+		flex-direction: column;
+		gap: 24px;
+	}
+	.story-topbar {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+		flex-wrap: wrap;
+	}
+	.back-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		color: #93c5fd;
+		text-decoration: none;
+		font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+		font-size: 0.78rem;
+		letter-spacing: 0.08em;
+	}
+	.back-link:hover {
+		color: #f8fafc;
+	}
+	.story-code {
+		font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+		font-size: 0.72rem;
+		letter-spacing: 0.16em;
+		color: #64748b;
+	}
+	.story-header {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+	}
+	.story-title {
+		margin: 0;
+		font-size: clamp(1.85rem, 4.2vw, 2.65rem);
+		line-height: 1.15;
+		color: #f8fafc;
+		letter-spacing: -0.02em;
+	}
+	.story-lead {
+		margin: 0;
+		font-size: clamp(0.98rem, 1.4vw, 1.06rem);
+		line-height: 1.75;
+		color: #cbd5e1;
+	}
+	.story-lead code {
+		font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+		font-size: 0.9em;
+		color: #93c5fd;
+		background: rgba(15, 44, 89, 0.45);
+		padding: 1px 6px;
+	}
+	.story-stack-row {
+		display: grid;
+		grid-template-columns: 1fr auto;
+		align-items: center;
+		gap: 16px;
+		padding-top: 8px;
+	}
+	@media (max-width: 640px) {
+		.story-stack-row {
+			grid-template-columns: 1fr;
+		}
+	}
+	.story-stack {
+		margin: 0;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px 10px;
+		font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+		font-size: 0.74rem;
+		color: #93c5fd;
+	}
+	.github-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		padding: 7px 14px;
+		border: 1px solid rgba(191, 219, 254, 0.28);
+		background: rgba(15, 44, 89, 0.35);
+		color: #f8fafc;
+		text-decoration: none;
+		font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+		font-size: 0.74rem;
+		letter-spacing: 0.08em;
+		white-space: nowrap;
+	}
+	.github-link:hover {
+		border-color: #60a5fa;
+		background: rgba(37, 99, 235, 0.25);
+	}
+	.github-icon {
+		width: 14px;
+		height: 14px;
+	}
+	.arch-section {
+		display: flex;
+		flex-direction: column;
+		gap: 18px;
+	}
+	.section-head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		flex-wrap: wrap;
+	}
+	.section-label {
+		margin: 0;
+		font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+		font-size: 0.78rem;
+		font-weight: 700;
+		letter-spacing: 0.16em;
+		color: #93c5fd;
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+	}
+	.scope-tag {
+		font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+		font-size: 0.68rem;
+		letter-spacing: 0.1em;
+		color: #6ee7b7;
+	}
+	.matrix-wrap {
+		overflow-x: auto;
+		border: 1px solid rgba(191, 219, 254, 0.16);
+		background: rgba(1, 7, 28, 0.48);
+	}
+	.matrix-table {
+		width: 100%;
+		border-collapse: collapse;
+		font-size: 0.85rem;
+	}
+	.matrix-table th,
+	.matrix-table td {
+		padding: 12px 14px;
+		text-align: left;
+		border-bottom: 1px solid rgba(191, 219, 254, 0.1);
+	}
+	.matrix-table th {
+		font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+		font-size: 0.72rem;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		color: #93c5fd;
+	}
+	.matrix-table tr:last-child td {
+		border-bottom: none;
+	}
+	.matrix-table code {
+		font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+		font-size: 0.82em;
+		color: #dbeafe;
+	}
+	.compare-grid {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 14px;
+	}
+	@media (max-width: 720px) {
+		.compare-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+	.compare-card {
+		padding: 16px 18px;
+		border: 1px solid rgba(191, 219, 254, 0.16);
+		background: rgba(1, 7, 28, 0.56);
+	}
+	.compare-card--before {
+		border-left: 3px solid #fb7185;
+	}
+	.compare-card--after {
+		border-left: 3px solid #34d399;
+	}
+	.compare-kicker {
+		display: inline-block;
+		margin-bottom: 10px;
+		font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+		font-size: 0.7rem;
+		font-weight: 700;
+		letter-spacing: 0.12em;
+		color: #f8fafc;
+	}
+	.compare-code {
+		margin: 0;
+		font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+		font-size: 0.78rem;
+		line-height: 1.65;
+		color: #dbeafe;
+		white-space: pre-wrap;
+		overflow-x: auto;
+	}
+	.tradeoff-grid {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 14px;
+	}
+	@media (max-width: 640px) {
+		.tradeoff-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+	.tradeoff-card {
+		padding: 16px 18px;
+		border: 1px solid rgba(191, 219, 254, 0.16);
+		background: rgba(1, 7, 28, 0.48);
+	}
+	.tradeoff-card--pro {
+		border-left: 3px solid #34d399;
+	}
+	.tradeoff-card--cost {
+		border-left: 3px solid #fbbf24;
+	}
+	.tradeoff-tag {
+		display: inline-block;
+		margin-bottom: 6px;
+		font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+		font-size: 0.72rem;
+		font-weight: 700;
+		letter-spacing: 0.14em;
+		color: #f8fafc;
+	}
+	.tradeoff-card p {
+		margin: 0;
+		font-size: 0.86rem;
+		line-height: 1.65;
+		color: #cbd5e1;
+	}
+	.story-footer {
+		width: 100%;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+		flex-wrap: wrap;
+	}
+</style>

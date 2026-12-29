@@ -105,4 +105,13 @@ export const projects: Project[] = [
 		language: "C#, TypeScript",
 		tech: ".NET 10, React, SQL Server, HMAC-SHA256, Docker",
 	},
+	{
+		number: "05",
+		title: "ADFS to JWT: Changing the Key, Keeping the House",
+		url: "/projects/adfs-to-jwt",
+		summary:
+			"Migrated a legacy ASP.NET WebForms app from an old ADFS redirect login to a central team's JWT service without rewriting the app. Unwraps Base64 payloads, double-checks 3 token claims, maps old/new usernames into Session, and logs every access.",
+		language: "C#",
+		tech: "ASP.NET WebForms, JWT, Base64, Session, Audit Log",
+	},
 ];
