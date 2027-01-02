@@ -32,18 +32,18 @@ const githubRepoUrl = "https://github.com/bnred023-commits/cdn-vault";
 
 				<!-- Editorial Header -->
 				<header class="story-header">
+					<p class="story-kicker">
+						<span aria-hidden="true">✦</span> PROJECT 04 · ONLINE
+						SECURITY &amp; CDN <span aria-hidden="true">✧</span>
+					</p>
 					<h1 class="story-title">No More PDFs in SQL: CDN Vault</h1>
 					<p class="story-lead">
-						Jimmy's <strong>JobPortal</strong> used to store PDFs
-						inside SQL Server, bloating the database and loading
-						whole files into server memory. The{" "}
-						<strong>Infra team</strong> already provided a shared
-						internal edge CDN (<code>cdn.example.com</code>), so
-						Katie didn't reinvent storage. Instead, she built the
-						secure integration around it: default-private database
-						records, allow/block-list validation,{" "}
-						<strong>HMAC-SHA256</strong> signed URLs, and an
-						authenticated HTTP streaming proxy.
+						Jimmy's JobPortal used to store PDFs inside SQL Server,
+						bloating the database and loading whole files into RAM.
+						Building on the Infra team's shared CDN, Katie added
+						default-private records, allow/block-list validation,
+						HMAC-SHA256 signed URLs, and an authenticated HTTP
+						streaming proxy.
 					</p>
 					<div class="story-stack-row">
 						<p class="story-stack">
@@ -907,7 +907,8 @@ const githubRepoUrl = "https://github.com/bnred023-commits/cdn-vault";
 	}
 
 	.story-code {
-		color: rgba(147, 197, 253, 0.72);
+		color: #93c5fd;
+		opacity: 0.82;
 	}
 
 	.story-header {
@@ -916,30 +917,30 @@ const githubRepoUrl = "https://github.com/bnred023-commits/cdn-vault";
 		gap: 12px;
 	}
 
+	.story-kicker {
+		margin: 0;
+		font-family:
+			ui-monospace, "Cascadia Code", "SFMono-Regular", Menlo, Consolas,
+			monospace;
+		font-size: 0.74rem;
+		letter-spacing: 0.22em;
+		color: #93c5fd;
+	}
+
 	.story-title {
 		margin: 0;
-		font-size: clamp(1.9rem, 4.2vw, 2.85rem);
-		font-weight: 700;
-		line-height: 1.15;
-		color: #ffffff;
-		letter-spacing: -0.015em;
+		font-size: clamp(1.9rem, 4.6vw, 3rem);
+		font-weight: 600;
+		line-height: 1.14;
+		color: #f8fafc;
+		letter-spacing: -0.02em;
 	}
 
 	.story-lead {
 		margin: 0;
-		font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+		font-size: clamp(0.95rem, 1.25vw, 1.06rem);
 		line-height: 1.7;
 		color: #cbd5e1;
-	}
-
-	.story-lead code {
-		font-family:
-			ui-monospace, "Cascadia Code", "SFMono-Regular", Menlo, Consolas,
-			monospace;
-		font-size: 0.88em;
-		color: #bfdbfe;
-		background: rgba(59, 130, 246, 0.16);
-		padding: 1px 5px;
 	}
 
 	.story-stack-row {
