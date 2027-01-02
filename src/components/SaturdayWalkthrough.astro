@@ -1,6 +1,6 @@
 ---
-// Interactive 12-scene Midnight Star walkthrough for Episode 1: Goodbye, Saturday Routine
-// 100% aligned with the real C# .NET Summary Engine (9 production belts · 56 inspection computers / JIG stations)
+// Interactive 11-scene Midnight Star walkthrough for Episode 1: Goodbye, Saturday Routine
+// 100% aligned with the real C# .NET Summary Engine (10 production belts · 58 inspection computers / JIG stations)
 ---
 
 <section id="walkthrough" class="wt-section" aria-labelledby="wt-heading" data-walkthrough>
@@ -8,7 +8,7 @@
 		<h2 id="wt-heading" class="wt-heading">
 			<span aria-hidden="true">✦</span> VISUAL STORY
 		</h2>
-		<span class="wt-scope-tag">✦ 2 Models · 10 Belts · 58 PCs · 13 Scenes</span>
+		<span class="wt-scope-tag">✦ 2 Models · 10 Belts · 58 PCs · 11 Scenes</span>
 	</div>
 
 	<div class="wt-stage" data-wt-stage>
@@ -44,9 +44,9 @@
 		</div>
 	</div>
 
-	<!-- Clean 1..13 scene selector -->
+	<!-- Clean 1..11 scene selector -->
 	<div class="wt-controls">
-		<div class="wt-dots" data-wt-dots aria-label="Select scene 1 to 13"></div>
+		<div class="wt-dots" data-wt-dots aria-label="Select scene 1 to 11"></div>
 	</div>
 </section>
 
@@ -784,40 +784,7 @@
 				},
 			},
 
-			// 10. Built With
-			{
-				t: "Built with",
-				e: "Powered entirely by offline factory infrastructure: a C# (.NET) Console App driven by config.json, triggered at 07:00 a.m. via Windows Task Scheduler, reading NAS shares, writing atomic CSV/TXT + run logs, and upserting into MSSQL.",
-				th: "พัฒนาด้วยระบบออฟไลน์ภายในโรงงานทั้งหมด: C# (.NET Console) อ่านค่าจาก config.json ตั้งเวลา 07:00 น. ด้วย Task Scheduler เชื่อมต่อไฟล์ NAS แบบ Streaming และนำเข้า SQL Server (MSSQL) แบบกันข้อมูลซ้ำ",
-				kt: "Built with C#, Task Scheduler, NAS, CSV/TXT & MSSQL",
-				d: 6,
-				svg: () => {
-					const cards: [string, string, (cx: number, cy: number) => string][] = [
-						["C# · .NET", "config.json engine", iconGear],
-						["Task Scheduler", "07:00 shift-gap", iconClock],
-						["Network Share", "58 PCs on NAS", iconNet],
-						["File I/O", "Atomic CSV + TXT", iconFile],
-						["MSSQL", "Idempotent DB", iconDb],
-					];
-					return W(
-						cards
-							.map((c, idx) => {
-								const x = 24 + idx * 154;
-								return (
-									`<g class="wt-pop" style="--d:${(0.2 + idx * 0.35).toFixed(2)}s">` +
-									`<rect x="${x}" y="142" width="138" height="162" rx="3" fill="${CARD_BG}" stroke="${STROKE_SOFT}" stroke-dasharray="3 3"/>` +
-									c[2](x + 69, 194) +
-									`<text x="${x + 69}" y="246" text-anchor="middle" font-size="13.5" font-weight="600" fill="${INK}" font-family="${MONO}">${c[0]}</text>` +
-									`<text x="${x + 69}" y="272" text-anchor="middle" font-size="11.5" fill="${SUB}" font-family="${SANS}">${c[1]}</text>` +
-									`</g>`
-								);
-							})
-							.join("")
-					);
-				},
-			},
-
-			// 12. Before vs After (Jimmy chilling with Saturday coffee!)
+			// 11. Before vs After (Jimmy chilling with Saturday coffee!)
 			{
 				t: "Before and after: goodbye, Saturday routine",
 				e: "Before: Jimmy spent ~4 hours every working Saturday (~8 hours/month) walking 58 PCs with a USB drive. After: Katie’s 07:00 C# engine finishes all 24 summaries and SQL Server updates before 08:00 — leaving Jimmy free to enjoy his Saturday coffee!",
@@ -869,45 +836,6 @@
 							`<rect x="54" y="348" width="692" height="48" fill="rgba(59,130,246,0.2)" stroke="${ACC}" stroke-dasharray="3 3"/>` +
 							`<text x="400" y="377" text-anchor="middle" font-size="14" font-weight="600" fill="${INK}" font-family="${MONO}">✦ Katie's 07:00 C# engine saves ~8 hrs/mo — Goodbye, Saturday Routine!</text>` +
 							`</g>`
-					);
-				},
-			},
-
-			// 12. Strengths & Limits
-			{
-				t: "Strengths, limits & engineering trade-offs",
-				e: "Engineered for hands-free reliability: external config.json (no recompile), 07:00 shift-gap scheduling, streaming atomic writes, persistent Center run logs, and duplicate-safe MSSQL upserts.",
-				th: "ออกแบบเพื่อความเสถียรแบบไม่ต้องเฝ้า: ตั้งค่าผ่าน config.json (ไม่ต้องคอมไพล์ใหม่), รันอัตโนมัติช่วงปลอดกะ 07:00 น., เขียนไฟล์แบบ Atomic, เก็บ run_log.txt บน Center และนำเข้า MSSQL แบบกันข้อมูลซ้ำ",
-				kt: "Strengths & engineering trade-offs",
-				d: 8,
-				svg: () => {
-					const strengths = [
-						"External config.json (zero recompile)",
-						"07:00 shift-gap run + Center run_log.txt",
-						"Streaming I/O + atomic .tmp → move files",
-						"Duplicate-safe re-runs (files & MSSQL)",
-					];
-					const limits = [
-						"NAS path changes require config.json edit",
-						"Source CSVs must follow YYYYMM*.csv",
-						"Assumes consistent column order per model",
-						"Offline LAN only (requires NAS access)",
-					];
-					return W(
-						`<g class="wt-pop" style="--d:0.2s"><rect x="30" y="62" width="356" height="310" rx="3" fill="rgba(52,211,153,0.08)" stroke="${OK}" stroke-dasharray="3 3"/><text x="52" y="102" font-size="15.5" font-weight="600" fill="${OK}" font-family="${MONO}">✦ STRENGTHS</text><line x1="52" y1="116" x2="364" y2="116" stroke="rgba(52,211,153,0.3)" stroke-dasharray="2 4"/></g>` +
-							strengths
-								.map(
-									(a, idx) =>
-										`<text class="wt-pop" style="--d:${(0.55 + idx * 0.25).toFixed(2)}s" x="52" y="${156 + idx * 48}" font-size="14" fill="${INK}" font-family="${SANS}">✓ ${a}</text>`
-								)
-								.join("") +
-							`<g class="wt-pop" style="--d:1.45s"><rect x="414" y="62" width="356" height="310" rx="3" fill="rgba(251,191,36,0.08)" stroke="${WARN}" stroke-dasharray="3 3"/><text x="436" y="102" font-size="15.5" font-weight="600" fill="${WARN}" font-family="${MONO}">✧ LIMITS &amp; ASSUMPTIONS</text><line x1="436" y1="116" x2="748" y2="116" stroke="rgba(251,191,36,0.3)" stroke-dasharray="2 4"/></g>` +
-							limits
-								.map(
-									(b, idx) =>
-										`<text class="wt-pop" style="--d:${(1.8 + idx * 0.25).toFixed(2)}s" x="436" y="${156 + idx * 48}" font-size="14" fill="${INK}" font-family="${SANS}">! ${b}</text>`
-								)
-								.join("")
 					);
 				},
 			},

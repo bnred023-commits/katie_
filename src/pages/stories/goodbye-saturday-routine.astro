@@ -121,9 +121,36 @@ Output\Center\
 │  ├─ BELT4 .. BELT13\     (summary_QC_BELTN_20260110 .csv/.txt)
 │  └─ summary_QC_ALL_20260110 .csv / .txt (master)
 ├─ ModelBeta\Final_QC\     (BELT3 + master .csv/.txt)
-└─ logs\run_log.txt</pre>
+└─ logs\run_log_20260110.txt</pre>
 					</div>
 				</details>
+			</section>
+
+			<section class="compare-section" aria-labelledby="tradeoffs-heading">
+				<h2 id="tradeoffs-heading" class="section-heading">
+					<span aria-hidden="true">✦</span> TRADE-OFFS · STRENGTHS &amp; LIMITS
+				</h2>
+
+				<div class="tradeoff-grid">
+					<div class="tradeoff-card tradeoff-card--pro">
+						<span class="tradeoff-tag">✦ STRENGTHS</span>
+						<ul class="tradeoff-list">
+							<li>External <code>config.json</code> (add/remove stations with zero recompile).</li>
+							<li>07:00 shift-gap run + Center <code>run_log_YYYYMMDD.txt</code>.</li>
+							<li>Streaming I/O + atomic <code>.tmp</code> → move file writes.</li>
+							<li>Duplicate-safe re-runs for both summary files and SQL Server.</li>
+						</ul>
+					</div>
+					<div class="tradeoff-card tradeoff-card--cost">
+						<span class="tradeoff-tag">✧ LIMITS &amp; ASSUMPTIONS</span>
+						<ul class="tradeoff-list">
+							<li>NAS folder path changes require updating <code>config.json</code>.</li>
+							<li>Source CSV filenames must follow <code>YYYYMM*.csv</code>.</li>
+							<li>Assumes consistent column order per factory model.</li>
+							<li>Offline LAN only (requires Windows Task Scheduler + NAS access).</li>
+						</ul>
+					</div>
+				</div>
 			</section>
 		</div>
 
@@ -511,6 +538,63 @@ Output\Center\
 		overflow-x: auto;
 	}
 
+	.tradeoff-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 18px;
+	}
+
+	.tradeoff-card {
+		padding: 20px 22px;
+		background: rgba(1, 7, 28, 0.48);
+		border: 1px solid rgba(191, 219, 254, 0.16);
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+	}
+
+	.tradeoff-card--pro {
+		border-left: 2.5px solid #34d399;
+	}
+
+	.tradeoff-card--cost {
+		border-left: 2.5px solid #fbbf24;
+	}
+
+	.tradeoff-tag {
+		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
+		font-size: 0.76rem;
+		font-weight: 600;
+		letter-spacing: 0.12em;
+	}
+
+	.tradeoff-card--pro .tradeoff-tag {
+		color: #6ee7b7;
+	}
+
+	.tradeoff-card--cost .tradeoff-tag {
+		color: #fcd34d;
+	}
+
+	.tradeoff-list {
+		margin: 0;
+		padding-left: 18px;
+		display: flex;
+		flex-direction: column;
+		gap: 9px;
+		font-size: clamp(0.88rem, 1.02vw, 0.96rem);
+		line-height: 1.58;
+		color: #dbeafe;
+	}
+
+	.tradeoff-list code {
+		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
+		font-size: 0.85em;
+		padding: 1px 6px;
+		background: rgba(59, 130, 246, 0.16);
+		color: #dbeafe;
+	}
+
 	.story-footer {
 		width: 100%;
 		max-width: 920px;
@@ -524,6 +608,12 @@ Output\Center\
 		font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
 		font-size: 0.8rem;
 		letter-spacing: 0.08em;
+	}
+
+	@media (max-width: 720px) {
+		.tradeoff-grid {
+			grid-template-columns: 1fr;
+		}
 	}
 
 	@media (max-width: 760px) {
