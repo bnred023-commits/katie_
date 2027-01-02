@@ -107,10 +107,10 @@ export const projects: Project[] = [
 	},
 	{
 		number: "05",
-		title: "ADFS to JWT: Changing the Key, Keeping the House",
+		title: "JWT In, Zero Pages Touched",
 		url: "/projects/adfs-to-jwt",
 		summary:
-			"Migrated a legacy ASP.NET WebForms app from an old ADFS redirect login to a central team's JWT service without rewriting the app. Unwraps Base64 payloads, double-checks 3 token claims, maps old/new usernames into Session, and logs every access.",
+			"Migrated a 2013 ASP.NET WebForms app from retiring ADFS login to a central JWT-based auth service without rewriting business pages. Decodes Base64 payloads, verifies signatures via /v1/access, validates 3 claims fail-closed, maps Email[0] into Session, and logs every login (200 / 401).",
 		language: "C#",
 		tech: "ASP.NET WebForms, JWT, Base64, Session, Audit Log",
 	},

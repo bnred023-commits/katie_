@@ -68,6 +68,7 @@
 <script>
 	const root = document.querySelector<HTMLElement>("[data-auth-walkthrough]");
 	if (root) {
+		const stageEl = root.querySelector<HTMLElement>("[data-wt-stage]")!;
 		const artEl = root.querySelector<HTMLElement>("[data-wt-art]")!;
 		const ktEl = root.querySelector<HTMLElement>("[data-wt-kt]")!;
 		const progEl = root.querySelector<HTMLElement>("[data-wt-prog]")!;
@@ -109,6 +110,10 @@
 			H: "#1e1b4b",
 			D: "#1e3a8a",
 			P: "#f472b6",
+			M: "#94a3b8",
+			G: "#34d399",
+			C: "#78350f",
+			Y: "#fbbf24",
 		};
 
 		const renderPixels = (rows: string[], px: number) => {
@@ -181,12 +186,145 @@
 			"...KKKKKKKKK....",
 		];
 
+		const CLIPBOARD_GRID = [
+			"...KMK...",
+			"..KMMMK..",
+			"KDDDDDDDK",
+			"KDWWWWWDK",
+			"KDWGLLWDK",
+			"KDWWWWWDK",
+			"KDWGLLWDK",
+			"KDWWWWWDK",
+			"KDWWWWWDK",
+			"KDDDDDDDK",
+			".KKKKKKK.",
+		];
+
+		const ESPRESSO_GRID = [
+			".KCCCCK..",
+			"KWWWWWWKK",
+			"KWLLLLW.K",
+			"KWWWWWWKK",
+			".KWWWWK..",
+			"KKKKKKKK.",
+		];
+
+		const LAPTOP_GRID = [
+			"KKKKKKKK..",
+			"KBBBBBBK..",
+			"KBLLLLBK..",
+			"KBLWWLBK..",
+			"KBBBBBBK..",
+			"KKKKKKKKKK",
+			".KKKKKKKK.",
+		];
+
+		const BULB_GRID = [
+			"..YYY..",
+			".YWWYY.",
+			"YWYYYYY",
+			"YYYYYYY",
+			".YYYYY.",
+			"..MMM..",
+			"..KMK..",
+		];
+
+		const katieClipboard = (cx: number, cy: number, role: string) => {
+			const px = 2.9;
+			const w = 16 * px;
+			const h = 20 * px;
+			return (
+				`<g transform="translate(${cx},${cy})">` +
+				`<g class="jw-enter">` +
+				`<ellipse cx="0" cy="22" rx="22" ry="4.5" fill="rgba(59,130,246,0.28)"/>` +
+				`<g transform="translate(${(-w / 2).toFixed(1)},${(-h / 2 - 12).toFixed(1)})" shape-rendering="crispEdges" filter="url(#jw-px-glow)">` +
+				renderPixels(KATIE_GRID, px) +
+				`</g>` +
+				`<g transform="translate(8,-11)" shape-rendering="crispEdges">` +
+				renderPixels(CLIPBOARD_GRID, 2.2) +
+				`<rect x="-1.2" y="10" width="3.8" height="3.2" fill="#ffb9a3"/>` +
+				`<rect x="-2.2" y="10" width="1.2" height="3.2" fill="#0b1120"/>` +
+				`</g>` +
+				`<g class="jw-badge"><text x="-30" y="-32" text-anchor="middle" font-size="16" font-weight="700" fill="${ICE}" font-family="${MONO}">✦</text></g>` +
+				`<text x="0" y="42" text-anchor="middle" font-size="10.5" font-weight="700" fill="${ICE}" font-family="${MONO}" letter-spacing="1">KATIE</text>` +
+				`<text x="0" y="58" text-anchor="middle" font-size="9.5" fill="${MUTED}" font-family="${SANS}">${role}</text>` +
+				`</g>` +
+				`</g>`
+			);
+		};
+
+		const katieDesk = (
+			cx: number,
+			cy: number,
+			role: string,
+			flip = false,
+		) => {
+			const px = 2.8;
+			const w = 16 * px;
+			const h = 20 * px;
+			const spriteTransform = flip
+				? `translate(6,1) scale(-1,1) translate(${(-w / 2).toFixed(1)},${(-h / 2 - 12).toFixed(1)})`
+				: `translate(-6,1) translate(${(-w / 2).toFixed(1)},${(-h / 2 - 12).toFixed(1)})`;
+			const laptopSvg = flip
+				? `<g transform="translate(-29,-11.7)" shape-rendering="crispEdges">${renderPixels(LAPTOP_GRID, 2.1)}</g>`
+				: `<g transform="translate(29,-11.7) scale(-1,1)" shape-rendering="crispEdges">${renderPixels(LAPTOP_GRID, 2.1)}</g>`;
+			const sparkX = flip ? 32 : -32;
+			return (
+				`<g transform="translate(${cx},${cy})">` +
+				`<g class="jw-enter">` +
+				`<ellipse cx="0" cy="24" rx="34" ry="4.5" fill="rgba(59,130,246,0.26)"/>` +
+				`<g transform="${spriteTransform}" shape-rendering="crispEdges" filter="url(#jw-px-glow)">` +
+				renderPixels(KATIE_GRID, px) +
+				`</g>` +
+				`<rect x="-30" y="8" width="60" height="15" fill="#081433" stroke="rgba(147,197,253,0.25)" stroke-width="0.7"/>` +
+				`<rect x="-30" y="8" width="3" height="15" fill="rgba(147,197,253,0.45)"/>` +
+				`<rect x="27" y="8" width="3" height="15" fill="rgba(147,197,253,0.45)"/>` +
+				`<rect x="-33" y="3" width="66" height="5" rx="1" fill="#1e3a8a" stroke="${ICE}" stroke-width="0.8"/>` +
+				laptopSvg +
+				`<g class="jw-badge"><text x="${sparkX}" y="-32" text-anchor="middle" font-size="16" font-weight="700" fill="${ICE}" font-family="${MONO}">✦</text></g>` +
+				`<text x="0" y="40" text-anchor="middle" font-size="10.5" font-weight="700" fill="${ICE}" font-family="${MONO}" letter-spacing="1">KATIE</text>` +
+				`<text x="0" y="55" text-anchor="middle" font-size="9.5" fill="${MUTED}" font-family="${SANS}">${role}</text>` +
+				`</g>` +
+				`</g>`
+			);
+		};
+
+		const jimmyDeskCoffee = (cx: number, cy: number, role: string) => {
+			const px = 2.8;
+			const w = 16 * px;
+			const h = 20 * px;
+			return (
+				`<g transform="translate(${cx},${cy})">` +
+				`<g class="jw-enter">` +
+				`<ellipse cx="0" cy="24" rx="36" ry="4.5" fill="rgba(52,211,153,0.2)"/>` +
+				`<g transform="translate(2,1) scale(-1,1) translate(${(-w / 2).toFixed(1)},${(-h / 2 - 12).toFixed(1)})" shape-rendering="crispEdges" filter="url(#jw-px-glow)">` +
+				renderPixels(JIMMY_GRID, px) +
+				`</g>` +
+				`<rect x="-32" y="8" width="64" height="15" fill="#081433" stroke="rgba(147,197,253,0.25)" stroke-width="0.7"/>` +
+				`<rect x="-32" y="8" width="3" height="15" fill="rgba(147,197,253,0.45)"/>` +
+				`<rect x="29" y="8" width="3" height="15" fill="rgba(147,197,253,0.45)"/>` +
+				`<rect x="-35" y="3" width="70" height="5" rx="1" fill="#1e3a8a" stroke="${ICE}" stroke-width="0.8"/>` +
+				`<g transform="translate(-31,-9)" shape-rendering="crispEdges">` +
+				renderPixels(ESPRESSO_GRID, 2.0) +
+				`<rect class="jw-steam" x="4" y="-5" width="1.6" height="3.5" fill="${ICE}"/>` +
+				`<rect class="jw-steam" style="animation-delay:0.7s" x="8.5" y="-6" width="1.6" height="4" fill="${ICE}"/>` +
+				`</g>` +
+				`<g transform="translate(10,-11.7)" shape-rendering="crispEdges">` +
+				renderPixels(LAPTOP_GRID, 2.1) +
+				`</g>` +
+				`<text x="0" y="40" text-anchor="middle" font-size="10.5" font-weight="700" fill="${OK}" font-family="${MONO}" letter-spacing="1">JIMMY</text>` +
+				`<text x="0" y="55" text-anchor="middle" font-size="9.5" fill="${MUTED}" font-family="${SANS}">${role}</text>` +
+				`</g>` +
+				`</g>`
+			);
+		};
+
 		const actor = (
 			who: "jimmy" | "katie",
 			cx: number,
 			cy: number,
 			role: string,
-			badge?: "question" | "spark" | "check",
+			badge?: "question" | "spark" | "check" | "bulb",
 			flip = false,
 		) => {
 			const px = 2.9;
@@ -206,7 +344,14 @@
 						? `<g class="jw-badge"><text x="34" y="-32" text-anchor="middle" font-size="16" font-weight="700" fill="${ICE}" font-family="${MONO}">✦</text></g>`
 						: badge === "check"
 							? `<g class="jw-badge"><text x="34" y="-32" text-anchor="middle" font-size="17" font-weight="700" fill="${OK}" font-family="${MONO}">✓</text></g>`
-							: "";
+							: badge === "bulb"
+								? `<g transform="translate(22,-56)"><g class="jw-badge">` +
+									`<line x1="7.7" y1="-4.5" x2="7.7" y2="-1.8" stroke="${WARN}" stroke-width="1.3" stroke-linecap="round"/>` +
+									`<line x1="-1.5" y1="0" x2="0.8" y2="1.6" stroke="${WARN}" stroke-width="1.3" stroke-linecap="round"/>` +
+									`<line x1="16.9" y1="0" x2="14.6" y2="1.6" stroke="${WARN}" stroke-width="1.3" stroke-linecap="round"/>` +
+									`<g shape-rendering="crispEdges" filter="url(#jw-bulb-glow)">${renderPixels(BULB_GRID, 2.2)}</g>` +
+									`</g></g>`
+								: "";
 			const spriteTransform = flip
 				? `scale(-1,1) translate(${(-w / 2).toFixed(1)},${(-h / 2 - 12).toFixed(1)})`
 				: `translate(${(-w / 2).toFixed(1)},${(-h / 2 - 12).toFixed(1)})`;
@@ -231,9 +376,13 @@
 			`<marker id="jw-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 Z" fill="${ICE}"/></marker>` +
 			`<marker id="jw-ar-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 Z" fill="${OK}"/></marker>` +
 			`<marker id="jw-ar-warn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 Z" fill="${WARN}"/></marker>` +
+			`<marker id="jw-ar-err" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 Z" fill="${ERR}"/></marker>` +
 			`<pattern id="jw-grid" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="0.65" fill="rgba(191,219,254,0.12)"/></pattern>` +
 			`<filter id="jw-px-glow" x="-25%" y="-25%" width="150%" height="150%">` +
 			`<feDropShadow dx="0" dy="0" stdDeviation="1.4" flood-color="#93c5fd" flood-opacity="0.58"/>` +
+			`</filter>` +
+			`<filter id="jw-bulb-glow" x="-60%" y="-60%" width="220%" height="220%">` +
+			`<feDropShadow dx="0" dy="0" stdDeviation="2.2" flood-color="#fbbf24" flood-opacity="0.82"/>` +
 			`</filter>` +
 			`</defs>` +
 			`<rect width="800" height="320" fill="url(#jw-grid)"/>` +
@@ -273,11 +422,11 @@
 
 		const scenes = [
 			{
-				chip: "01 · OLD KEY",
+				chip: "01 · LEGACY AUTH",
 				strip: "LEGACY ADFS LOGIN IS RETIRING",
-				title: "01 · The Old Key Is Retiring",
-				en: "Jimmy's WebForms app (built in 2013) still works well, but it redirects users to an old ADFS login page that is being replaced by a new central JWT service.",
-				th: "เว็บ WebForms เก่าของ Jimmy (สร้างตั้งแต่ปี 2013) ยังใช้งานได้ดีตามปกติ แต่ยังส่งคนไปล็อกอินที่หน้า ADFS เดิม ซึ่งกำลังจะถูกเปลี่ยนเป็นระบบ JWT กลางแบบใหม่",
+				title: "01 · Legacy ADFS Login Is Retiring",
+				en: "Jimmy's 2013 WebForms app still works well, so there's no need to rebuild it. However, its old ADFS login is retiring in favor of a central JWT-based auth service that the app can't read yet.",
+				th: "เว็บ WebForms ของ Jimmy ที่สร้างตั้งแต่ปี 2013 ยังใช้งานได้ดี จึงไม่จำเป็นต้องสร้างใหม่ แต่ระบบล็อกอิน ADFS เดิมกำลังจะถูกยกเลิกและเปลี่ยนไปใช้ระบบล็อกอินกลางที่ใช้ JWT แทน ซึ่งเว็บเดิมยังไม่รองรับระบบล็อกอินใหม่นี้",
 				svg: () =>
 					W(
 						actor("jimmy", 96, 152, "App owner", "question") +
@@ -332,50 +481,77 @@
 			{
 				chip: "02 · BRIDGE",
 				strip: "NO FULL REWRITE NEEDED",
-				title: "02 · Katie Builds a Front-Door Bridge",
-				en: "The old app doesn't understand JWT yet. Instead of rewriting every page, Katie places one small bridge at the entrance to translate new passes into the old Session.",
-				th: "บ้านเก่าของ Jimmy ยังอ่านบัตร JWT ไม่ได้ แต่แทนที่จะรื้อเขียนเว็บใหม่ทั้งหมด Katie สร้างแค่ตัวแปลงบัตรเล็กๆ มาวางไว้หน้าประตู เพื่อเชื่อมเข้ากับระบบ Session เดิม",
+				title: "02 · Katie Builds an Auth Bridge",
+				en: "Katie adds a small Authentication Bridge to validate incoming JWTs and convert user information into the existing Session format, allowing the legacy WebForms app to keep working without a rewrite.",
+				th: "Katie เพิ่มตัวกลางเชื่อมระบบยืนยันตัวตน (Authentication Bridge) เพื่อตรวจสอบ JWT และแปลงข้อมูลผู้ใช้งานให้อยู่ในรูปแบบ Session เดิม ทำให้เว็บเก่ายังคงทำงานได้โดยไม่ต้องสร้างระบบใหม่",
 				svg: () =>
 					W(
-						actor("katie", 88, 152, "Builds adapter", "spark") +
+						`<g class="jw-enter">` +
+							// Mini Pixel Katie (left, facing right)
+							`<g transform="translate(50,62)">` +
+							`<ellipse cx="0" cy="21" rx="18" ry="3.8" fill="rgba(59,130,246,0.28)"/>` +
+							`<g transform="translate(${(-8 * 2.3).toFixed(1)},${(-10 * 2.3 - 5).toFixed(1)})" shape-rendering="crispEdges" filter="url(#jw-px-glow)">` +
+							renderPixels(KATIE_GRID, 2.3) +
+							`</g>` +
+							`<text x="20" y="-14" text-anchor="middle" font-size="11" font-weight="700" fill="${ICE}" font-family="${MONO}">✦</text>` +
+							`</g>` +
+							// Katie speech bubble (solid blue border + left tail)
+							`<path d="M 98 22 H 432 Q 438 22 438 28 V 82 Q 438 88 432 88 H 98 Q 92 88 92 82 V 62 L 80 55 L 92 48 V 28 Q 92 22 98 22 Z" fill="rgba(12, 29, 82, 0.78)" stroke="#3b82f6" stroke-width="1.2"/>` +
+							`<text x="110" y="40" font-size="9.5" font-weight="700" fill="${ICE}" font-family="${MONO}">Katie</text>` +
+							`<text x="110" y="59" font-size="12" font-weight="700" fill="${INK}" font-family="${SANS}">“No need to rebuild the 2013 app, Jimmy.</text>` +
+							`<text x="110" y="76" font-size="10.8" fill="${SUB}" font-family="${SANS}">I’ll add an Auth Bridge to map JWT into Session.”</text>` +
+							// Jimmy speech bubble (dashed emerald border + right tail)
+							`<path d="M 462 22 H 702 Q 708 22 708 28 V 48 L 720 55 L 708 62 V 82 Q 708 88 702 88 H 462 Q 456 88 456 82 V 28 Q 456 22 462 22 Z" fill="rgba(6, 30, 48, 0.72)" stroke="${OK}" stroke-width="1.2" stroke-dasharray="4 3"/>` +
+							`<text x="582" y="44" text-anchor="middle" font-size="9.5" font-weight="700" fill="${OK}" font-family="${MONO}">Jimmy</text>` +
+							`<text x="582" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="${INK}" font-family="${SANS}">“Wait… zero pages rewritten?!”</text>` +
+							// Mini Pixel Jimmy (right, facing left)
+							`<g transform="translate(752,62)">` +
+							`<ellipse cx="0" cy="21" rx="18" ry="3.8" fill="rgba(52,211,153,0.22)"/>` +
+							`<g transform="scale(-1,1) translate(${(-8 * 2.3).toFixed(1)},${(-10 * 2.3 - 5).toFixed(1)})" shape-rendering="crispEdges" filter="url(#jw-px-glow)">` +
+							renderPixels(JIMMY_GRID, 2.3) +
+							`</g>` +
+							`<text x="19" y="-22" text-anchor="middle" font-size="9.5" font-weight="700" fill="${OK}" font-family="${MONO}">?!</text>` +
+							`</g>` +
+							`</g>` +
+							// Architecture cards row
 							panel(
-								168,
-								96,
-								178,
-								112,
-								"NEW LOGIN",
+								64,
+								124,
+								186,
+								106,
+								"CENTRAL LOGIN",
 								ICE,
-								"JWT Token",
+								"JWT",
 								"POST ?action=authen",
 							) +
-							`<line class="jw-flow" x1="352" y1="152" x2="386" y2="152" stroke="${ICE}" stroke-width="1.5" marker-end="url(#jw-ar)"/>` +
+							`<line class="jw-flow" x1="256" y1="177" x2="288" y2="177" stroke="${ICE}" stroke-width="1.5" marker-end="url(#jw-ar)"/>` +
 							panel(
-								394,
-								96,
-								174,
-								112,
-								"TRANSLATOR",
+								294,
+								124,
+								214,
+								106,
+								"AUTHENTICATION BRIDGE",
 								OK,
 								"JWT Bridge",
-								"Unwrap · Check · Convert",
+								"Validate · Extract · Map",
 								OK,
 							) +
-							`<line class="jw-flow" x1="574" y1="152" x2="606" y2="152" stroke="${OK}" stroke-width="1.5" marker-end="url(#jw-ar-ok)"/>` +
+							`<line class="jw-flow" x1="514" y1="177" x2="546" y2="177" stroke="${OK}" stroke-width="1.5" marker-end="url(#jw-ar-ok)"/>` +
 							panel(
-								614,
-								96,
-								158,
-								112,
+								552,
+								124,
+								184,
+								106,
 								"OLD APP (2013)",
 								SUB,
-								"Session",
+								"Existing Session",
 								"No pages changed",
 							) +
 							pill(
 								220,
-								248,
+								258,
 								360,
-								"TRANSLATE AT THE DOOR · NO REWRITE NEEDED",
+								"BRIDGE LAYER · NO REWRITE NEEDED",
 								OK,
 								"rgba(52,211,153,0.1)",
 							),
@@ -385,11 +561,11 @@
 				chip: "03 · UNWRAP",
 				strip: "POST /authen · BASE64 TO JWT",
 				title: "03 · Decoding the Token Payload",
-				en: "The central Auth service posts a Base64-encoded JSON payload (sometimes double-encoded, stripping stray &correlationId= params). Katie decodes it, extracts the JWT, and checks Split('.') == 3 to confirm all 3 parts (header, payload, signature) are present.",
-				th: "ระบบ Auth กลางส่ง token มาในรูป Base64 ที่หุ้ม JSON ไว้ (รองรับการ encode ซ้อน 2 ชั้น และตัด &correlationId= ที่ติดมา) Katie จึง decode ออกมา ดึง JWT และเช็ก Split('.') == 3 เพื่อยืนยันว่าตัดด้วยจุด . แล้วได้ครบ 3 ส่วน (header · payload · signature)",
+				en: "The central Auth service sends a Base64-encoded JSON payload (sometimes double-encoded or containing an extra &correlationId= parameter). Katie decodes the data, extracts the JWT, and checks Split('.') == 3 to ensure it contains all three parts: Header, Payload, and Signature. This confirms the JWT's basic structure before verifying its signature and claims in the next step.",
+				th: "ระบบ Auth กลางส่งข้อมูล JSON ที่ถูก encode ด้วย Base64 มาให้ (บางกรณีอาจถูก encode ซ้ำ 2 ชั้น หรือมีพารามิเตอร์ &correlationId= ติดมาด้วย) Katie จึง decode ข้อมูล ดึง JWT ออกมา และตรวจสอบโครงสร้างด้วย Split('.') == 3 เพื่อให้แน่ใจว่ามีครบทั้ง 3 ส่วน ได้แก่ Header, Payload และ Signature ก่อนนำไปตรวจสอบลายเซ็นและข้อมูล Claims ในขั้นตอนถัดไป",
 				svg: () =>
 					W(
-						actor("katie", 82, 138, "Unwraps token", "spark") +
+						katieDesk(82, 138, "Unwraps token", false) +
 							panel(
 								162,
 								72,
@@ -436,16 +612,16 @@
 							`<text x="595" y="252" text-anchor="middle" font-size="14" font-weight="700" fill="${MUTED}" font-family="${MONO}">.</text>` +
 							`<rect x="604" y="226" width="166" height="44" rx="4" fill="rgba(251,191,36,0.1)" stroke="${WARN}" stroke-width="0.9"/>` +
 							`<text x="687" y="245" text-anchor="middle" font-size="11.5" font-weight="700" fill="${WARN}" font-family="${MONO}">signature</text>` +
-							`<text x="687" y="261" text-anchor="middle" font-size="9.5" fill="${SUB}" font-family="${SANS}">Auth Team seal</text>` +
+							`<text x="687" y="261" text-anchor="middle" font-size="9.5" fill="${SUB}" font-family="${SANS}">signed by Auth Team</text>` +
 							`</g>`,
 					),
 			},
 			{
 				chip: "04 · VERIFY",
-				strip: "AUTH TEAM ISSUES · OUR APP DOUBLE-CHECKS",
-				title: "04 · Two Teams, Three Checks Before Entry",
-				en: "Katie's app sends the decoded JWT + SystemKey to the central Auth API (GET /v1/access over TLS 1.2/1.3) to verify the signature and receive tokenAccess. It then validates 3 payload claims (Type, SystemKey, Exp) and rejects with 401 on any failure.",
-				th: "แอปของ Katie ส่ง JWT + SystemKey ไปให้ Auth API กลาง (GET /v1/access ผ่าน TLS 1.2/1.3) ตรวจลายเซ็นและออก tokenAccess จากนั้นตรวจ payload claims อีก 3 ข้อ (Type, SystemKey, Exp) และ reject ด้วย 401 หากไม่ผ่าน",
+				strip: "AUTH TEAM VERIFIES · BRIDGE CHECKS CLAIMS",
+				title: "04 · Two Teams, Three Token Checks",
+				en: "The Auth Bridge sends the extracted JWT and SystemKey to the central Auth API (GET /v1/access over TLS 1.2/1.3). The Auth API verifies the JWT signature and returns tokenAccess. The Auth Bridge then validates 3 payload claims (Type, SystemKey, and Exp), rejecting the request with 401 Unauthorized if any check fails.",
+				th: "Auth Bridge ส่ง JWT ที่ดึงออกมาแล้วพร้อม SystemKey ไปยัง Auth API กลาง (GET /v1/access ผ่าน TLS 1.2/1.3) เพื่อให้ระบบตรวจสอบลายเซ็นของ JWT และส่ง tokenAccess กลับมา จากนั้น Auth Bridge จะตรวจสอบข้อมูล Claims อีก 3 ข้อ ได้แก่ Type, SystemKey และ Exp หากไม่ผ่านข้อใดข้อหนึ่ง จะปฏิเสธคำขอด้วยสถานะ 401 Unauthorized",
 				svg: () =>
 					W(
 						`<g class="jw-enter">` +
@@ -467,31 +643,26 @@
 							`<line x1="279" y1="168" x2="279" y2="252" stroke="rgba(148,163,184,0.32)" stroke-width="1" stroke-dasharray="3 3"/>` +
 							`<text x="279" y="45" text-anchor="middle" font-size="8" font-weight="700" fill="${MUTED}" font-family="${MONO}" letter-spacing="0.8">TEAM BOUNDARY</text>` +
 							`<line class="jw-flow" x1="252" y1="152" x2="304" y2="152" stroke="${OK}" stroke-width="1.5" marker-end="url(#jw-ar-ok)"/>` +
+							`<text x="279" y="164" text-anchor="middle" font-size="8" font-weight="600" fill="${OK}" font-family="${MONO}">tokenAccess</text>` +
 							`<g class="jw-enter">` +
-							`<rect x="310" y="54" width="318" height="198" rx="4" fill="${CARD_BG}" stroke="${OK}" stroke-width="1"/>` +
-							`<text x="330" y="82" font-size="9.5" font-weight="700" fill="${OK}" font-family="${MONO}" letter-spacing="1.2">KATIE'S APP · 3 CHECKS (tokenAccess)</text>` +
-							`<line x1="330" y1="92" x2="608" y2="92" stroke="rgba(148,163,184,0.2)"/>` +
-							`<text x="330" y="122" font-size="12" font-weight="600" fill="${INK}" font-family="${MONO}">1. Type == "access"</text>` +
-							`<text x="330" y="139" font-size="10.5" fill="${MUTED}" font-family="${SANS}">Access token only</text>` +
-							`<text x="330" y="168" font-size="12" font-weight="600" fill="${INK}" font-family="${MONO}">2. SystemKey matches</text>` +
-							`<text x="330" y="185" font-size="10.5" fill="${MUTED}" font-family="${SANS}">Match this app's key</text>` +
-							`<text x="330" y="214" font-size="12" font-weight="600" fill="${INK}" font-family="${MONO}">3. Exp not expired</text>` +
-							`<text x="330" y="231" font-size="10.5" fill="${MUTED}" font-family="${SANS}">Allow 5m clock skew</text>` +
-							`<text x="608" y="231" text-anchor="end" font-size="9.5" font-weight="600" fill="${ERR}" font-family="${MONO}">fail → 401</text>` +
+							`<rect x="310" y="44" width="318" height="214" rx="4" fill="${CARD_BG}" stroke="${OK}" stroke-width="1"/>` +
+							`<text x="330" y="70" font-size="9.5" font-weight="700" fill="${OK}" font-family="${MONO}" letter-spacing="1.2">AUTH BRIDGE · 3 CHECKS</text>` +
+							`<line x1="330" y1="80" x2="608" y2="80" stroke="rgba(148,163,184,0.2)"/>` +
+							`<text x="330" y="106" font-size="12" font-weight="600" fill="${INK}" font-family="${MONO}">1. Type == "access"</text>` +
+							`<text x="330" y="123" font-size="10.5" fill="${MUTED}" font-family="${SANS}">Access token only</text>` +
+							`<text x="330" y="150" font-size="12" font-weight="600" fill="${INK}" font-family="${MONO}">2. SystemKey matches</text>` +
+							`<text x="330" y="167" font-size="10.5" fill="${MUTED}" font-family="${SANS}">Match this app's key</text>` +
+							`<text x="330" y="194" font-size="12" font-weight="600" fill="${INK}" font-family="${MONO}">3. Exp not expired</text>` +
+							`<text x="330" y="211" font-size="10.5" fill="${MUTED}" font-family="${SANS}">5m clock-skew allowance</text>` +
+							`<line x1="330" y1="226" x2="608" y2="226" stroke="rgba(251,113,133,0.32)"/>` +
+							`<text x="469" y="246" text-anchor="middle" font-size="9.5" font-weight="600" fill="${ERR}" font-family="${MONO}">Any check fails → 401 Unauthorized</text>` +
 							`</g>` +
-							actor(
-								"katie",
-								706,
-								152,
-								"Double-checks",
-								"spark",
-								true,
-							) +
+							katieDesk(706, 152, "Double-checks", true) +
 							pill(
 								220,
 								272,
 								360,
-								"CLEAR SPLIT: AUTH TEAM vs APP VERIFICATION",
+								"AUTH TEAM: SIGNATURE · BRIDGE: CLAIMS",
 								OK,
 								"rgba(52,211,153,0.1)",
 							),
@@ -499,99 +670,103 @@
 			},
 			{
 				chip: "05 · MAP NAME",
-				strip: "COMPATIBLE WITH OLD & NEW CLAIMS",
-				title: "05 · Normalizing Username Claims",
-				en: "Legacy ADFS claims and new JWT claims name the username field differently. Katie maps both formats into one Username and strips @domain if present (e.g. somchai@example.com → somchai).",
-				th: "claim ของ ADFS เดิมกับ JWT ใหม่เรียกชื่อช่อง username ไม่เหมือนกัน Katie จึงทำ fallback รองรับทั้งสองรูปแบบ และตัด @domain ออกให้เหลือชื่อเดียว (เช่น somchai@example.com → somchai)",
+				strip: "JWT EMAIL ARRAY → LEGACY USERNAME",
+				title: "05 · Turning JWT Email into a Username",
+				en: 'The decoded JWT payload stores Email as a JSON array (e.g. ["somchai@example.com"]) alongside UID. Katie uses ExtractUsername() to read the first email entry (Email[0]) and remove the @domain part to get the short username expected by the legacy app. If Email is missing or empty, the function falls back to UID or other available claims.',
+				th: 'Payload ของ JWT ที่ decode แล้วเก็บข้อมูล Email ในรูปแบบ JSON Array (เช่น ["somchai@example.com"]) พร้อมกับ UID Katie จึงใช้ฟังก์ชัน ExtractUsername() เพื่อดึงอีเมลรายการแรก (Email[0]) และตัดส่วน @domain ออก ให้เหลือเฉพาะชื่อผู้ใช้งานตามรูปแบบที่เว็บเก่าต้องการ หากไม่มีข้อมูล Email หรือเป็นค่าว่าง จะใช้ UID หรือ Claims อื่นที่มีอยู่แทน',
 				svg: () =>
 					W(
-						actor("jimmy", 96, 152, "Expects Username") +
-							panel(
-								190,
-								52,
-								250,
-								96,
-								"NEW JWT CLAIMS",
-								ICE,
-								"preferred_username",
-								"username · StaffId · sub",
-							) +
-							panel(
-								190,
-								162,
-								250,
-								96,
-								"LEGACY ADFS CLAIM",
-								WARN,
-								"ws/2005/.../name",
-								"Legacy URI claim format",
-							) +
-							`<line class="jw-flow" x1="446" y1="100" x2="508" y2="146" stroke="${ICE}" stroke-width="1.5" marker-end="url(#jw-ar)"/>` +
-							`<line class="jw-flow" x1="446" y1="210" x2="508" y2="162" stroke="${WARN}" stroke-width="1.5" marker-end="url(#jw-ar-warn)"/>` +
-							panel(
-								516,
-								100,
-								248,
-								108,
-								"NORMALIZED OUTPUT",
-								OK,
-								"ExtractUsername()",
-								"Strips @domain if present",
-								OK,
+						`<g class="jw-enter">` +
+							`<rect x="18" y="84" width="268" height="138" rx="4" fill="${CARD_BG}" stroke="${ICE}" stroke-width="1"/>` +
+							`<text x="32" y="106" font-size="9.2" font-weight="700" fill="${ICE}" font-family="${MONO}" letter-spacing="1">JWT PAYLOAD · JSON</text>` +
+							`<line x1="32" y1="116" x2="272" y2="116" stroke="rgba(148,163,184,0.2)"/>` +
+							`<rect x="30" y="126" width="244" height="84" rx="3" fill="${CARD_DARK}" stroke="rgba(147,197,253,0.24)"/>` +
+							`<text x="40" y="144" font-size="10" fill="${MUTED}" font-family="${MONO}">{</text>` +
+							`<text x="48" y="162" font-size="10" font-family="${MONO}"><tspan fill="${ICE}">"Email"</tspan><tspan fill="${MUTED}">: [</tspan><tspan fill="${OK}">"somchai@example.com"</tspan><tspan fill="${MUTED}">],</tspan></text>` +
+							`<text x="48" y="180" font-size="10" font-family="${MONO}"><tspan fill="${ICE}">"UID"</tspan><tspan fill="${MUTED}">: </tspan><tspan fill="${INK}">"1234567"</tspan></text>` +
+							`<text x="40" y="198" font-size="10" fill="${MUTED}" font-family="${MONO}">}</text>` +
+							`</g>` +
+							`<line class="jw-flow" x1="292" y1="153" x2="314" y2="153" stroke="${ICE}" stroke-width="1.5" marker-end="url(#jw-ar)"/>` +
+							`<g class="jw-enter">` +
+							`<rect x="318" y="96" width="184" height="114" rx="4" fill="${CARD_BG}" stroke="${OK}" stroke-width="1"/>` +
+							`<text x="332" y="120" font-size="9.2" font-weight="700" fill="${OK}" font-family="${MONO}" letter-spacing="0.9">ExtractUsername()</text>` +
+							`<line x1="332" y1="130" x2="488" y2="130" stroke="rgba(148,163,184,0.2)"/>` +
+							`<text x="332" y="158" font-size="12.2" font-weight="600" fill="${INK}" font-family="${MONO}">Read first email</text>` +
+							`<text x="332" y="177" font-size="9.8" fill="${SUB}" font-family="${SANS}">Remove @domain</text>` +
+							`<text x="332" y="192" font-size="9.8" fill="${MUTED}" font-family="${SANS}">Fallback to UID if missing</text>` +
+							`</g>` +
+							`<line class="jw-flow" x1="508" y1="153" x2="536" y2="153" stroke="${OK}" stroke-width="1.5" marker-end="url(#jw-ar-ok)"/>` +
+							`<g class="jw-enter">` +
+							`<rect x="542" y="96" width="128" height="114" rx="4" fill="${CARD_BG}" stroke="${OK}" stroke-width="1"/>` +
+							`<text x="606" y="120" text-anchor="middle" font-size="9" font-weight="700" fill="${OK}" font-family="${MONO}" letter-spacing="0.9">APP EXPECTS</text>` +
+							`<line x1="556" y1="130" x2="656" y2="130" stroke="rgba(148,163,184,0.2)"/>` +
+							`<text x="606" y="158" text-anchor="middle" font-size="13.5" font-weight="700" fill="${OK}" font-family="${MONO}">"somchai"</text>` +
+							`<text x="606" y="177" text-anchor="middle" font-size="9.5" fill="${SUB}" font-family="${SANS}">Legacy username</text>` +
+							`<text x="606" y="192" text-anchor="middle" font-size="9.5" fill="${MUTED}" font-family="${SANS}">(no @domain)</text>` +
+							`</g>` +
+							actor(
+								"jimmy",
+								738,
+								152,
+								"Zero rewrite",
+								"bulb",
+								true,
 							) +
 							pill(
-								250,
-								274,
-								300,
-								"BOTH FORMATS → ONE USERNAME",
-								ICE,
-								"rgba(147,197,253,0.1)",
+								220,
+								256,
+								360,
+								"JWT EMAIL ARRAY → LEGACY USERNAME",
+								OK,
+								"rgba(52,211,153,0.1)",
 							),
 					),
 			},
 			{
-				chip: "06 · OPEN + LOG",
-				strip: "SESSION READY & AUDIT TRAIL SAVED",
-				title: "06 · Open the Door & Log Every Entry",
-				en: "Once all checks pass, Katie stores the verified user in the existing Session so every legacy page works unchanged. Every pass and rejection is recorded with a correlation ID.",
-				th: "เมื่อผ่านครบทุกข้อ ก็บันทึกลง Session เดิมให้หน้าเว็บทำงานต่อได้ทันที พร้อมจด Audit Log ทุกครั้งว่าใครเข้าสู่ระบบสำเร็จ (200) หรือถูกปฏิเสธ (401)",
+				chip: "06 · SESSION + LOG",
+				strip: "SESSION READY · EVERY LOGIN ATTEMPT LOGGED",
+				title: "06 · Save the Session & Log Every Login",
+				en: "Once all checks pass, Katie saves the verified user's information in the existing Session and redirects them to the legacy app. Every login attempt, whether successful (200) or rejected (401), is recorded in a structured Audit Log with a correlation ID for traceability.",
+				th: "เมื่อผ่านการตรวจสอบครบทุกข้อ Katie จะบันทึกข้อมูลผู้ใช้งานลงใน Session เดิม และนำผู้ใช้กลับเข้าสู่เว็บเก่า พร้อมบันทึกทุกเหตุการณ์การเข้าสู่ระบบลงใน Structured Audit Log ไม่ว่าจะเข้าสู่ระบบสำเร็จ (200) หรือถูกปฏิเสธ (401) โดยมี correlation ID สำหรับติดตามและตรวจสอบย้อนหลัง",
 				svg: () =>
 					W(
-						actor("jimmy", 96, 152, "Same old UI", "check") +
-							`<line class="jw-flow" x1="160" y1="152" x2="202" y2="152" stroke="${OK}" stroke-width="1.5" marker-end="url(#jw-ar-ok)"/>` +
-							panel(
-								210,
-								96,
-								200,
-								112,
-								"SESSION READY",
-								OK,
-								'authen = "true"',
-								"username + systemKey saved",
-								OK,
-							) +
-							`<line class="jw-flow" x1="416" y1="152" x2="452" y2="152" stroke="${ICE}" stroke-width="1.5" marker-end="url(#jw-ar)"/>` +
-							panel(
-								460,
-								96,
-								178,
-								112,
-								"AUDIT LOG",
-								ICE,
-								"EventLogService",
-								"correlationId · 200 / 401",
-							) +
-							actor(
-								"katie",
-								704,
-								152,
-								"Verified &amp; logged",
-								"check",
-								true,
-							) +
+						katieClipboard(66, 146, "Saves &amp; logs") +
+							`<line class="jw-flow" x1="118" y1="126" x2="160" y2="86" stroke="${OK}" stroke-width="1.5" marker-end="url(#jw-ar-ok)"/>` +
+							`<text x="130" y="96" font-size="8.5" font-weight="700" fill="${OK}" font-family="${MONO}">200</text>` +
+							`<line class="jw-flow" x1="118" y1="166" x2="160" y2="202" stroke="${ERR}" stroke-width="1.5" marker-end="url(#jw-ar-err)"/>` +
+							`<text x="128" y="198" font-size="8.5" font-weight="700" fill="${ERR}" font-family="${MONO}">401</text>` +
+							`<g class="jw-enter">` +
+							`<rect x="166" y="34" width="232" height="94" rx="4" fill="${CARD_BG}" stroke="${OK}" stroke-width="1"/>` +
+							`<text x="180" y="56" font-size="9.2" font-weight="700" fill="${OK}" font-family="${MONO}" letter-spacing="1">200 · SESSION READY</text>` +
+							`<line x1="180" y1="66" x2="384" y2="66" stroke="rgba(148,163,184,0.2)"/>` +
+							`<text x="180" y="91" font-size="12" font-weight="600" fill="${INK}" font-family="${MONO}">authen = "true"</text>` +
+							`<text x="180" y="111" font-size="9.8" fill="${SUB}" font-family="${SANS}">Success only · username + systemKey</text>` +
+							`</g>` +
+							`<line class="jw-flow" x1="404" y1="74" x2="666" y2="74" stroke="${OK}" stroke-width="1.5" marker-end="url(#jw-ar-ok)"/>` +
+							`<text x="535" y="65" text-anchor="middle" font-size="8.5" fill="${OK}" font-family="${MONO}">redirect to legacy app</text>` +
+							jimmyDeskCoffee(728, 68, "Same old UI") +
+							`<g class="jw-enter">` +
+							`<rect x="166" y="156" width="232" height="94" rx="4" fill="${CARD_BG}" stroke="${ERR}" stroke-width="1"/>` +
+							`<text x="180" y="178" font-size="9.2" font-weight="700" fill="${ERR}" font-family="${MONO}" letter-spacing="1">401 · REJECTED</text>` +
+							`<line x1="180" y1="188" x2="384" y2="188" stroke="rgba(148,163,184,0.2)"/>` +
+							`<text x="180" y="213" font-size="12" font-weight="600" fill="${INK}" font-family="${MONO}">No Session</text>` +
+							`<text x="180" y="233" font-size="9.8" fill="${SUB}" font-family="${SANS}">Access denied · No redirect</text>` +
+							`</g>` +
+							`<line class="jw-flow" x1="404" y1="112" x2="458" y2="176" stroke="${OK}" stroke-width="1.3" stroke-dasharray="3 3" marker-end="url(#jw-ar-ok)"/>` +
+							`<text x="441" y="138" text-anchor="middle" font-size="7.8" fill="${OK}" font-family="${MONO}">log 200</text>` +
+							`<line class="jw-flow" x1="404" y1="208" x2="458" y2="208" stroke="${ERR}" stroke-width="1.3" stroke-dasharray="3 3" marker-end="url(#jw-ar-err)"/>` +
+							`<text x="431" y="200" text-anchor="middle" font-size="7.8" fill="${ERR}" font-family="${MONO}">log 401</text>` +
+							`<g class="jw-enter">` +
+							`<rect x="464" y="152" width="294" height="104" rx="4" fill="${CARD_BG}" stroke="${ICE}" stroke-width="1"/>` +
+							`<text x="478" y="174" font-size="9.2" font-weight="700" fill="${ICE}" font-family="${MONO}" letter-spacing="1">SHARED AUDIT LOG · BOTH PATHS</text>` +
+							`<line x1="478" y1="184" x2="744" y2="184" stroke="rgba(148,163,184,0.2)"/>` +
+							`<rect x="478" y="192" width="266" height="52" rx="3" fill="${CARD_DARK}" stroke="rgba(147,197,253,0.24)"/>` +
+							`<text x="490" y="213" font-size="9.6" font-family="${MONO}"><tspan fill="${ICE}">correlationId</tspan><tspan fill="${MUTED}"> · </tspan><tspan fill="${INK}">user / Anonymous</tspan></text>` +
+							`<text x="490" y="232" font-size="9.6" font-family="${MONO}"><tspan fill="${OK}">200</tspan><tspan fill="${MUTED}"> / </tspan><tspan fill="${ERR}">401</tspan><tspan fill="${MUTED}"> · </tspan><tspan fill="${SUB}">statusCode · message</tspan></text>` +
+							`</g>` +
 							pill(
 								210,
-								248,
+								276,
 								380,
 								"RESULT: MODERN SSO · ZERO REWRITE · TRACEABLE",
 								OK,
@@ -602,60 +777,107 @@
 		];
 
 		let idx = 0;
-		let timer: number | undefined;
+		let playing = false;
+		let elapsedMs = 0;
+		let hasAutoStarted = false;
+		const durationMs = 5200;
+		const prefersReduced =
+			window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ??
+			false;
 
-		scenes.forEach((s, i) => {
+		scenes.forEach((_, i) => {
 			const b = document.createElement("button");
 			b.type = "button";
 			b.className = "wt-dot";
-			b.textContent = s.chip;
+			b.textContent = String(i + 1);
+			b.setAttribute("aria-label", `Scene ${i + 1}`);
 			b.addEventListener("click", () => {
-				stop();
 				render(i);
+				setPlaying(true);
 			});
 			dotsEl.appendChild(b);
 		});
 
 		const render = (n: number) => {
 			idx = (n + scenes.length) % scenes.length;
+			elapsedMs = 0;
 			const s = scenes[idx];
 			artEl.innerHTML = s.svg();
-			ktEl.textContent = s.strip;
+			const num = String(idx + 1).padStart(2, "0");
+			ktEl.innerHTML =
+				`<span class="wt-num">${num}</span>` +
+				`<span class="wt-kt-text">${s.strip}</span>` +
+				`<span class="wt-step-count">Scene ${idx + 1} / ${scenes.length}</span>`;
 			titleEl.textContent = s.title;
 			enEl.textContent = s.en;
 			thEl.textContent = s.th;
-			progEl.style.width = `${((idx + 1) / scenes.length) * 100}%`;
+			progEl.style.width = "0%";
 			Array.from(dotsEl.children).forEach((el, i) => {
-				el.classList.toggle("is-active", i === idx);
+				el.setAttribute("aria-current", i === idx ? "true" : "false");
 			});
 		};
 
-		const stop = () => {
-			if (timer !== undefined) {
-				window.clearInterval(timer);
-				timer = undefined;
-			}
-			playBtn.innerHTML = '<span aria-hidden="true">✦</span> Play';
+		const setPlaying = (nextState: boolean) => {
+			playing = nextState;
+			stageEl.classList.toggle("is-paused", !playing);
+			const isEnd = idx === scenes.length - 1 && elapsedMs >= durationMs;
+			playBtn.innerHTML = playing
+				? `<span aria-hidden="true">✦</span> Pause`
+				: isEnd
+					? `<span aria-hidden="true">✦</span> Replay`
+					: `<span aria-hidden="true">✦</span> Play`;
 		};
 
 		playBtn.addEventListener("click", () => {
-			if (timer !== undefined) {
-				stop();
-			} else {
-				playBtn.innerHTML = '<span aria-hidden="true">❚❚</span> Pause';
-				timer = window.setInterval(() => render(idx + 1), 4200);
+			if (
+				!playing &&
+				idx === scenes.length - 1 &&
+				elapsedMs >= durationMs
+			) {
+				render(0);
 			}
+			setPlaying(!playing);
 		});
 		prevBtn.addEventListener("click", () => {
-			stop();
 			render(idx - 1);
+			setPlaying(true);
 		});
 		nextBtn.addEventListener("click", () => {
-			stop();
 			render(idx + 1);
+			setPlaying(true);
 		});
 
+		window.setInterval(() => {
+			if (!playing) return;
+			elapsedMs += 100;
+			progEl.style.width = `${Math.min(100, (elapsedMs / durationMs) * 100)}%`;
+			if (elapsedMs >= durationMs) {
+				if (idx < scenes.length - 1) {
+					render(idx + 1);
+				} else {
+					elapsedMs = durationMs;
+					setPlaying(false);
+				}
+			}
+		}, 100);
+
 		render(0);
+		setPlaying(false);
+
+		if (!prefersReduced && "IntersectionObserver" in window) {
+			const io = new IntersectionObserver(
+				(entries) => {
+					if (entries[0]?.isIntersecting && !hasAutoStarted) {
+						hasAutoStarted = true;
+						elapsedMs = 0;
+						setPlaying(true);
+						io.disconnect();
+					}
+				},
+				{ threshold: 0.45 },
+			);
+			io.observe(stageEl);
+		}
 	}
 </script>
 
@@ -685,22 +907,29 @@
 		gap: 8px;
 	}
 	.wt-scope-tag {
-		font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
-		font-size: 0.68rem;
-		letter-spacing: 0.1em;
+		font-family:
+			ui-monospace, "Cascadia Code", "SFMono-Regular", Menlo, Consolas,
+			monospace;
+		font-size: 0.7rem;
+		letter-spacing: 0.08em;
 		color: #6ee7b7;
+		border: 1px dotted rgba(52, 211, 153, 0.45);
+		background: rgba(16, 185, 129, 0.1);
+		padding: 3px 9px;
 	}
 	.wt-stage {
-		background: rgba(1, 7, 28, 0.48);
 		border: 1px solid rgba(191, 219, 254, 0.16);
-		padding: 18px 20px 20px;
-		display: flex;
-		flex-direction: column;
-		gap: 14px;
+		background: linear-gradient(
+			180deg,
+			rgba(12, 29, 82, 0.36) 0%,
+			rgba(1, 7, 28, 0.72) 100%
+		);
+		overflow: hidden;
 	}
 	.wt-art {
 		width: 100%;
-		min-height: 180px;
+		overflow: hidden;
+		background: #040d2a;
 	}
 	.wt-art :global(svg) {
 		display: block;
@@ -708,87 +937,160 @@
 		height: auto;
 	}
 	.wt-bar {
-		width: 100%;
-		height: 2px;
+		height: 3px;
 		background: rgba(191, 219, 254, 0.12);
-		overflow: hidden;
 	}
 	.wt-bar i {
 		display: block;
 		height: 100%;
-		width: 16.6%;
-		background: linear-gradient(90deg, #60a5fa, #34d399);
-		transition: width 260ms ease;
+		width: 0;
+		background: linear-gradient(90deg, #3b82f6, #93c5fd);
+		transition: width 180ms linear;
 	}
 	.wt-actions {
 		display: flex;
 		align-items: center;
 		gap: 8px;
 		flex-wrap: wrap;
+		padding: 12px clamp(16px, 2.6vw, 24px);
+		border-top: 1px dotted rgba(191, 219, 254, 0.22);
+		background: rgba(6, 16, 48, 0.65);
 	}
 	.wt-btn {
 		appearance: none;
-		background: rgba(15, 44, 89, 0.3);
-		border: 1px solid rgba(191, 219, 254, 0.22);
-		color: #dbeafe;
-		padding: 6px 12px;
-		font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
-		font-size: 0.72rem;
-		letter-spacing: 0.06em;
+		border: 1px dotted rgba(191, 219, 254, 0.36);
+		background: rgba(12, 29, 82, 0.3);
+		color: #e2e8f0;
+		font-family:
+			ui-monospace, "Cascadia Code", "SFMono-Regular", Menlo, Consolas,
+			monospace;
+		font-size: 0.76rem;
+		letter-spacing: 0.08em;
+		padding: 7px 14px;
 		cursor: pointer;
-	}
-	.wt-btn--primary {
-		background: rgba(37, 99, 235, 0.32);
-		border-color: rgba(147, 197, 253, 0.55);
-		color: #f8fafc;
+		transition:
+			background-color 180ms ease,
+			border-color 180ms ease,
+			color 180ms ease;
 	}
 	.wt-btn:hover {
-		border-color: #93c5fd;
+		background: rgba(59, 130, 246, 0.2);
+		border-color: #60a5fa;
+		color: #f8fafc;
+	}
+	.wt-btn:focus-visible,
+	.wt-dots :global(.wt-dot:focus-visible) {
+		outline: 2px solid #60a5fa;
+		outline-offset: 2px;
+	}
+	.wt-btn--primary {
+		border-style: solid;
+		border-color: #3b82f6;
+		background: rgba(59, 130, 246, 0.24);
+		color: #f8fafc;
+		min-width: 102px;
+	}
+	.wt-btn--primary:hover {
+		background: rgba(59, 130, 246, 0.38);
 	}
 	.wt-strip {
-		font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
-		font-size: 0.68rem;
-		letter-spacing: 0.14em;
-		color: #60a5fa;
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		flex-wrap: wrap;
+		padding: 12px clamp(16px, 2.6vw, 24px);
+		border-top: 1px dotted rgba(191, 219, 254, 0.2);
+		background: rgba(1, 7, 28, 0.58);
+		font-family:
+			ui-monospace, "Cascadia Code", "SFMono-Regular", Menlo, Consolas,
+			monospace;
+		font-size: clamp(0.78rem, 1vw, 0.86rem);
+	}
+	.wt-strip :global(.wt-num) {
+		display: inline-grid;
+		place-items: center;
+		padding: 2px 7px;
+		border: 1px solid #3b82f6;
+		background: rgba(59, 130, 246, 0.2);
+		color: #f1f5f9;
+		font-size: 0.74rem;
+		font-weight: 600;
+	}
+	.wt-strip :global(.wt-kt-text) {
+		flex: 1 1 220px;
+		color: #f1f5f9;
+		font-weight: 500;
+	}
+	.wt-strip :global(.wt-step-count) {
+		margin-left: auto;
+		color: #94a3b8;
+		font-size: 0.72rem;
+		white-space: nowrap;
+	}
+	.wt-cap {
+		padding: clamp(18px, 2.6vw, 24px) clamp(18px, 2.8vw, 28px);
+		border-top: 1px dotted rgba(191, 219, 254, 0.2);
+		background: rgba(1, 7, 28, 0.45);
+		min-height: 120px;
 	}
 	.wt-cap b {
 		display: block;
-		font-size: 0.96rem;
-		color: #f8fafc;
-		margin-bottom: 6px;
+		font-size: clamp(1.02rem, 1.45vw, 1.18rem);
+		font-weight: 600;
+		color: #f1f5f9;
+		line-height: 1.4;
 	}
 	.wt-en {
-		margin: 0 0 6px;
-		font-size: 0.88rem;
-		line-height: 1.65;
+		margin: 8px 0 0;
+		font-size: clamp(0.88rem, 1vw, 0.95rem);
+		line-height: 1.7;
 		color: #dbeafe;
 	}
 	.wt-th {
-		margin: 0;
-		font-size: 0.84rem;
+		margin: 4px 0 0;
+		font-size: 0.88rem;
 		line-height: 1.65;
 		color: #94a3b8;
+	}
+	.wt-controls {
+		display: flex;
+		align-items: center;
+		justify-content: flex-start;
 	}
 	.wt-dots {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 8px;
+		gap: 6px;
 	}
-	.wt-controls :global(.wt-dot) {
+	.wt-dots :global(.wt-dot) {
 		appearance: none;
-		background: rgba(1, 7, 28, 0.35);
-		border: 1px solid rgba(191, 219, 254, 0.18);
+		width: 32px;
+		height: 30px;
+		padding: 0;
+		border: 1px dotted rgba(191, 219, 254, 0.28);
+		background: rgba(1, 7, 28, 0.44);
 		color: #94a3b8;
-		padding: 5px 10px;
-		font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
-		font-size: 0.66rem;
-		letter-spacing: 0.08em;
+		font-family:
+			ui-monospace, "Cascadia Code", "SFMono-Regular", Menlo, Consolas,
+			monospace;
+		font-size: 0.74rem;
 		cursor: pointer;
+		transition:
+			background-color 160ms ease,
+			border-color 160ms ease,
+			color 160ms ease;
 	}
-	.wt-controls :global(.wt-dot.is-active) {
-		background: rgba(37, 99, 235, 0.28);
-		border-color: #60a5fa;
+	.wt-dots :global(.wt-dot:hover) {
+		border-color: #93c5fd;
 		color: #f8fafc;
+	}
+	.wt-dots :global(.wt-dot[aria-current="true"]) {
+		border-style: solid;
+		border-color: #3b82f6;
+		background: rgba(59, 130, 246, 0.28);
+		color: #f8fafc;
+		font-weight: 600;
+		box-shadow: 0 0 10px rgba(59, 130, 246, 0.32);
 	}
 	.wt-art :global(.jw-enter) {
 		animation: jwEnter 360ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
@@ -799,6 +1101,23 @@
 	}
 	.wt-art :global(.jw-badge) {
 		animation: jwFloat 2.2s ease-in-out infinite;
+	}
+	.wt-art :global(.jw-steam) {
+		animation: jwSteam 2s ease-in-out infinite;
+	}
+	@keyframes jwSteam {
+		0% {
+			opacity: 0;
+			transform: translateY(2px);
+		}
+		50% {
+			opacity: 0.7;
+			transform: translateY(-2px);
+		}
+		100% {
+			opacity: 0;
+			transform: translateY(-5px);
+		}
 	}
 	@keyframes jwEnter {
 		from {
@@ -829,7 +1148,8 @@
 	@media (prefers-reduced-motion: reduce) {
 		.wt-art :global(.jw-enter),
 		.wt-art :global(.jw-flow),
-		.wt-art :global(.jw-badge) {
+		.wt-art :global(.jw-badge),
+		.wt-art :global(.jw-steam) {
 			animation: none;
 		}
 	}
