@@ -121,7 +121,7 @@ Output\Center\
 │  ├─ BELT4 .. BELT13\     (summary_QC_BELTN_20260110 .csv/.txt)
 │  └─ summary_QC_ALL_20260110 .csv / .txt (master)
 ├─ ModelBeta\Final_QC\     (BELT3 + master .csv/.txt)
-└─ logs\run_log_20260110.txt</pre>
+└─ logs\run_log.txt</pre>
 					</div>
 				</details>
 			</section>
@@ -136,7 +136,7 @@ Output\Center\
 						<span class="tradeoff-tag">✦ STRENGTHS</span>
 						<ul class="tradeoff-list">
 							<li>External <code>config.json</code> (add/remove stations with zero recompile).</li>
-							<li>07:00 shift-gap run + Center <code>run_log_YYYYMMDD.txt</code>.</li>
+							<li>07:00 shift-gap run + Center <code>run_log.txt</code>.</li>
 							<li>Streaming I/O + atomic <code>.tmp</code> → move file writes.</li>
 							<li>Duplicate-safe re-runs for both summary files and SQL Server.</li>
 						</ul>

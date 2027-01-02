@@ -620,8 +620,8 @@
 			// 5. Resilient NAS Traversal + Persistent run_log.txt on Center
 			{
 				t: "Resilient NAS scanning + persistent run_log.txt on Center",
-				e: "Before reading any station, the program checks Directory.Exists and wraps every JIG folder and CSV file in try/catch. Missing folders or locked files are recorded into run_log_YYYYMMDD.txt on the Central Computer so supervisors can audit issues anytime without halting the batch.",
-				th: "ก่อนอ่านแต่ละเครื่อง โปรแกรมเช็ก Directory.Exists และครอบ try/catch แยกทีละ JIG และทีละไฟล์ หากโฟลเดอร์ใดหายหรือไฟล์ติด Lock จะบันทึกสาเหตุลงไฟล์ run_log_YYYYMMDD.txt บนเครื่อง Center ไว้ให้ตรวจสอบย้อนหลังได้เสมอโดยโปรแกรมไม่ล่มกลางทาง",
+				e: "Before reading any station, the program checks Directory.Exists and wraps every JIG folder and CSV file in try/catch. Missing folders or locked files are recorded into run_log.txt on the Central Computer so supervisors can audit issues anytime without halting the batch.",
+				th: "ก่อนอ่านแต่ละเครื่อง โปรแกรมเช็ก Directory.Exists และครอบ try/catch แยกทีละ JIG และทีละไฟล์ หากโฟลเดอร์ใดหายหรือไฟล์ติด Lock จะบันทึกสาเหตุลงไฟล์ run_log.txt บนเครื่อง Center ไว้ให้ตรวจสอบย้อนหลังได้เสมอโดยโปรแกรมไม่ล่มกลางทาง",
 				kt: "Resilient NAS scan + persistent run_log.txt on Center",
 				d: 8,
 				svg: () =>
@@ -753,8 +753,8 @@
 			// 9. Simulated Console Output
 			{
 				t: "What the console shows (simulated 07:00 run)",
-				e: "Launched at 07:00 a.m. from config.json: logs every belt’s row count, skips missing folders cleanly, writes atomic master outputs, upserts into MSSQL, and saves run_log_YYYYMMDD.txt on the Central Computer.",
-				th: "ตัวอย่างหน้าจอ Console จำลองตอน 07:00 น.: อ่านค่าจาก config.json สรุปจำนวนแถวรายสายพาน ข้ามโฟลเดอร์ที่หาไม่เจอ สร้างไฟล์ Master แบบ Atomic นำเข้า MSSQL แบบกันซ้ำ และบันทึก run_log_YYYYMMDD.txt ลงเครื่อง Center",
+				e: "Launched at 07:00 a.m. from config.json: logs every belt’s row count, skips missing folders cleanly, writes atomic master outputs, upserts into MSSQL, and saves run_log.txt on the Central Computer.",
+				th: "ตัวอย่างหน้าจอ Console จำลองตอน 07:00 น.: อ่านค่าจาก config.json สรุปจำนวนแถวรายสายพาน ข้ามโฟลเดอร์ที่หาไม่เจอ สร้างไฟล์ Master แบบ Atomic นำเข้า MSSQL แบบกันซ้ำ และบันทึก run_log.txt ลงเครื่อง Center",
 				kt: "Simulated 07:00 console output + run_log.txt",
 				d: 9,
 				svg: () => {
@@ -766,7 +766,7 @@
 						["[07:00:02] [OK]   Beta  · B3 (2 PCs): 180 rows -> sumdata_Belt3", OK],
 						["[07:00:03] [DONE] Masters written atomically: 5,040 rows (24 files)", "#ffffff"],
 						["[07:00:03] [DB]   MSSQL [InspectionDB]: upserted 5,040 rows (0 dupes)", OK],
-						["[07:00:03] [LOG]  Saved Center/logs/run_log_20260110.txt ✓", ICE],
+						["[07:00:03] [LOG]  Saved Center/logs/run_log.txt ✓", ICE],
 					];
 					return W(
 						`<rect x="36" y="28" width="728" height="346" rx="3" fill="${CARD_DARK}" stroke="rgba(147,197,253,0.42)" stroke-dasharray="2 3"/>` +
